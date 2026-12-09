@@ -5,8 +5,10 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   type CliLogger,
   parseCliArgs,
-  runDatasetValidation,
+  runCliPipeline,
 } from "../src/index.js";
+
+const REAL_DATA_DIR = path.resolve(process.cwd(), "data");
 
 function createCaptureLogger(): {
   logger: CliLogger;
@@ -29,66 +31,174 @@ function createCaptureLogger(): {
   };
 }
 
+function seedDirtyDatasetDir(targetDir: string): void {
+  fs.copyFileSync(
+    path.join(REAL_DATA_DIR, "products.csv"),
+    path.join(targetDir, "products.csv")
+  );
+  fs.writeFileSync(
+    path.join(targetDir, "shopee.csv"),
+    [
+      "Order ID,Order Creation Date,Order Status,SKU Reference No.,Product Name,Quantity,Deal Price,Product Subtotal",
+      "SP001,2026-12-07 10:00,Completed,BT-0750,Bottle,1,590,590",
+      "SP002,2026-12-07 10:05,Unknown Status,BT-0750,Bottle,1,590,590",
+    ].join("\n"),
+    "utf8"
+  );
+  fs.writeFileSync(
+    path.join(targetDir, "lazada.csv"),
+    [
+      "orderNumber,createTime,status,sellerSku,itemName,paidPrice",
+      "LZ001,07 Dec 2026 11:00,delivered,bt0750,BOTTLE,590.00",
+    ].join("\n"),
+    "utf8"
+  );
+  fs.writeFileSync(
+    path.join(targetDir, "tiktok.csv"),
+    [
+      "หมายเลขคำสั่งซื้อ,วันที่สั่งซื้อ,สถานะ,SKU ผู้ขาย,ชื่อสินค้า,จำนวน,ราคารวม",
+      'TT001,07/12/2569 12:00,สำเร็จ,BT 0750,Bottle,1,"฿590.00"',
+    ].join("\n"),
+    "utf8"
+  );
+}
+
 describe("CLI argument parsing", () => {
   it("uses default options when no flags are provided", () => {
     const opts = parseCliArgs([]);
     expect(opts.targetDate).toBe("2026-12-07");
     expect(opts.sendLark).toBe(false);
     expect(opts.strictHeaders).toBe(false);
+    expect(opts.skipInvalidRows).toBe(false);
   });
 
-  it("parses custom --date, --data-dir, --strict-headers, and --send-lark flags", () => {
+  it("parses custom --date, --data-dir, --strict-headers, --skip-invalid-rows, and --send-lark flags", () => {
     const opts = parseCliArgs([
       "--date",
       "2026-12-06",
       "--data-dir",
       "./custom-data",
       "--strict-headers",
+      "--skip-invalid-rows",
       "--send-lark",
     ]);
     expect(opts.targetDate).toBe("2026-12-06");
     expect(opts.dataDir).toBe("./custom-data");
     expect(opts.strictHeaders).toBe(true);
+    expect(opts.skipInvalidRows).toBe(true);
     expect(opts.sendLark).toBe(true);
   });
 });
 
-describe("CLI dataset validation integration", () => {
+describe("CLI Phase 1–2 pipeline integration", () => {
   let tmpDir: string;
 
   beforeEach(() => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "cli-validation-test-"));
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "cli-pipeline-test-"));
   });
 
   afterEach(() => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("returns exitCode 0 and lists all 4 detected datasets for the real data/ directory", () => {
+  it("returns exitCode 0 and reports 650 normalized rows for the real data/ directory", async () => {
     const capture = createCaptureLogger();
-    const opts = parseCliArgs(["--data-dir", path.resolve(process.cwd(), "data")]);
+    const opts = parseCliArgs(["--data-dir", REAL_DATA_DIR]);
 
-    const { exitCode, detection } = runDatasetValidation(opts, capture.logger);
+    const { exitCode, loaded } = await runCliPipeline(opts, {
+      logger: capture.logger,
+      isInteractive: false,
+    });
 
     expect(exitCode).toBe(0);
-    expect(detection.valid).toBe(true);
+    expect(loaded.ok).toBe(true);
     expect(capture.errors).toEqual([]);
-    expect(capture.logs.some((l) => l.includes("shopee_orders.csv"))).toBe(true);
-    expect(capture.logs.some((l) => l.includes("tiktok_orders.csv"))).toBe(true);
+    expect(
+      capture.logs.some((l) => l.includes("650 normalized lines"))
+    ).toBe(true);
   });
 
-  it("returns exitCode 1 and logs actionable errors when a non-CSV file is placed in dataDir", () => {
+  it("returns exitCode 1 when a non-CSV file is placed in dataDir", async () => {
     fs.writeFileSync(path.join(tmpDir, "wrong.xlsx"), "not a csv", "utf8");
 
     const capture = createCaptureLogger();
     const opts = parseCliArgs(["--data-dir", tmpDir]);
 
-    const { exitCode, detection } = runDatasetValidation(opts, capture.logger);
+    const { exitCode, loaded } = await runCliPipeline(opts, {
+      logger: capture.logger,
+      isInteractive: false,
+    });
 
     expect(exitCode).toBe(1);
-    expect(detection.valid).toBe(false);
+    expect(loaded.ok).toBe(false);
     expect(
       capture.errors.some((e) => e.includes("INVALID_FILE:INVALID_EXTENSION"))
+    ).toBe(true);
+  });
+
+  it("aborts in non-interactive mode when invalid rows exist without --skip-invalid-rows", async () => {
+    seedDirtyDatasetDir(tmpDir);
+    const capture = createCaptureLogger();
+    const opts = parseCliArgs(["--data-dir", tmpDir]);
+
+    const { exitCode } = await runCliPipeline(opts, {
+      logger: capture.logger,
+      isInteractive: false,
+    });
+
+    expect(exitCode).toBe(1);
+    expect(
+      capture.warns.some((w) => w.includes('column "Order Status": 1 row(s)'))
+    ).toBe(true);
+    expect(
+      capture.errors.some((e) => e.includes("--skip-invalid-rows"))
+    ).toBe(true);
+  });
+
+  it("proceeds in non-interactive mode when --skip-invalid-rows is provided", async () => {
+    seedDirtyDatasetDir(tmpDir);
+    const capture = createCaptureLogger();
+    const opts = parseCliArgs(["--data-dir", tmpDir, "--skip-invalid-rows"]);
+
+    const { exitCode, loaded } = await runCliPipeline(opts, {
+      logger: capture.logger,
+      isInteractive: false,
+    });
+
+    expect(exitCode).toBe(0);
+    expect(loaded.ok).toBe(true);
+    if (loaded.ok) {
+      expect(loaded.lines).toHaveLength(3);
+      expect(loaded.rejectedRows).toHaveLength(1);
+    }
+  });
+
+  it("prompts the user in interactive mode and respects both No (abort) and Yes (continue)", async () => {
+    seedDirtyDatasetDir(tmpDir);
+    const opts = parseCliArgs(["--data-dir", tmpDir]);
+
+    // User declines -> abort with exitCode 1
+    const declineCapture = createCaptureLogger();
+    const declined = await runCliPipeline(opts, {
+      logger: declineCapture.logger,
+      isInteractive: true,
+      confirmContinue: async () => false,
+    });
+    expect(declined.exitCode).toBe(1);
+    expect(
+      declineCapture.errors.some((e) => e.includes("Aborted by user"))
+    ).toBe(true);
+
+    // User confirms -> continue with exitCode 0 excluding the invalid row
+    const acceptCapture = createCaptureLogger();
+    const accepted = await runCliPipeline(opts, {
+      logger: acceptCapture.logger,
+      isInteractive: true,
+      confirmContinue: async () => true,
+    });
+    expect(accepted.exitCode).toBe(0);
+    expect(
+      acceptCapture.logs.some((l) => l.includes("3 normalized lines | 1 rejected"))
     ).toBe(true);
   });
 });

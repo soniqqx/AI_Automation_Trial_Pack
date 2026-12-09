@@ -44,6 +44,7 @@ export interface DataQualityReport {
   lazadaRawRows: number;
   tiktokRawRows: number;
   totalNormalizedRows: number;
+  rejectedRowCount: number;
   unknownSkuCount: number;
 }
 

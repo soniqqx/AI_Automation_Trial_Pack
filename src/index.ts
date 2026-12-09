@@ -1,10 +1,11 @@
 import "dotenv/config";
 import path from "node:path";
+import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import {
-  type DatasetDetectionResult,
-  detectDatasetsInDirectory,
-} from "./parsers/datasetDetector.js";
+  type LoadSalesDataResult,
+  loadSalesData,
+} from "./parsers/index.js";
 import { DATASET_TYPES } from "./parsers/schemaRegistry.js";
 
 export interface CliOptions {
@@ -13,6 +14,7 @@ export interface CliOptions {
   outputDir: string;
   sendLark: boolean;
   strictHeaders: boolean;
+  skipInvalidRows: boolean;
 }
 
 export function parseCliArgs(argv: string[]): CliOptions {
@@ -20,6 +22,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
   let dataDir = process.env.DATA_DIR || "./data";
   let sendLark = false;
   let strictHeaders = false;
+  let skipInvalidRows = false;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -33,6 +36,8 @@ export function parseCliArgs(argv: string[]): CliOptions {
       sendLark = true;
     } else if (arg === "--strict-headers") {
       strictHeaders = true;
+    } else if (arg === "--skip-invalid-rows") {
+      skipInvalidRows = true;
     }
   }
 
@@ -42,6 +47,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
     outputDir: process.env.OUTPUT_DIR || "./output",
     sendLark,
     strictHeaders,
+    skipInvalidRows,
   };
 }
 
@@ -51,57 +57,134 @@ export interface CliLogger {
   error: (message: string) => void;
 }
 
+export interface CliRuntimeDeps {
+  logger?: CliLogger;
+  isInteractive?: boolean;
+  confirmContinue?: (promptMessage: string) => Promise<boolean>;
+}
+
+async function defaultConfirmContinue(promptMessage: string): Promise<boolean> {
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+  });
+  try {
+    const answer = (await rl.question(promptMessage)).trim().toLowerCase();
+    return answer === "y" || answer === "yes";
+  } finally {
+    rl.close();
+  }
+}
+
 /**
- * Runs input dataset auto-detection and CSV schema validation for the CLI.
- * Returns the detection result along with the suggested process exit code (0 or 1).
+ * Executes the CLI data ingestion & validation pipeline (Phases 1–2).
+ * Handles file/header errors fail-fast and applies the quarantine policy for invalid rows:
+ * - --skip-invalid-rows: proceeds excluding invalid rows from metrics
+ * - interactive TTY: prints column-level summary and prompts user [y/N]
+ * - non-interactive without flag: aborts safely for Cron/CI reliability
  */
-export function runDatasetValidation(
+export async function runCliPipeline(
   options: CliOptions,
-  logger: CliLogger = console
-): { exitCode: number; detection: DatasetDetectionResult } {
+  deps: CliRuntimeDeps = {}
+): Promise<{ exitCode: number; loaded: LoadSalesDataResult }> {
+  const logger = deps.logger ?? console;
+  const isInteractive =
+    deps.isInteractive ?? Boolean(process.stdin.isTTY && process.stdout.isTTY);
+  const confirmContinue = deps.confirmContinue ?? defaultConfirmContinue;
+
   logger.log(
     `Morning Sales Brief Bot (targetDate=${options.targetDate}, dataDir=${options.dataDir}, outputDir=${options.outputDir}, strictHeaders=${options.strictHeaders})`
   );
 
-  const detection = detectDatasetsInDirectory(options.dataDir, {
+  const loaded = loadSalesData(options.dataDir, {
     strictHeaders: options.strictHeaders,
   });
 
-  if (!detection.valid) {
+  if (!loaded.ok) {
     logger.error(
-      `Dataset validation failed (${detection.errors.length} error(s)):`
+      `Dataset validation failed (${loaded.detection.errors.length} error(s)):`
     );
-    for (const err of detection.errors) {
+    for (const err of loaded.detection.errors) {
       const codeLabel = err.causeCode
         ? `${err.code}:${err.causeCode}`
         : err.code;
       logger.error(`  [ERROR] [${codeLabel}] ${err.message}`);
     }
-    return { exitCode: 1, detection };
+    return { exitCode: 1, loaded };
   }
 
   logger.log("Validated input datasets:");
   for (const dataset of DATASET_TYPES) {
-    const file = detection.datasets[dataset];
+    const file = loaded.detection.datasets[dataset];
     if (!file) continue;
     logger.log(
       `  - ${dataset.padEnd(8)} : ${file.fileName} (${file.matchedSchema.version}, ${file.dataRowCount} rows)`
     );
   }
 
-  if (detection.warnings.length > 0) {
-    for (const warning of detection.warnings) {
-      logger.warn(`  [WARN] [${warning.code}] ${warning.message}`);
+  for (const warning of loaded.detection.warnings) {
+    logger.warn(`  [WARN] [${warning.code}] ${warning.message}`);
+  }
+
+  if (loaded.rejectedRows.length > 0) {
+    logger.warn(
+      `[WARN] Detected ${loaded.rejectedRows.length} invalid row(s) excluded from normalized lines:`
+    );
+    for (const summary of loaded.rejectedSummary) {
+      const codeDetail = Object.entries(summary.codes)
+        .map(([code, count]) => `${code}: ${count}`)
+        .join(", ");
+      const rowPreview =
+        summary.rowNumbers.length <= 5
+          ? summary.rowNumbers.join(", ")
+          : `${summary.rowNumbers.slice(0, 5).join(", ")}, ...`;
+      logger.warn(
+        `  - ${summary.platform} (${summary.fileName}) | column "${summary.column}": ${summary.affectedRowCount} row(s) [${codeDetail}] (rows: ${rowPreview})`
+      );
+    }
+
+    if (options.skipInvalidRows) {
+      logger.warn(
+        `Proceeding with --skip-invalid-rows: ${loaded.rejectedRows.length} invalid row(s) will be excluded from metrics.`
+      );
+    } else if (isInteractive) {
+      const proceed = await confirmContinue(
+        `Continue excluding ${loaded.rejectedRows.length} invalid row(s) from metrics? [y/N] `
+      );
+      if (!proceed) {
+        logger.error("Aborted by user due to invalid rows.");
+        return { exitCode: 1, loaded };
+      }
+    } else {
+      logger.error(
+        "Aborting in non-interactive mode because invalid rows were detected. Fix the CSV or re-run with --skip-invalid-rows."
+      );
+      return { exitCode: 1, loaded };
     }
   }
 
-  logger.log("Dataset validation passed. Pipeline modules will be wired in Phase 2–5.");
-  return { exitCode: 0, detection };
+  const dq = loaded.dataQuality;
+  const shopeeClean = loaded.byPlatform.shopee.lines.length;
+  const lazadaClean = loaded.byPlatform.lazada.lines.length;
+  const tiktokClean = loaded.byPlatform.tiktok.lines.length;
+
+  logger.log("Normalized sales data ready:");
+  logger.log(
+    `  - Shopee   : ${dq.shopeeRawRows} raw -> ${shopeeClean} clean (${dq.shopeeDuplicateRowsRemoved} duplicate(s) removed)`
+  );
+  logger.log(`  - Lazada   : ${dq.lazadaRawRows} raw -> ${lazadaClean} clean`);
+  logger.log(`  - TikTok   : ${dq.tiktokRawRows} raw -> ${tiktokClean} clean`);
+  logger.log(
+    `  - Total    : ${dq.totalNormalizedRows} normalized lines | ${dq.rejectedRowCount} rejected | ${dq.unknownSkuCount} unknown SKU(s)`
+  );
+  logger.log("Pipeline Phase 3–5 (metrics, AI brief, output) will be wired next.");
+
+  return { exitCode: 0, loaded };
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const options = parseCliArgs(process.argv.slice(2));
-  const { exitCode } = runDatasetValidation(options);
+  const { exitCode } = await runCliPipeline(options);
   if (exitCode !== 0) {
     process.exitCode = exitCode;
   }
@@ -118,5 +201,5 @@ function isExecutedDirectly(): boolean {
 }
 
 if (isExecutedDirectly()) {
-  main();
+  void main();
 }
