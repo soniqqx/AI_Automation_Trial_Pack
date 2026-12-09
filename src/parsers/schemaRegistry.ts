@@ -16,6 +16,7 @@ export type OrderCanonicalField =
   | "rawSku"
   | "productName"
   | "quantity"
+  | "unitPriceThb"
   | "lineTotalThb";
 
 export type ProductCanonicalField = "sku" | "productName" | "listPriceThb";
@@ -63,6 +64,7 @@ export const HEADER_SCHEMA_REGISTRY: Readonly<
         "SKU Reference No.": "rawSku",
         "Product Name": "productName",
         Quantity: "quantity",
+        "Deal Price": "unitPriceThb",
         "Product Subtotal": "lineTotalThb",
       },
     },
@@ -163,4 +165,20 @@ export function getAllSchemaVersions(): readonly HeaderSchemaVersion[] {
 /** Returns the set of all known (required + optional) headers for a schema version. */
 export function getKnownHeaders(schema: HeaderSchemaVersion): Set<string> {
   return new Set([...schema.requiredHeaders, ...schema.optionalHeaders]);
+}
+
+/**
+ * Inverts a schema's columnMapping into a canonicalField -> rawCsvHeader lookup map
+ * so parsers can read values without hardcoding platform column names.
+ */
+export function buildFieldToHeaderMap(
+  schema: HeaderSchemaVersion
+): Partial<Record<CanonicalField, string>> {
+  const map: Partial<Record<CanonicalField, string>> = {};
+  for (const [rawHeader, canonicalField] of Object.entries(
+    schema.columnMapping
+  )) {
+    map[canonicalField] = rawHeader;
+  }
+  return map;
 }

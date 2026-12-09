@@ -1,6 +1,15 @@
 export type Platform = "shopee" | "lazada" | "tiktok";
 
-export type CanonicalStatus = "valid" | "cancelled" | "returned";
+/** Unified fulfillment status across all e-commerce platforms */
+export type OrderStatus =
+  | "to_ship"
+  | "shipping"
+  | "completed"
+  | "cancelled"
+  | "returned";
+
+/** Business aggregation bucket derived from OrderStatus */
+export type SalesCategory = "valid" | "cancelled" | "returned";
 
 export interface ProductMaster {
   sku: string;
@@ -15,12 +24,17 @@ export interface NormalizedOrderLine {
   orderDate: string;
   /** Thailand local timestamp in YYYY-MM-DD HH:mm format */
   orderTimestamp: string;
+  /** Original unedited status string from source CSV for auditability */
   rawStatus: string;
-  status: CanonicalStatus;
+  /** Unified cross-platform order status */
+  status: OrderStatus;
   rawSku: string;
   sku: string;
   productName: string;
   quantity: number;
+  /** Unit price in THB (from Deal Price / paidPrice / derived as lineTotalThb / quantity) */
+  unitPriceThb: number;
+  /** Source-of-truth line total in THB used for all sales calculations */
   lineTotalThb: number;
 }
 

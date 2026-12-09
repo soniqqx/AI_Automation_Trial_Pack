@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   DATASET_TYPES,
   HEADER_SCHEMA_REGISTRY,
+  buildFieldToHeaderMap,
   getAllSchemaVersions,
   getKnownHeaders,
   getSchemaVersions,
@@ -75,11 +76,16 @@ describe("HEADER_SCHEMA_REGISTRY", () => {
     }
   });
 
-  it("includes known optional headers in getKnownHeaders (e.g., Shopee Deal Price)", () => {
+  it("includes known optional headers in getKnownHeaders and maps Shopee Deal Price to unitPriceThb", () => {
     const shopeeV1 = getSchemaVersions("shopee")[0]!;
     const known = getKnownHeaders(shopeeV1);
     expect(known.has("Deal Price")).toBe(true);
     expect(known.has("Product Subtotal")).toBe(true);
+    expect(shopeeV1.columnMapping["Deal Price"]).toBe("unitPriceThb");
+
+    const fieldMap = buildFieldToHeaderMap(shopeeV1);
+    expect(fieldMap.unitPriceThb).toBe("Deal Price");
+    expect(fieldMap.lineTotalThb).toBe("Product Subtotal");
   });
 });
 
