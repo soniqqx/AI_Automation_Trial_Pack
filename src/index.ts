@@ -3,6 +3,14 @@ import path from "node:path";
 import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import {
+  describeColumnIssue,
+  formatDatasetError,
+  formatFullPlatformAbortLines,
+  formatRowPreview,
+  getDatasetLabel,
+  hasExcelDateIssue,
+} from "./output/cliMessages.js";
+import {
   type ExcelDateOrder,
   type LoadSalesDataResult,
   isValidIsoDate,
@@ -34,7 +42,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
       const rawDate = argv[i + 1] ?? "";
       if (!isValidIsoDate(rawDate)) {
         throw new Error(
-          `Invalid --date value "${rawDate}". Expected a valid calendar date in YYYY-MM-DD format.`
+          `รูปแบบวันที่ (--date) ไม่ถูกต้อง: "${rawDate}" — กรุณาระบุเป็น YYYY-MM-DD เช่น npm run brief -- --date 2026-12-07`
         );
       }
       targetDate = rawDate.trim();
@@ -53,7 +61,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
       const normalized = rawValue.toLowerCase();
       if (normalized !== "dmy" && normalized !== "mdy") {
         throw new Error(
-          `Invalid --excel-date-order value "${rawValue}". Expected "dmy" or "mdy".`
+          `ค่า --excel-date-order ไม่ถูกต้อง: "${rawValue}" — รองรับเฉพาะ "dmy" (วัน/เดือน/ปี) หรือ "mdy" (เดือน/วัน/ปี)`
         );
       }
       excelDateOrder = normalized;
@@ -124,21 +132,23 @@ export async function runCliPipeline(
 
   if (!loaded.ok) {
     if (loaded.stage === "products") {
+      logger.error("❌ ข้อมูลในไฟล์รายการสินค้าหลัก (products.csv) ไม่ถูกต้อง");
+      logger.error(`  รายละเอียด: ${loaded.error ?? "ไม่ทราบสาเหตุ"}`);
       logger.error(
-        `Products catalog validation failed: ${loaded.error ?? "Unknown products CSV error."}`
+        "  → ตรวจสอบว่าไม่มี SKU ซ้ำ ชื่อสินค้าไม่ว่าง และราคาเป็นตัวเลขที่ถูกต้อง"
       );
       return { exitCode: 1, loaded };
     }
 
     logger.error(
-      `Dataset validation failed (${loaded.detection.errors.length} error(s)):`
+      `❌ ไม่สามารถเริ่มทำงานได้ (พบปัญหาไฟล์นำเข้า ${loaded.detection.errors.length} รายการ)`
     );
-    for (const err of loaded.detection.errors) {
-      const codeLabel = err.causeCode
-        ? `${err.code}:${err.causeCode}`
-        : err.code;
-      logger.error(`  [ERROR] [${codeLabel}] ${err.message}`);
-    }
+    loaded.detection.errors.forEach((err, index) => {
+      const { problem, fix } = formatDatasetError(err);
+      logger.error("");
+      logger.error(`  ${index + 1}. ${problem}`);
+      logger.error(`     → ${fix}`);
+    });
     return { exitCode: 1, loaded };
   }
 
@@ -152,25 +162,23 @@ export async function runCliPipeline(
   }
 
   for (const warning of loaded.detection.warnings) {
-    logger.warn(`  [WARN] [${warning.code}] ${warning.message}`);
+    logger.warn(`  ⚠️  ${warning.message}`);
   }
 
   if (loaded.rejectedRows.length > 0) {
+    logger.warn("");
     logger.warn(
-      `[WARN] Detected ${loaded.rejectedRows.length} invalid row(s) excluded from normalized lines:`
+      `⚠️  พบข้อมูลที่ไม่ถูกต้อง ${loaded.rejectedRows.length} แถว (ไม่สามารถนำไปคำนวณได้)`
     );
     for (const summary of loaded.rejectedSummary) {
-      const codeDetail = Object.entries(summary.codes)
-        .map(([code, count]) => `${code}: ${count}`)
-        .join(", ");
-      const rowPreview =
-        summary.rowNumbers.length <= 5
-          ? summary.rowNumbers.join(", ")
-          : `${summary.rowNumbers.slice(0, 5).join(", ")}, ...`;
+      logger.warn("");
       logger.warn(
-        `  - ${summary.platform} (${summary.fileName}) | column "${summary.column}": ${summary.affectedRowCount} row(s) [${codeDetail}] (rows: ${rowPreview})`
+        `  • ${getDatasetLabel(summary.platform)} (${summary.fileName}) — คอลัมน์ "${summary.column}"`
       );
-      logger.warn(`    Reason: ${summary.sampleMessage}`);
+      logger.warn(
+        `    พบ ${summary.affectedRowCount} แถว (${formatRowPreview(summary.rowNumbers)})`
+      );
+      logger.warn(`    สาเหตุ: ${describeColumnIssue(summary)}`);
     }
 
     // Fail-fast if an entire platform had every row rejected (systemic file/format error)
@@ -178,31 +186,38 @@ export async function runCliPipeline(
       (p) => p.rawRowCount > 0 && p.lines.length === 0
     );
     if (fullyRejectedPlatforms.length > 0) {
-      const detail = fullyRejectedPlatforms
-        .map((p) => `${p.platform} (${p.fileName})`)
-        .join(", ");
-      logger.error(
-        `Aborting: all rows were rejected for ${detail} (0 valid rows remaining). Fix the input file or re-run with the suggested option above.`
+      const abortLines = formatFullPlatformAbortLines(
+        fullyRejectedPlatforms,
+        hasExcelDateIssue(loaded.rejectedSummary)
       );
+      for (const line of abortLines) {
+        logger.error(line);
+      }
       return { exitCode: 1, loaded };
     }
 
     if (options.skipInvalidRows) {
+      logger.warn("");
       logger.warn(
-        `Proceeding with --skip-invalid-rows: ${loaded.rejectedRows.length} invalid row(s) will be excluded from metrics.`
+        `⚠️  กำลังดำเนินการต่อโดยข้าม ${loaded.rejectedRows.length} แถวที่มีปัญหา (--skip-invalid-rows)`
       );
     } else if (isInteractive) {
       const proceed = await confirmContinue(
-        `Continue excluding ${loaded.rejectedRows.length} invalid row(s) from metrics? [y/N] `
+        `\nต้องการข้าม ${loaded.rejectedRows.length} แถวที่มีปัญหา แล้วคำนวณยอดขายต่อหรือไม่? [y/N] `
       );
       if (!proceed) {
-        logger.error("Aborted by user due to invalid rows.");
+        logger.error(
+          "❌ ยกเลิกการทำงานตามที่ผู้ใช้เลือก กรุณาแก้ไขข้อมูลในไฟล์ CSV แล้วลองใหม่อีกครั้ง"
+        );
         return { exitCode: 1, loaded };
       }
     } else {
+      logger.error("");
+      logger.error("❌ หยุดการทำงานเพื่อป้องกันยอดขายไม่ครบถ้วน");
       logger.error(
-        "Aborting in non-interactive mode because invalid rows were detected. Fix the CSV or re-run with --skip-invalid-rows."
+        "  → แก้ไขข้อมูลในไฟล์ CSV หรือรันใหม่พร้อมข้ามแถวที่เสียด้วยคำสั่ง:"
       );
+      logger.error("    npm run brief -- --skip-invalid-rows");
       return { exitCode: 1, loaded };
     }
   }
@@ -235,7 +250,7 @@ async function main(): Promise<void> {
     }
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    console.error(`[ERROR] ${message}`);
+    console.error(`❌ ${message}`);
     process.exitCode = 1;
   }
 }

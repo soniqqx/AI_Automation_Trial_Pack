@@ -94,15 +94,15 @@ describe("CLI argument parsing", () => {
 
   it("throws on invalid --excel-date-order values", () => {
     expect(() => parseCliArgs(["--excel-date-order", "ymd"])).toThrow(
-      /Invalid --excel-date-order/i
+      /--excel-date-order/
     );
   });
 
   it("throws on invalid --date formats or non-existent calendar dates", () => {
     for (const bad of ["07-12-2026", "2026-02-30", "abc", ""]) {
-      expect(() => parseCliArgs(["--date", bad])).toThrow(/Invalid --date/i);
+      expect(() => parseCliArgs(["--date", bad])).toThrow(/--date/);
     }
-    expect(() => parseCliArgs(["--date"])).toThrow(/Invalid --date/i);
+    expect(() => parseCliArgs(["--date"])).toThrow(/--date/);
   });
 });
 
@@ -148,7 +148,9 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     expect(exitCode).toBe(1);
     expect(loaded.ok).toBe(false);
     expect(
-      capture.errors.some((e) => e.includes("INVALID_FILE:INVALID_EXTENSION"))
+      capture.errors.some(
+        (e) => e.includes('ไฟล์ "wrong.xlsx"') && e.includes(".csv")
+      )
     ).toBe(true);
   });
 
@@ -164,7 +166,7 @@ describe("CLI Phase 1–2 pipeline integration", () => {
 
     expect(exitCode).toBe(1);
     expect(
-      capture.warns.some((w) => w.includes('column "Order Status": 1 row(s)'))
+      capture.warns.some((w) => w.includes('คอลัมน์ "Order Status"'))
     ).toBe(true);
     expect(
       capture.errors.some((e) => e.includes("--skip-invalid-rows"))
@@ -202,7 +204,7 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     });
     expect(declined.exitCode).toBe(1);
     expect(
-      declineCapture.errors.some((e) => e.includes("Aborted by user"))
+      declineCapture.errors.some((e) => e.includes("ยกเลิกการทำงาน"))
     ).toBe(true);
 
     // User confirms -> continue with exitCode 0 excluding the invalid row
@@ -265,16 +267,16 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     expect(withoutFlag.exitCode).toBe(1);
     expect(promptCalled).toBe(false);
     expect(
-      defaultCapture.warns.some((w) =>
-        w.includes("Reason: Ambiguous slash date")
-      )
-    ).toBe(true);
-    expect(
-      defaultCapture.warns.some((w) => w.includes("--excel-date-order dmy|mdy"))
+      defaultCapture.warns.some((w) => w.includes("Excel"))
     ).toBe(true);
     expect(
       defaultCapture.errors.some((e) =>
-        e.includes("all rows were rejected for shopee (shopee_excel.csv)")
+        e.includes("Shopee (shopee_excel.csv)")
+      )
+    ).toBe(true);
+    expect(
+      defaultCapture.errors.some((e) =>
+        e.includes("--excel-date-order dmy")
       )
     ).toBe(true);
 
@@ -310,9 +312,7 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     expect(exitCode).toBe(1);
     expect(loaded.ok).toBe(false);
     expect(
-      capture.errors.some((e) =>
-        e.includes("Products catalog validation failed")
-      )
+      capture.errors.some((e) => e.includes("products.csv"))
     ).toBe(true);
   });
 });

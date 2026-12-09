@@ -73,6 +73,8 @@ export interface ColumnErrorSummary {
   codes: Partial<Record<RowValidationErrorCode, number>>;
   /** First error message observed for this column to make CLI diagnostics actionable */
   sampleMessage: string;
+  /** First raw cell value that failed validation in this column */
+  sampleRawValue: string;
 }
 
 /**
@@ -98,6 +100,7 @@ export function summarizeRejectedRows(
           rowNumbers: [],
           codes: {},
           sampleMessage: issue.message,
+          sampleRawValue: issue.rawValue,
         };
         byKey.set(key, summary);
       }
