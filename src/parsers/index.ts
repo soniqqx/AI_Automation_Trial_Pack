@@ -31,7 +31,8 @@ export interface LoadSalesDataOptions {
 
 export interface LoadSalesDataFailure {
   ok: false;
-  stage: "dataset_detection";
+  stage: "dataset_detection" | "products";
+  error?: string;
   detection: DatasetDetectionResult;
   products: Map<string, ProductMaster>;
   lines: NormalizedOrderLine[];
@@ -113,10 +114,25 @@ export function loadSalesData(
   const lazadaFile = detection.datasets.lazada;
   const tiktokFile = detection.datasets.tiktok;
 
-  const products = loadProductsMaster(
-    productsFile.filePath,
-    productsFile.matchedSchema
-  );
+  let products: Map<string, ProductMaster>;
+  try {
+    products = loadProductsMaster(
+      productsFile.filePath,
+      productsFile.matchedSchema
+    );
+  } catch (err) {
+    return {
+      ok: false,
+      stage: "products",
+      error: err instanceof Error ? err.message : String(err),
+      detection,
+      products: new Map(),
+      lines: [],
+      rejectedRows: [],
+      rejectedSummary: [],
+      dataQuality: null,
+    };
+  }
 
   const shopee = parseShopeeOrders(
     shopeeFile.filePath,
@@ -178,6 +194,7 @@ export {
   type ExcelDateOrder,
   type ParseDateOptions,
   isCountedAsSale,
+  isValidIsoDate,
   normalizeOrderStatus,
   normalizeSku,
   parsePlatformDate,

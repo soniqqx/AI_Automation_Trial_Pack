@@ -97,6 +97,13 @@ describe("CLI argument parsing", () => {
       /Invalid --excel-date-order/i
     );
   });
+
+  it("throws on invalid --date formats or non-existent calendar dates", () => {
+    for (const bad of ["07-12-2026", "2026-02-30", "abc", ""]) {
+      expect(() => parseCliArgs(["--date", bad])).toThrow(/Invalid --date/i);
+    }
+    expect(() => parseCliArgs(["--date"])).toThrow(/Invalid --date/i);
+  });
 });
 
 describe("CLI Phase 1–2 pipeline integration", () => {
@@ -241,13 +248,22 @@ describe("CLI Phase 1–2 pipeline integration", () => {
       "utf8"
     );
 
-    // Without --excel-date-order -> aborts with a clear Excel hint
+    // Without --excel-date-order -> aborts immediately without prompting even in interactive mode or with --skip-invalid-rows
+    let promptCalled = false;
     const defaultCapture = createCaptureLogger();
     const withoutFlag = await runCliPipeline(
-      parseCliArgs(["--data-dir", tmpDir]),
-      { logger: defaultCapture.logger, isInteractive: false }
+      parseCliArgs(["--data-dir", tmpDir, "--skip-invalid-rows"]),
+      {
+        logger: defaultCapture.logger,
+        isInteractive: true,
+        confirmContinue: async () => {
+          promptCalled = true;
+          return true;
+        },
+      }
     );
     expect(withoutFlag.exitCode).toBe(1);
+    expect(promptCalled).toBe(false);
     expect(
       defaultCapture.warns.some((w) =>
         w.includes("Reason: Ambiguous slash date")
@@ -255,6 +271,11 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     ).toBe(true);
     expect(
       defaultCapture.warns.some((w) => w.includes("--excel-date-order dmy|mdy"))
+    ).toBe(true);
+    expect(
+      defaultCapture.errors.some((e) =>
+        e.includes("all rows were rejected for shopee (shopee_excel.csv)")
+      )
     ).toBe(true);
 
     // With --excel-date-order dmy -> parses cleanly as 2026-12-06
@@ -270,5 +291,28 @@ describe("CLI Phase 1–2 pipeline integration", () => {
       expect(shopeeLine?.orderDate).toBe("2026-12-06");
       expect(shopeeLine?.orderTimestamp).toBe("2026-12-06 20:37");
     }
+  });
+
+  it("returns exitCode 1 with a clean error message when products.csv fails validation", async () => {
+    seedDirtyDatasetDir(tmpDir);
+    fs.writeFileSync(
+      path.join(tmpDir, "products.csv"),
+      "sku,product_name,list_price_thb\nBT0750,Bottle,not-a-price\n",
+      "utf8"
+    );
+
+    const capture = createCaptureLogger();
+    const { exitCode, loaded } = await runCliPipeline(
+      parseCliArgs(["--data-dir", tmpDir]),
+      { logger: capture.logger, isInteractive: false }
+    );
+
+    expect(exitCode).toBe(1);
+    expect(loaded.ok).toBe(false);
+    expect(
+      capture.errors.some((e) =>
+        e.includes("Products catalog validation failed")
+      )
+    ).toBe(true);
   });
 });

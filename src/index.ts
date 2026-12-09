@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import {
   type ExcelDateOrder,
   type LoadSalesDataResult,
+  isValidIsoDate,
   loadSalesData,
 } from "./parsers/index.js";
 import { DATASET_TYPES } from "./parsers/schemaRegistry.js";
@@ -29,8 +30,14 @@ export function parseCliArgs(argv: string[]): CliOptions {
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === "--date" && argv[i + 1]) {
-      targetDate = argv[i + 1]!;
+    if (arg === "--date") {
+      const rawDate = argv[i + 1] ?? "";
+      if (!isValidIsoDate(rawDate)) {
+        throw new Error(
+          `Invalid --date value "${rawDate}". Expected a valid calendar date in YYYY-MM-DD format.`
+        );
+      }
+      targetDate = rawDate.trim();
       i++;
     } else if (arg === "--data-dir" && argv[i + 1]) {
       dataDir = argv[i + 1]!;
@@ -116,6 +123,13 @@ export async function runCliPipeline(
   });
 
   if (!loaded.ok) {
+    if (loaded.stage === "products") {
+      logger.error(
+        `Products catalog validation failed: ${loaded.error ?? "Unknown products CSV error."}`
+      );
+      return { exitCode: 1, loaded };
+    }
+
     logger.error(
       `Dataset validation failed (${loaded.detection.errors.length} error(s)):`
     );
@@ -159,6 +173,20 @@ export async function runCliPipeline(
       logger.warn(`    Reason: ${summary.sampleMessage}`);
     }
 
+    // Fail-fast if an entire platform had every row rejected (systemic file/format error)
+    const fullyRejectedPlatforms = Object.values(loaded.byPlatform).filter(
+      (p) => p.rawRowCount > 0 && p.lines.length === 0
+    );
+    if (fullyRejectedPlatforms.length > 0) {
+      const detail = fullyRejectedPlatforms
+        .map((p) => `${p.platform} (${p.fileName})`)
+        .join(", ");
+      logger.error(
+        `Aborting: all rows were rejected for ${detail} (0 valid rows remaining). Fix the input file or re-run with the suggested option above.`
+      );
+      return { exitCode: 1, loaded };
+    }
+
     if (options.skipInvalidRows) {
       logger.warn(
         `Proceeding with --skip-invalid-rows: ${loaded.rejectedRows.length} invalid row(s) will be excluded from metrics.`
@@ -199,10 +227,16 @@ export async function runCliPipeline(
 }
 
 async function main(): Promise<void> {
-  const options = parseCliArgs(process.argv.slice(2));
-  const { exitCode } = await runCliPipeline(options);
-  if (exitCode !== 0) {
-    process.exitCode = exitCode;
+  try {
+    const options = parseCliArgs(process.argv.slice(2));
+    const { exitCode } = await runCliPipeline(options);
+    if (exitCode !== 0) {
+      process.exitCode = exitCode;
+    }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(`[ERROR] ${message}`);
+    process.exitCode = 1;
   }
 }
 

@@ -122,6 +122,24 @@ function pad2(value: number): string {
   return String(value).padStart(2, "0");
 }
 
+/** Returns true if the string is a valid calendar date in strict YYYY-MM-DD format. */
+export function isValidIsoDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!match) return false;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+
+  const check = new Date(Date.UTC(year, month - 1, day));
+  return (
+    check.getUTCFullYear() === year &&
+    check.getUTCMonth() === month - 1 &&
+    check.getUTCDate() === day
+  );
+}
+
 function formatValidatedDateTime(
   year: number,
   month: number,

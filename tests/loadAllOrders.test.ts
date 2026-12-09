@@ -135,4 +135,31 @@ describe("loadSalesData (Unified Phase 2 Loader)", () => {
     expect(result.stage).toBe("dataset_detection");
     expect(result.dataQuality).toBeNull();
   });
+
+  it("returns a structured products failure instead of throwing when products.csv has invalid data", () => {
+    fs.writeFileSync(
+      path.join(tmpDir, "products.csv"),
+      "sku,product_name,list_price_thb\nBT0750,Bottle,free\n",
+      "utf8"
+    );
+    fs.copyFileSync(
+      path.join(REAL_DATA_DIR, "shopee_orders.csv"),
+      path.join(tmpDir, "shopee_orders.csv")
+    );
+    fs.copyFileSync(
+      path.join(REAL_DATA_DIR, "lazada_orders.csv"),
+      path.join(tmpDir, "lazada_orders.csv")
+    );
+    fs.copyFileSync(
+      path.join(REAL_DATA_DIR, "tiktok_orders.csv"),
+      path.join(tmpDir, "tiktok_orders.csv")
+    );
+
+    const result = loadSalesData(tmpDir);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.stage).toBe("products");
+    expect(result.error).toMatch(/Invalid THB amount/i);
+    expect(result.dataQuality).toBeNull();
+  });
 });
