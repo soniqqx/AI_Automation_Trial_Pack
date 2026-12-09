@@ -8,6 +8,7 @@ import type {
 } from "../types/sales.js";
 import { validateCsvFile } from "./csvValidator.js";
 import {
+  type ExcelDateOrder,
   type ParsedOrderDate,
   normalizeOrderStatus,
   parsePlatformDate,
@@ -70,6 +71,8 @@ export interface ColumnErrorSummary {
   affectedRowCount: number;
   rowNumbers: number[];
   codes: Partial<Record<RowValidationErrorCode, number>>;
+  /** First error message observed for this column to make CLI diagnostics actionable */
+  sampleMessage: string;
 }
 
 /**
@@ -94,6 +97,7 @@ export function summarizeRejectedRows(
           affectedRowCount: 0,
           rowNumbers: [],
           codes: {},
+          sampleMessage: issue.message,
         };
         byKey.set(key, summary);
       }
@@ -162,7 +166,8 @@ export function validateDateField(
   platform: Platform,
   rawValue: string,
   column: string,
-  issues: RowValidationIssue[]
+  issues: RowValidationIssue[],
+  excelDateOrder?: ExcelDateOrder
 ): ParsedOrderDate | null {
   const trimmed = rawValue.trim();
   if (!trimmed) {
@@ -177,7 +182,7 @@ export function validateDateField(
   }
 
   try {
-    return parsePlatformDate(platform, trimmed);
+    return parsePlatformDate(platform, trimmed, { excelDateOrder });
   } catch (err) {
     issues.push({
       column,

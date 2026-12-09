@@ -3,6 +3,7 @@ import path from "node:path";
 import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import {
+  type ExcelDateOrder,
   type LoadSalesDataResult,
   loadSalesData,
 } from "./parsers/index.js";
@@ -15,6 +16,7 @@ export interface CliOptions {
   sendLark: boolean;
   strictHeaders: boolean;
   skipInvalidRows: boolean;
+  excelDateOrder?: ExcelDateOrder;
 }
 
 export function parseCliArgs(argv: string[]): CliOptions {
@@ -23,6 +25,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
   let sendLark = false;
   let strictHeaders = false;
   let skipInvalidRows = false;
+  let excelDateOrder: ExcelDateOrder | undefined;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -38,6 +41,16 @@ export function parseCliArgs(argv: string[]): CliOptions {
       strictHeaders = true;
     } else if (arg === "--skip-invalid-rows") {
       skipInvalidRows = true;
+    } else if (arg === "--excel-date-order") {
+      const rawValue = argv[i + 1] ?? "";
+      const normalized = rawValue.toLowerCase();
+      if (normalized !== "dmy" && normalized !== "mdy") {
+        throw new Error(
+          `Invalid --excel-date-order value "${rawValue}". Expected "dmy" or "mdy".`
+        );
+      }
+      excelDateOrder = normalized;
+      i++;
     }
   }
 
@@ -48,6 +61,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
     sendLark,
     strictHeaders,
     skipInvalidRows,
+    excelDateOrder,
   };
 }
 
@@ -98,6 +112,7 @@ export async function runCliPipeline(
 
   const loaded = loadSalesData(options.dataDir, {
     strictHeaders: options.strictHeaders,
+    excelDateOrder: options.excelDateOrder,
   });
 
   if (!loaded.ok) {
@@ -141,6 +156,7 @@ export async function runCliPipeline(
       logger.warn(
         `  - ${summary.platform} (${summary.fileName}) | column "${summary.column}": ${summary.affectedRowCount} row(s) [${codeDetail}] (rows: ${rowPreview})`
       );
+      logger.warn(`    Reason: ${summary.sampleMessage}`);
     }
 
     if (options.skipInvalidRows) {

@@ -88,6 +88,62 @@ describe("parsePlatformDate", () => {
     });
   });
 
+  it("parses unambiguous year-first Shopee timestamps and single-digit hours across platforms", () => {
+    expect(parsePlatformDate("shopee", "2026-12-7 8:28")).toEqual({
+      orderDate: "2026-12-07",
+      orderTimestamp: "2026-12-07 08:28",
+    });
+    expect(parsePlatformDate("shopee", "2026/12/07 8:28:15")).toEqual({
+      orderDate: "2026-12-07",
+      orderTimestamp: "2026-12-07 08:28",
+    });
+    expect(parsePlatformDate("shopee", "2026-12-07T08:28:00")).toEqual({
+      orderDate: "2026-12-07",
+      orderTimestamp: "2026-12-07 08:28",
+    });
+    expect(parsePlatformDate("lazada", "7 Dec 2026 8:05")).toEqual({
+      orderDate: "2026-12-07",
+      orderTimestamp: "2026-12-07 08:05",
+    });
+    expect(parsePlatformDate("tiktok", "7/12/2569 8:05")).toEqual({
+      orderDate: "2026-12-07",
+      orderTimestamp: "2026-12-07 08:05",
+    });
+  });
+
+  it("rejects ambiguous Excel slash dates on Shopee/Lazada by default with an actionable hint", () => {
+    expect(() => parsePlatformDate("shopee", "6/12/2026 20:37")).toThrow(
+      /--excel-date-order dmy\|mdy/
+    );
+    expect(() => parsePlatformDate("lazada", "12/6/2026 8:28")).toThrow(
+      /likely reformatted by Excel/i
+    );
+  });
+
+  it("parses Excel slash dates on Shopee/Lazada when excelDateOrder is explicitly set", () => {
+    expect(
+      parsePlatformDate("shopee", "6/12/2026 20:37", { excelDateOrder: "dmy" })
+    ).toEqual({
+      orderDate: "2026-12-06",
+      orderTimestamp: "2026-12-06 20:37",
+    });
+    expect(
+      parsePlatformDate("shopee", "12/6/2026 8:28", { excelDateOrder: "mdy" })
+    ).toEqual({
+      orderDate: "2026-12-06",
+      orderTimestamp: "2026-12-06 08:28",
+    });
+    expect(
+      parsePlatformDate("lazada", "7/12/2026 9:05", { excelDateOrder: "dmy" })
+    ).toEqual({
+      orderDate: "2026-12-07",
+      orderTimestamp: "2026-12-07 09:05",
+    });
+    expect(() =>
+      parsePlatformDate("shopee", "6/12/2569 20:37", { excelDateOrder: "dmy" })
+    ).toThrow(/Expected CE year/i);
+  });
+
   it("rejects invalid formats, non-existent calendar dates, and non-BE TikTok years", () => {
     expect(() => parsePlatformDate("shopee", "2026-02-30 10:00")).toThrow();
     expect(() => parsePlatformDate("shopee", "2026-12-07 25:00")).toThrow();

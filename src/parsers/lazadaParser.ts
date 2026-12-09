@@ -1,6 +1,6 @@
 import path from "node:path";
 import type { NormalizedOrderLine, ProductMaster } from "../types/sales.js";
-import { normalizeSku } from "./normalizers.js";
+import { type ExcelDateOrder, normalizeSku } from "./normalizers.js";
 import {
   type PlatformParseResult,
   type RejectedOrderRow,
@@ -27,7 +27,8 @@ import {
 export function parseLazadaOrders(
   filePath: string,
   products: ReadonlyMap<string, ProductMaster>,
-  matchedSchema?: HeaderSchemaVersion
+  matchedSchema?: HeaderSchemaVersion,
+  options: { excelDateOrder?: ExcelDateOrder } = {}
 ): PlatformParseResult {
   const schema = resolvePlatformSchema(filePath, "lazada", matchedSchema);
   const fieldToHeader = buildFieldToHeaderMap(schema);
@@ -73,7 +74,8 @@ export function parseLazadaOrders(
       "lazada",
       row[dateCol] ?? "",
       dateCol,
-      issues
+      issues,
+      options.excelDateOrder
     );
     const rawStatusValue = (row[statusCol] ?? "").trim();
     const status = validateStatusField(

@@ -9,6 +9,7 @@ import {
   detectDatasetsInDirectory,
 } from "./datasetDetector.js";
 import { parseLazadaOrders } from "./lazadaParser.js";
+import type { ExcelDateOrder } from "./normalizers.js";
 import { loadProductsMaster } from "./productsParser.js";
 import {
   type ColumnErrorSummary,
@@ -24,6 +25,8 @@ export interface LoadSalesDataOptions {
   strictHeaders?: boolean;
   /** Optional schema registry override (useful for testing). */
   registry?: DetectDatasetsOptions["registry"];
+  /** Explicit day/month order when reading Excel-reformatted slash dates on Shopee/Lazada. */
+  excelDateOrder?: ExcelDateOrder;
 }
 
 export interface LoadSalesDataFailure {
@@ -118,12 +121,14 @@ export function loadSalesData(
   const shopee = parseShopeeOrders(
     shopeeFile.filePath,
     products,
-    shopeeFile.matchedSchema
+    shopeeFile.matchedSchema,
+    { excelDateOrder: options.excelDateOrder }
   );
   const lazada = parseLazadaOrders(
     lazadaFile.filePath,
     products,
-    lazadaFile.matchedSchema
+    lazadaFile.matchedSchema,
+    { excelDateOrder: options.excelDateOrder }
   );
   const tiktok = parseTiktokOrders(
     tiktokFile.filePath,
@@ -170,6 +175,8 @@ export {
   isSystemIgnoredFile,
 } from "./datasetDetector.js";
 export {
+  type ExcelDateOrder,
+  type ParseDateOptions,
   isCountedAsSale,
   normalizeOrderStatus,
   normalizeSku,

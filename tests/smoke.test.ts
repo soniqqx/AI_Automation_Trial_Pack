@@ -72,7 +72,7 @@ describe("CLI argument parsing", () => {
     expect(opts.skipInvalidRows).toBe(false);
   });
 
-  it("parses custom --date, --data-dir, --strict-headers, --skip-invalid-rows, and --send-lark flags", () => {
+  it("parses custom --date, --data-dir, --strict-headers, --skip-invalid-rows, --excel-date-order, and --send-lark flags", () => {
     const opts = parseCliArgs([
       "--date",
       "2026-12-06",
@@ -80,13 +80,22 @@ describe("CLI argument parsing", () => {
       "./custom-data",
       "--strict-headers",
       "--skip-invalid-rows",
+      "--excel-date-order",
+      "DMY",
       "--send-lark",
     ]);
     expect(opts.targetDate).toBe("2026-12-06");
     expect(opts.dataDir).toBe("./custom-data");
     expect(opts.strictHeaders).toBe(true);
     expect(opts.skipInvalidRows).toBe(true);
+    expect(opts.excelDateOrder).toBe("dmy");
     expect(opts.sendLark).toBe(true);
+  });
+
+  it("throws on invalid --excel-date-order values", () => {
+    expect(() => parseCliArgs(["--excel-date-order", "ymd"])).toThrow(
+      /Invalid --excel-date-order/i
+    );
   });
 });
 
@@ -200,5 +209,66 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     expect(
       acceptCapture.logs.some((l) => l.includes("3 normalized lines | 1 rejected"))
     ).toBe(true);
+  });
+
+  it("reports an actionable Excel date reason by default and succeeds when --excel-date-order dmy is set", async () => {
+    fs.copyFileSync(
+      path.join(REAL_DATA_DIR, "products.csv"),
+      path.join(tmpDir, "products.csv")
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, "shopee_excel.csv"),
+      [
+        "Order ID,Order Creation Date,Order Status,SKU Reference No.,Product Name,Quantity,Deal Price,Product Subtotal",
+        "SP001,6/12/2026 20:37,To ship,GC-0640,Glass Food Container 640 ml,3,220,660",
+      ].join("\n"),
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, "lazada.csv"),
+      [
+        "orderNumber,createTime,status,sellerSku,itemName,paidPrice",
+        "LZ001,07 Dec 2026 11:00,delivered,bt0750,BOTTLE,590.00",
+      ].join("\n"),
+      "utf8"
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, "tiktok.csv"),
+      [
+        "หมายเลขคำสั่งซื้อ,วันที่สั่งซื้อ,สถานะ,SKU ผู้ขาย,ชื่อสินค้า,จำนวน,ราคารวม",
+        'TT001,07/12/2569 12:00,สำเร็จ,BT 0750,Bottle,1,"฿590.00"',
+      ].join("\n"),
+      "utf8"
+    );
+
+    // Without --excel-date-order -> aborts with a clear Excel hint
+    const defaultCapture = createCaptureLogger();
+    const withoutFlag = await runCliPipeline(
+      parseCliArgs(["--data-dir", tmpDir]),
+      { logger: defaultCapture.logger, isInteractive: false }
+    );
+    expect(withoutFlag.exitCode).toBe(1);
+    expect(
+      defaultCapture.warns.some((w) =>
+        w.includes("Reason: Ambiguous slash date")
+      )
+    ).toBe(true);
+    expect(
+      defaultCapture.warns.some((w) => w.includes("--excel-date-order dmy|mdy"))
+    ).toBe(true);
+
+    // With --excel-date-order dmy -> parses cleanly as 2026-12-06
+    const explicitCapture = createCaptureLogger();
+    const withFlag = await runCliPipeline(
+      parseCliArgs(["--data-dir", tmpDir, "--excel-date-order", "dmy"]),
+      { logger: explicitCapture.logger, isInteractive: false }
+    );
+    expect(withFlag.exitCode).toBe(0);
+    expect(withFlag.loaded.ok).toBe(true);
+    if (withFlag.loaded.ok) {
+      const shopeeLine = withFlag.loaded.byPlatform.shopee.lines[0];
+      expect(shopeeLine?.orderDate).toBe("2026-12-06");
+      expect(shopeeLine?.orderTimestamp).toBe("2026-12-06 20:37");
+    }
   });
 });

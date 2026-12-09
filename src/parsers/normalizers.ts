@@ -11,6 +11,14 @@ export interface ParsedOrderDate {
   orderTimestamp: string;
 }
 
+/** Explicit day/month order used only when reading Excel-reformatted slash dates. */
+export type ExcelDateOrder = "dmy" | "mdy";
+
+export interface ParseDateOptions {
+  /** Opt-in order for ambiguous Excel slash dates (e.g. "6/12/2026 20:37"). */
+  excelDateOrder?: ExcelDateOrder;
+}
+
 const MONTH_NAME_TO_NUMBER: Readonly<Record<string, number>> = {
   jan: 1,
   feb: 2,
@@ -150,62 +158,122 @@ function formatValidatedDateTime(
   return { orderDate, orderTimestamp };
 }
 
+const ISO_DATE_TIME_REGEX =
+  /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[T\s]+(\d{1,2}):(\d{2})(?::\d{2})?$/;
+
+const LAZADA_DATE_TIME_REGEX =
+  /^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+(\d{1,2}):(\d{2})(?::\d{2})?$/;
+
+const SLASH_DATE_TIME_REGEX =
+  /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::\d{2})?$/;
+
+function parseSlashCeDate(
+  trimmed: string,
+  rawTimestamp: string,
+  excelDateOrder?: ExcelDateOrder
+): ParsedOrderDate | null {
+  const match = SLASH_DATE_TIME_REGEX.exec(trimmed);
+  if (!match) return null;
+
+  if (!excelDateOrder) {
+    throw new Error(
+      `Ambiguous slash date "${rawTimestamp}" (likely reformatted by Excel). ` +
+        `Windows/Mac locales differ (D/M/YYYY vs M/D/YYYY), so auto-guessing is disabled. ` +
+        `Use the raw CSV export or pass --excel-date-order dmy|mdy.`
+    );
+  }
+
+  const first = Number(match[1]);
+  const second = Number(match[2]);
+  const year = Number(match[3]);
+  if (year >= MIN_BUDDHIST_ERA_YEAR) {
+    throw new Error(
+      `Expected CE year (< ${MIN_BUDDHIST_ERA_YEAR}) in slash date: "${rawTimestamp}"`
+    );
+  }
+  const month = excelDateOrder === "dmy" ? second : first;
+  const day = excelDateOrder === "dmy" ? first : second;
+
+  return formatValidatedDateTime(
+    year,
+    month,
+    day,
+    Number(match[4]),
+    Number(match[5]),
+    rawTimestamp
+  );
+}
+
 /**
  * Parses platform-specific Thailand local timestamps into standardized
  * YYYY-MM-DD and YYYY-MM-DD HH:mm strings.
- * - shopee: "YYYY-MM-DD HH:mm" (optional ":ss")
- * - lazada: "DD MMM YYYY HH:mm" (optional ":ss")
- * - tiktok: "DD/MM/YYYY HH:mm" in Buddhist Era (BE year - 543)
+ * - shopee: unambiguous year-first "YYYY-MM-DD H:mm" / "YYYY/MM/DD H:mm" / ISO "T"
+ * - lazada: "DD MMM YYYY H:mm" (optional ":ss")
+ * - tiktok: "DD/MM/YYYY H:mm" in Buddhist Era (BE year - 543)
+ *
+ * For Shopee/Lazada files re-saved in Excel as "D/M/YYYY H:mm" or "M/D/YYYY H:mm",
+ * parsing requires an explicit options.excelDateOrder ("dmy" | "mdy") to prevent
+ * silent day/month swaps across Windows and macOS locales.
  */
 export function parsePlatformDate(
   platform: Platform,
-  rawTimestamp: string
+  rawTimestamp: string,
+  options: ParseDateOptions = {}
 ): ParsedOrderDate {
   const trimmed = rawTimestamp.trim();
 
   if (platform === "shopee") {
-    const match = /^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::\d{2})?$/.exec(
-      trimmed
-    );
-    if (!match) {
-      throw new Error(`Invalid Shopee timestamp format: "${rawTimestamp}"`);
+    const isoMatch = ISO_DATE_TIME_REGEX.exec(trimmed);
+    if (isoMatch) {
+      return formatValidatedDateTime(
+        Number(isoMatch[1]),
+        Number(isoMatch[2]),
+        Number(isoMatch[3]),
+        Number(isoMatch[4]),
+        Number(isoMatch[5]),
+        rawTimestamp
+      );
     }
-    return formatValidatedDateTime(
-      Number(match[1]),
-      Number(match[2]),
-      Number(match[3]),
-      Number(match[4]),
-      Number(match[5]),
-      rawTimestamp
+
+    const slashDate = parseSlashCeDate(
+      trimmed,
+      rawTimestamp,
+      options.excelDateOrder
     );
+    if (slashDate) return slashDate;
+
+    throw new Error(`Invalid Shopee timestamp format: "${rawTimestamp}"`);
   }
 
   if (platform === "lazada") {
-    const match =
-      /^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+(\d{2}):(\d{2})(?::\d{2})?$/.exec(
-        trimmed
+    const match = LAZADA_DATE_TIME_REGEX.exec(trimmed);
+    if (match) {
+      const monthNum = MONTH_NAME_TO_NUMBER[match[2]!.toLowerCase()];
+      if (!monthNum) {
+        throw new Error(`Unknown month in Lazada timestamp: "${rawTimestamp}"`);
+      }
+      return formatValidatedDateTime(
+        Number(match[3]),
+        monthNum,
+        Number(match[1]),
+        Number(match[4]),
+        Number(match[5]),
+        rawTimestamp
       );
-    if (!match) {
-      throw new Error(`Invalid Lazada timestamp format: "${rawTimestamp}"`);
     }
-    const monthNum = MONTH_NAME_TO_NUMBER[match[2]!.toLowerCase()];
-    if (!monthNum) {
-      throw new Error(`Unknown month in Lazada timestamp: "${rawTimestamp}"`);
-    }
-    return formatValidatedDateTime(
-      Number(match[3]),
-      monthNum,
-      Number(match[1]),
-      Number(match[4]),
-      Number(match[5]),
-      rawTimestamp
+
+    const slashDate = parseSlashCeDate(
+      trimmed,
+      rawTimestamp,
+      options.excelDateOrder
     );
+    if (slashDate) return slashDate;
+
+    throw new Error(`Invalid Lazada timestamp format: "${rawTimestamp}"`);
   }
 
-  // tiktok (Buddhist Era DD/MM/YYYY HH:mm)
-  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{2}):(\d{2})(?::\d{2})?$/.exec(
-    trimmed
-  );
+  // tiktok (Buddhist Era DD/MM/YYYY H:mm)
+  const match = SLASH_DATE_TIME_REGEX.exec(trimmed);
   if (!match) {
     throw new Error(`Invalid TikTok timestamp format: "${rawTimestamp}"`);
   }

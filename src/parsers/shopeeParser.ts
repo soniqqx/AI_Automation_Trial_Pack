@@ -1,6 +1,10 @@
 import path from "node:path";
 import type { NormalizedOrderLine, ProductMaster } from "../types/sales.js";
-import { normalizeSku, roundThb } from "./normalizers.js";
+import {
+  type ExcelDateOrder,
+  normalizeSku,
+  roundThb,
+} from "./normalizers.js";
 import {
   type PlatformParseResult,
   type RejectedOrderRow,
@@ -35,7 +39,8 @@ function buildExactRowFingerprint(row: Readonly<Record<string, string>>): string
 export function parseShopeeOrders(
   filePath: string,
   products: ReadonlyMap<string, ProductMaster>,
-  matchedSchema?: HeaderSchemaVersion
+  matchedSchema?: HeaderSchemaVersion,
+  options: { excelDateOrder?: ExcelDateOrder } = {}
 ): PlatformParseResult {
   const schema = resolvePlatformSchema(filePath, "shopee", matchedSchema);
   const fieldToHeader = buildFieldToHeaderMap(schema);
@@ -95,7 +100,8 @@ export function parseShopeeOrders(
       "shopee",
       row[dateCol] ?? "",
       dateCol,
-      issues
+      issues,
+      options.excelDateOrder
     );
     const rawStatusValue = (row[statusCol] ?? "").trim();
     const status = validateStatusField(
