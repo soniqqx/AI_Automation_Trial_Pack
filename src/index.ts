@@ -2,10 +2,12 @@ import "dotenv/config";
 import path from "node:path";
 import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
+import { buildSalesBriefPayload } from "./metrics/index.js";
 import {
   describeColumnIssue,
   formatDatasetError,
   formatFullPlatformAbortLines,
+  formatMetricsSummaryLines,
   formatRowPreview,
   getDatasetLabel,
   hasExcelDateIssue,
@@ -17,6 +19,7 @@ import {
   loadSalesData,
 } from "./parsers/index.js";
 import { DATASET_TYPES } from "./parsers/schemaRegistry.js";
+import type { SalesBriefPayload } from "./types/sales.js";
 
 export interface CliOptions {
   targetDate: string;
@@ -115,7 +118,11 @@ async function defaultConfirmContinue(promptMessage: string): Promise<boolean> {
 export async function runCliPipeline(
   options: CliOptions,
   deps: CliRuntimeDeps = {}
-): Promise<{ exitCode: number; loaded: LoadSalesDataResult }> {
+): Promise<{
+  exitCode: number;
+  loaded: LoadSalesDataResult;
+  payload: SalesBriefPayload | null;
+}> {
   const logger = deps.logger ?? console;
   const isInteractive =
     deps.isInteractive ?? Boolean(process.stdin.isTTY && process.stdout.isTTY);
@@ -137,7 +144,7 @@ export async function runCliPipeline(
       logger.error(
         "  → ตรวจสอบว่าไม่มี SKU ซ้ำ ชื่อสินค้าไม่ว่าง และราคาเป็นตัวเลขที่ถูกต้อง"
       );
-      return { exitCode: 1, loaded };
+      return { exitCode: 1, loaded, payload: null };
     }
 
     logger.error(
@@ -149,7 +156,7 @@ export async function runCliPipeline(
       logger.error(`  ${index + 1}. ${problem}`);
       logger.error(`     → ${fix}`);
     });
-    return { exitCode: 1, loaded };
+    return { exitCode: 1, loaded, payload: null };
   }
 
   logger.log("Validated input datasets:");
@@ -193,7 +200,7 @@ export async function runCliPipeline(
       for (const line of abortLines) {
         logger.error(line);
       }
-      return { exitCode: 1, loaded };
+      return { exitCode: 1, loaded, payload: null };
     }
 
     if (options.skipInvalidRows) {
@@ -209,7 +216,7 @@ export async function runCliPipeline(
         logger.error(
           "❌ ยกเลิกการทำงานตามที่ผู้ใช้เลือก กรุณาแก้ไขข้อมูลในไฟล์ CSV แล้วลองใหม่อีกครั้ง"
         );
-        return { exitCode: 1, loaded };
+        return { exitCode: 1, loaded, payload: null };
       }
     } else {
       logger.error("");
@@ -218,7 +225,7 @@ export async function runCliPipeline(
         "  → แก้ไขข้อมูลในไฟล์ CSV หรือรันใหม่พร้อมข้ามแถวที่เสียด้วยคำสั่ง:"
       );
       logger.error("    npm run brief -- --skip-invalid-rows");
-      return { exitCode: 1, loaded };
+      return { exitCode: 1, loaded, payload: null };
     }
   }
 
@@ -236,9 +243,20 @@ export async function runCliPipeline(
   logger.log(
     `  - Total    : ${dq.totalNormalizedRows} normalized lines | ${dq.rejectedRowCount} rejected | ${dq.unknownSkuCount} unknown SKU(s)`
   );
-  logger.log("Pipeline Phase 3–5 (metrics, AI brief, output) will be wired next.");
 
-  return { exitCode: 0, loaded };
+  const payload = buildSalesBriefPayload(
+    loaded.lines,
+    loaded.dataQuality,
+    options.targetDate
+  );
+
+  for (const line of formatMetricsSummaryLines(payload)) {
+    logger.log(line);
+  }
+  logger.log("");
+  logger.log("Pipeline Phase 4–5 (AI brief, output) will be wired next.");
+
+  return { exitCode: 0, loaded, payload };
 }
 
 async function main(): Promise<void> {

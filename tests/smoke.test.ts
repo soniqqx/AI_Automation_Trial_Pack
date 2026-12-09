@@ -117,20 +117,26 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("returns exitCode 0 and reports 650 normalized rows for the real data/ directory", async () => {
+  it("returns exitCode 0 and reports 650 normalized rows and daily metrics for the real data/ directory", async () => {
     const capture = createCaptureLogger();
     const opts = parseCliArgs(["--data-dir", REAL_DATA_DIR]);
 
-    const { exitCode, loaded } = await runCliPipeline(opts, {
+    const { exitCode, loaded, payload } = await runCliPipeline(opts, {
       logger: capture.logger,
       isInteractive: false,
     });
 
     expect(exitCode).toBe(0);
     expect(loaded.ok).toBe(true);
+    expect(payload).not.toBeNull();
+    expect(payload?.metrics.salesThb).toBe(220970);
+    expect(payload?.metrics.validOrders).toBe(151);
     expect(capture.errors).toEqual([]);
     expect(
       capture.logs.some((l) => l.includes("650 normalized lines"))
+    ).toBe(true);
+    expect(
+      capture.logs.some((l) => l.includes("Sales Metrics (2026-12-07"))
     ).toBe(true);
   });
 

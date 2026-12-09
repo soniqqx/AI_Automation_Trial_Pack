@@ -6,6 +6,7 @@ import type {
   RowValidationErrorCode,
 } from "../parsers/rowValidation.js";
 import type { DatasetType } from "../parsers/schemaRegistry.js";
+import type { SalesBriefPayload } from "../types/sales.js";
 
 const DATASET_LABELS: Readonly<Record<DatasetType, string>> = {
   shopee: "Shopee",
@@ -196,6 +197,57 @@ export function formatFullPlatformAbortLines(
     lines.push(
       "  • กรุณาตรวจสอบและแก้ไขข้อมูลในไฟล์ CSV ตามสาเหตุด้านบน แล้วลองรันใหม่อีกครั้ง"
     );
+  }
+
+  return lines;
+}
+
+function formatThb(amount: number): string {
+  return `฿${amount.toLocaleString("en-US", {
+    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function formatSignedPct(pct: number | null): string {
+  if (pct === null) return "N/A";
+  const sign = pct > 0 ? "+" : "";
+  return `${sign}${pct.toFixed(2)}%`;
+}
+
+function formatSignedInt(value: number): string {
+  return value > 0 ? `+${value}` : String(value);
+}
+
+/** Formats the calculated daily metrics payload for concise terminal display. */
+export function formatMetricsSummaryLines(payload: SalesBriefPayload): string[] {
+  const { metrics, comparison } = payload;
+  const salesSign = comparison.salesChangeThb > 0 ? "+" : "";
+  const lines: string[] = [
+    "",
+    `Sales Metrics (${metrics.date} vs ${comparison.previousDate}):`,
+    `  - Total Sales     : ${formatThb(metrics.salesThb)} (${salesSign}${formatThb(comparison.salesChangeThb)} / ${formatSignedPct(comparison.salesChangePct)})`,
+    `  - Valid Orders    : ${metrics.validOrders} (${formatSignedInt(comparison.ordersChange)} / ${formatSignedPct(comparison.ordersChangePct)})`,
+    `  - AOV             : ${formatThb(metrics.aovThb)}`,
+    `  - Cancelled / Ret : ${metrics.cancelledOrders} cancelled | ${metrics.returnedOrders} returned`,
+    "  - By Platform:",
+  ];
+
+  for (const p of metrics.byPlatform) {
+    lines.push(
+      `      • ${getDatasetLabel(p.platform).padEnd(11)} : ${formatThb(p.salesThb)} | ${p.validOrders} orders | AOV ${formatThb(p.aovThb)} | ${p.cancelledOrders} cancel, ${p.returnedOrders} return`
+    );
+  }
+
+  lines.push("  - Top 5 Products:");
+  if (metrics.topProducts.length === 0) {
+    lines.push("      (no valid sales on this date)");
+  } else {
+    for (const item of metrics.topProducts) {
+      lines.push(
+        `      #${item.rank} ${item.sku} ${item.productName}: ${formatThb(item.salesThb)} (${item.unitsSold} units)`
+      );
+    }
   }
 
   return lines;
