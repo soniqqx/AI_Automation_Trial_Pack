@@ -70,9 +70,10 @@ describe("CLI argument parsing", () => {
     expect(opts.sendLark).toBe(false);
     expect(opts.strictHeaders).toBe(false);
     expect(opts.skipInvalidRows).toBe(false);
+    expect(opts.noAi).toBe(false);
   });
 
-  it("parses custom --date, --data-dir, --strict-headers, --skip-invalid-rows, --excel-date-order, and --send-lark flags", () => {
+  it("parses custom --date, --data-dir, --strict-headers, --skip-invalid-rows, --no-ai, --excel-date-order, and --send-lark flags", () => {
     const opts = parseCliArgs([
       "--date",
       "2026-12-06",
@@ -80,6 +81,7 @@ describe("CLI argument parsing", () => {
       "./custom-data",
       "--strict-headers",
       "--skip-invalid-rows",
+      "--no-ai",
       "--excel-date-order",
       "DMY",
       "--send-lark",
@@ -88,6 +90,7 @@ describe("CLI argument parsing", () => {
     expect(opts.dataDir).toBe("./custom-data");
     expect(opts.strictHeaders).toBe(true);
     expect(opts.skipInvalidRows).toBe(true);
+    expect(opts.noAi).toBe(true);
     expect(opts.excelDateOrder).toBe("dmy");
     expect(opts.sendLark).toBe(true);
   });
@@ -117,13 +120,14 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("returns exitCode 0 and reports 650 normalized rows and daily metrics for the real data/ directory", async () => {
+  it("returns exitCode 0 and reports 650 normalized rows, daily metrics, and verified Thai brief for the real data/ directory", async () => {
     const capture = createCaptureLogger();
-    const opts = parseCliArgs(["--data-dir", REAL_DATA_DIR]);
+    const opts = parseCliArgs(["--data-dir", REAL_DATA_DIR, "--no-ai"]);
 
-    const { exitCode, loaded, payload } = await runCliPipeline(opts, {
+    const { exitCode, loaded, payload, brief } = await runCliPipeline(opts, {
       logger: capture.logger,
       isInteractive: false,
+      geminiApiKey: "",
     });
 
     expect(exitCode).toBe(0);
@@ -131,12 +135,18 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     expect(payload).not.toBeNull();
     expect(payload?.metrics.salesThb).toBe(220970);
     expect(payload?.metrics.validOrders).toBe(151);
+    expect(brief).not.toBeNull();
+    expect(brief?.content.bullets).toHaveLength(5);
+    expect(brief?.verification.valid).toBe(true);
     expect(capture.errors).toEqual([]);
     expect(
       capture.logs.some((l) => l.includes("650 normalized lines"))
     ).toBe(true);
     expect(
       capture.logs.some((l) => l.includes("Sales Metrics (2026-12-07"))
+    ).toBe(true);
+    expect(
+      capture.logs.some((l) => l.includes("Thai Morning Brief"))
     ).toBe(true);
   });
 
@@ -149,6 +159,7 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     const { exitCode, loaded } = await runCliPipeline(opts, {
       logger: capture.logger,
       isInteractive: false,
+      geminiApiKey: "",
     });
 
     expect(exitCode).toBe(1);
@@ -187,6 +198,7 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     const { exitCode, loaded } = await runCliPipeline(opts, {
       logger: capture.logger,
       isInteractive: false,
+      geminiApiKey: "",
     });
 
     expect(exitCode).toBe(0);
@@ -219,6 +231,7 @@ describe("CLI Phase 1–2 pipeline integration", () => {
       logger: acceptCapture.logger,
       isInteractive: true,
       confirmContinue: async () => true,
+      geminiApiKey: "",
     });
     expect(accepted.exitCode).toBe(0);
     expect(
@@ -290,7 +303,7 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     const explicitCapture = createCaptureLogger();
     const withFlag = await runCliPipeline(
       parseCliArgs(["--data-dir", tmpDir, "--excel-date-order", "dmy"]),
-      { logger: explicitCapture.logger, isInteractive: false }
+      { logger: explicitCapture.logger, isInteractive: false, geminiApiKey: "" }
     );
     expect(withFlag.exitCode).toBe(0);
     expect(withFlag.loaded.ok).toBe(true);

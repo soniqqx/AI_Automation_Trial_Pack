@@ -276,7 +276,7 @@ describe("Synthetic metrics calculations & business rules", () => {
     );
 
     const cmp = calculateDayOverDayComparison(curr, prev);
-    expect(cmp).toEqual({
+    expect(cmp).toMatchObject({
       previousDate: "2026-12-06",
       previousSalesThb: 1000,
       previousValidOrders: 1,
@@ -284,7 +284,47 @@ describe("Synthetic metrics calculations & business rules", () => {
       salesChangePct: -25,
       ordersChange: 0,
       ordersChangePct: 0,
+      previousCancelledOrders: 0,
+      previousReturnedOrders: 0,
+      cancelledOrdersChange: 0,
+      returnedOrdersChange: 0,
+      returnedOrdersChangePct: null,
     });
+    expect(cmp.byPlatform).toEqual([
+      {
+        platform: "shopee",
+        salesThb: 750,
+        salesSharePct: 100,
+        previousSalesThb: 1000,
+        salesChangeThb: -250,
+        salesChangePct: -25,
+        validOrders: 1,
+        cancelledOrders: 0,
+        returnedOrders: 0,
+      },
+      {
+        platform: "lazada",
+        salesThb: 0,
+        salesSharePct: 0,
+        previousSalesThb: 0,
+        salesChangeThb: 0,
+        salesChangePct: null,
+        validOrders: 0,
+        cancelledOrders: 0,
+        returnedOrders: 0,
+      },
+      {
+        platform: "tiktok",
+        salesThb: 0,
+        salesSharePct: 0,
+        previousSalesThb: 0,
+        salesChangeThb: 0,
+        salesChangePct: null,
+        validOrders: 0,
+        cancelledOrders: 0,
+        returnedOrders: 0,
+      },
+    ]);
   });
 });
 
@@ -369,7 +409,7 @@ describe("Real dataset metrics verification (2026-12-07 vs 2026-12-06)", () => {
     expect(sumCancelled).toBe(payload.metrics.cancelledOrders);
     expect(sumReturned).toBe(payload.metrics.returnedOrders);
 
-    // Day-over-Day comparison vs 2026-12-06
+    // Day-over-Day comparison vs 2026-12-06 (overall + lean per-platform support)
     expect(payload.comparison).toEqual({
       previousDate: "2026-12-06",
       previousSalesThb: 205160,
@@ -378,6 +418,46 @@ describe("Real dataset metrics verification (2026-12-07 vs 2026-12-06)", () => {
       salesChangePct: 7.71,
       ordersChange: 10,
       ordersChangePct: 7.09,
+      previousCancelledOrders: 13,
+      previousReturnedOrders: 6,
+      cancelledOrdersChange: 1,
+      returnedOrdersChange: 8,
+      returnedOrdersChangePct: 133.33,
+      byPlatform: [
+        {
+          platform: "shopee",
+          salesThb: 108030,
+          salesSharePct: 48.89,
+          previousSalesThb: 90610,
+          salesChangeThb: 17420,
+          salesChangePct: 19.23,
+          validOrders: 71,
+          cancelledOrders: 8,
+          returnedOrders: 6,
+        },
+        {
+          platform: "lazada",
+          salesThb: 25320,
+          salesSharePct: 11.46,
+          previousSalesThb: 42670,
+          salesChangeThb: -17350,
+          salesChangePct: -40.66,
+          validOrders: 25,
+          cancelledOrders: 2,
+          returnedOrders: 3,
+        },
+        {
+          platform: "tiktok",
+          salesThb: 87620,
+          salesSharePct: 39.65,
+          previousSalesThb: 71880,
+          salesChangeThb: 15740,
+          salesChangePct: 21.9,
+          validOrders: 55,
+          cancelledOrders: 4,
+          returnedOrders: 5,
+        },
+      ],
     });
   });
 });

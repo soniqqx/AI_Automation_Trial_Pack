@@ -76,6 +76,19 @@ export interface DayMetrics {
   byPlatform: PlatformBreakdown[];
 }
 
+export interface PlatformComparison {
+  platform: Platform;
+  salesThb: number;
+  /** Share of total daily valid sales (0-100, rounded to 2 decimals) */
+  salesSharePct: number;
+  previousSalesThb: number;
+  salesChangeThb: number;
+  salesChangePct: number | null;
+  validOrders: number;
+  cancelledOrders: number;
+  returnedOrders: number;
+}
+
 export interface DayOverDayComparison {
   previousDate: string;
   previousSalesThb: number;
@@ -84,6 +97,12 @@ export interface DayOverDayComparison {
   salesChangePct: number | null;
   ordersChange: number;
   ordersChangePct: number | null;
+  previousCancelledOrders: number;
+  previousReturnedOrders: number;
+  cancelledOrdersChange: number;
+  returnedOrdersChange: number;
+  returnedOrdersChangePct: number | null;
+  byPlatform: PlatformComparison[];
 }
 
 export interface SalesBriefPayload {

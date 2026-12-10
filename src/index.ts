@@ -2,9 +2,14 @@ import "dotenv/config";
 import path from "node:path";
 import readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
+import {
+  type GeneratedBriefResult,
+  generateMorningBrief,
+} from "./ai/index.js";
 import { buildSalesBriefPayload } from "./metrics/index.js";
 import {
   describeColumnIssue,
+  formatBriefSummaryLines,
   formatDatasetError,
   formatFullPlatformAbortLines,
   formatMetricsSummaryLines,
@@ -28,6 +33,7 @@ export interface CliOptions {
   sendLark: boolean;
   strictHeaders: boolean;
   skipInvalidRows: boolean;
+  noAi: boolean;
   excelDateOrder?: ExcelDateOrder;
 }
 
@@ -37,6 +43,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
   let sendLark = false;
   let strictHeaders = false;
   let skipInvalidRows = false;
+  let noAi = false;
   let excelDateOrder: ExcelDateOrder | undefined;
 
   for (let i = 0; i < argv.length; i++) {
@@ -59,6 +66,8 @@ export function parseCliArgs(argv: string[]): CliOptions {
       strictHeaders = true;
     } else if (arg === "--skip-invalid-rows") {
       skipInvalidRows = true;
+    } else if (arg === "--no-ai") {
+      noAi = true;
     } else if (arg === "--excel-date-order") {
       const rawValue = argv[i + 1] ?? "";
       const normalized = rawValue.toLowerCase();
@@ -79,6 +88,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
     sendLark,
     strictHeaders,
     skipInvalidRows,
+    noAi,
     excelDateOrder,
   };
 }
@@ -93,6 +103,8 @@ export interface CliRuntimeDeps {
   logger?: CliLogger;
   isInteractive?: boolean;
   confirmContinue?: (promptMessage: string) => Promise<boolean>;
+  geminiApiKey?: string;
+  fetchImpl?: typeof fetch;
 }
 
 async function defaultConfirmContinue(promptMessage: string): Promise<boolean> {
@@ -122,6 +134,7 @@ export async function runCliPipeline(
   exitCode: number;
   loaded: LoadSalesDataResult;
   payload: SalesBriefPayload | null;
+  brief: GeneratedBriefResult | null;
 }> {
   const logger = deps.logger ?? console;
   const isInteractive =
@@ -144,7 +157,7 @@ export async function runCliPipeline(
       logger.error(
         "  → ตรวจสอบว่าไม่มี SKU ซ้ำ ชื่อสินค้าไม่ว่าง และราคาเป็นตัวเลขที่ถูกต้อง"
       );
-      return { exitCode: 1, loaded, payload: null };
+      return { exitCode: 1, loaded, payload: null, brief: null };
     }
 
     logger.error(
@@ -156,7 +169,7 @@ export async function runCliPipeline(
       logger.error(`  ${index + 1}. ${problem}`);
       logger.error(`     → ${fix}`);
     });
-    return { exitCode: 1, loaded, payload: null };
+    return { exitCode: 1, loaded, payload: null, brief: null };
   }
 
   logger.log("Validated input datasets:");
@@ -200,7 +213,7 @@ export async function runCliPipeline(
       for (const line of abortLines) {
         logger.error(line);
       }
-      return { exitCode: 1, loaded, payload: null };
+      return { exitCode: 1, loaded, payload: null, brief: null };
     }
 
     if (options.skipInvalidRows) {
@@ -216,7 +229,7 @@ export async function runCliPipeline(
         logger.error(
           "❌ ยกเลิกการทำงานตามที่ผู้ใช้เลือก กรุณาแก้ไขข้อมูลในไฟล์ CSV แล้วลองใหม่อีกครั้ง"
         );
-        return { exitCode: 1, loaded, payload: null };
+        return { exitCode: 1, loaded, payload: null, brief: null };
       }
     } else {
       logger.error("");
@@ -225,7 +238,7 @@ export async function runCliPipeline(
         "  → แก้ไขข้อมูลในไฟล์ CSV หรือรันใหม่พร้อมข้ามแถวที่เสียด้วยคำสั่ง:"
       );
       logger.error("    npm run brief -- --skip-invalid-rows");
-      return { exitCode: 1, loaded, payload: null };
+      return { exitCode: 1, loaded, payload: null, brief: null };
     }
   }
 
@@ -253,10 +266,21 @@ export async function runCliPipeline(
   for (const line of formatMetricsSummaryLines(payload)) {
     logger.log(line);
   }
-  logger.log("");
-  logger.log("Pipeline Phase 4–5 (AI brief, output) will be wired next.");
 
-  return { exitCode: 0, loaded, payload };
+  const brief = await generateMorningBrief(payload, {
+    disableAi: options.noAi,
+    apiKey: deps.geminiApiKey,
+    fetchImpl: deps.fetchImpl,
+  });
+
+  for (const line of formatBriefSummaryLines(brief)) {
+    logger.log(line);
+  }
+
+  logger.log("");
+  logger.log("Pipeline Phase 5 (Markdown report & Lark webhook) will be wired next.");
+
+  return { exitCode: 0, loaded, payload, brief };
 }
 
 async function main(): Promise<void> {

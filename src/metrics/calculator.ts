@@ -11,6 +11,7 @@ import type {
   NormalizedOrderLine,
   Platform,
   PlatformBreakdown,
+  PlatformComparison,
   SalesBriefPayload,
   TopProductMetric,
 } from "../types/sales.js";
@@ -200,13 +201,44 @@ export function calculateDayMetrics(
   };
 }
 
-/** Computes Day-over-Day sales and order comparisons between current and previous day metrics. */
+/** Computes Day-over-Day sales, order, return/cancel, and per-platform comparisons. */
 export function calculateDayOverDayComparison(
   current: DayMetrics,
   previous: DayMetrics
 ): DayOverDayComparison {
   const salesChangeThb = roundThb(current.salesThb - previous.salesThb);
   const ordersChange = current.validOrders - previous.validOrders;
+  const cancelledOrdersChange =
+    current.cancelledOrders - previous.cancelledOrders;
+  const returnedOrdersChange = current.returnedOrders - previous.returnedOrders;
+
+  const prevPlatformMap = new Map(
+    previous.byPlatform.map((entry) => [entry.platform, entry])
+  );
+
+  const byPlatform: PlatformComparison[] = current.byPlatform.map((currPlat) => {
+    const prevPlat = prevPlatformMap.get(currPlat.platform);
+    const previousSalesThb = prevPlat?.salesThb ?? 0;
+    const salesSharePct =
+      current.salesThb > 0
+        ? roundPercentage((currPlat.salesThb / current.salesThb) * 100)
+        : 0;
+
+    return {
+      platform: currPlat.platform,
+      salesThb: currPlat.salesThb,
+      salesSharePct,
+      previousSalesThb,
+      salesChangeThb: roundThb(currPlat.salesThb - previousSalesThb),
+      salesChangePct: calculatePercentageChange(
+        currPlat.salesThb,
+        previousSalesThb
+      ),
+      validOrders: currPlat.validOrders,
+      cancelledOrders: currPlat.cancelledOrders,
+      returnedOrders: currPlat.returnedOrders,
+    };
+  });
 
   return {
     previousDate: previous.date,
@@ -222,6 +254,15 @@ export function calculateDayOverDayComparison(
       current.validOrders,
       previous.validOrders
     ),
+    previousCancelledOrders: previous.cancelledOrders,
+    previousReturnedOrders: previous.returnedOrders,
+    cancelledOrdersChange,
+    returnedOrdersChange,
+    returnedOrdersChangePct: calculatePercentageChange(
+      current.returnedOrders,
+      previous.returnedOrders
+    ),
+    byPlatform,
   };
 }
 

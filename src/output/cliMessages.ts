@@ -1,4 +1,5 @@
 import path from "node:path";
+import type { GeneratedBriefResult } from "../ai/index.js";
 import type { DatasetDetectionError } from "../parsers/datasetDetector.js";
 import type {
   ColumnErrorSummary,
@@ -226,20 +227,13 @@ export function formatMetricsSummaryLines(payload: SalesBriefPayload): string[] 
   const lines: string[] = [
     "",
     `Sales Metrics (${metrics.date} vs ${comparison.previousDate}):`,
-    `  - Total Sales     : ${formatThb(metrics.salesThb)} (${salesSign}${formatThb(comparison.salesChangeThb)} / ${formatSignedPct(comparison.salesChangePct)})`,
-    `  - Valid Orders    : ${metrics.validOrders} (${formatSignedInt(comparison.ordersChange)} / ${formatSignedPct(comparison.ordersChangePct)})`,
+    `  - Total Sales     : ${formatThb(metrics.salesThb)} (${formatSignedPct(comparison.salesChangePct)} / ${salesSign}${formatThb(comparison.salesChangeThb)} vs ${formatThb(comparison.previousSalesThb)})`,
+    `  - Valid Orders    : ${metrics.validOrders} (${formatSignedPct(comparison.ordersChangePct)} / ${formatSignedInt(comparison.ordersChange)} vs ${comparison.previousValidOrders})`,
     `  - AOV             : ${formatThb(metrics.aovThb)}`,
     `  - Cancelled / Ret : ${metrics.cancelledOrders} cancelled | ${metrics.returnedOrders} returned`,
-    "  - By Platform:",
+    "  - Top 5 Products:",
   ];
 
-  for (const p of metrics.byPlatform) {
-    lines.push(
-      `      • ${getDatasetLabel(p.platform).padEnd(11)} : ${formatThb(p.salesThb)} | ${p.validOrders} orders | AOV ${formatThb(p.aovThb)} | ${p.cancelledOrders} cancel, ${p.returnedOrders} return`
-    );
-  }
-
-  lines.push("  - Top 5 Products:");
   if (metrics.topProducts.length === 0) {
     lines.push("      (no valid sales on this date)");
   } else {
@@ -249,6 +243,30 @@ export function formatMetricsSummaryLines(payload: SalesBriefPayload): string[] 
       );
     }
   }
+
+  return lines;
+}
+
+/** Formats the AI (or fallback template) Thai morning brief for terminal display. */
+export function formatBriefSummaryLines(brief: GeneratedBriefResult): string[] {
+  const sourceLabel =
+    brief.source === "gemini"
+      ? `Gemini (${brief.model}, attempt ${brief.attempts})`
+      : "Fallback Template (deterministic code)";
+
+  const lines: string[] = [
+    "",
+    `Thai Morning Brief [${sourceLabel} | Numbers verified: ${brief.verification.checkedNumberCount} token(s)]:`,
+  ];
+
+  if (brief.fallbackReason) {
+    lines.push(`  ⚠️  ${brief.fallbackReason}`);
+  }
+
+  for (const bullet of brief.content.bullets) {
+    lines.push(`  • ${bullet}`);
+  }
+  lines.push(`  ⚠️ ข้อควรระวัง: ${brief.content.watchOut}`);
 
   return lines;
 }
