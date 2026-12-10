@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type CliLogger,
   parseCliArgs,
@@ -73,12 +73,14 @@ describe("CLI argument parsing", () => {
     expect(opts.noAi).toBe(false);
   });
 
-  it("parses custom --date, --data-dir, --strict-headers, --skip-invalid-rows, --no-ai, --excel-date-order, and --send-lark flags", () => {
+  it("parses custom --date, --data-dir, --output-dir, --strict-headers, --skip-invalid-rows, --no-ai, --excel-date-order, and --send-lark flags", () => {
     const opts = parseCliArgs([
       "--date",
       "2026-12-06",
       "--data-dir",
       "./custom-data",
+      "--output-dir",
+      "./custom-output",
       "--strict-headers",
       "--skip-invalid-rows",
       "--no-ai",
@@ -88,6 +90,7 @@ describe("CLI argument parsing", () => {
     ]);
     expect(opts.targetDate).toBe("2026-12-06");
     expect(opts.dataDir).toBe("./custom-data");
+    expect(opts.outputDir).toBe("./custom-output");
     expect(opts.strictHeaders).toBe(true);
     expect(opts.skipInvalidRows).toBe(true);
     expect(opts.noAi).toBe(true);
@@ -120,15 +123,23 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("returns exitCode 0 and reports 650 normalized rows, daily metrics, and verified Thai brief for the real data/ directory", async () => {
+  it("returns exitCode 0, writes brief-2026-12-07.md, and reports 650 normalized rows, daily metrics, and verified Thai brief for the real data/ directory", async () => {
     const capture = createCaptureLogger();
-    const opts = parseCliArgs(["--data-dir", REAL_DATA_DIR, "--no-ai"]);
+    const outDir = path.join(tmpDir, "out");
+    const opts = parseCliArgs([
+      "--data-dir",
+      REAL_DATA_DIR,
+      "--output-dir",
+      outDir,
+      "--no-ai",
+    ]);
 
-    const { exitCode, loaded, payload, brief } = await runCliPipeline(opts, {
-      logger: capture.logger,
-      isInteractive: false,
-      geminiApiKey: "",
-    });
+    const { exitCode, loaded, payload, brief, outputFilePath, larkSent } =
+      await runCliPipeline(opts, {
+        logger: capture.logger,
+        isInteractive: false,
+        geminiApiKey: "",
+      });
 
     expect(exitCode).toBe(0);
     expect(loaded.ok).toBe(true);
@@ -138,6 +149,12 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     expect(brief).not.toBeNull();
     expect(brief?.content.bullets).toHaveLength(5);
     expect(brief?.verification.valid).toBe(true);
+    expect(larkSent).toBe(false);
+    expect(outputFilePath).toBe(path.join(outDir, "brief-2026-12-07.md"));
+    expect(fs.existsSync(outputFilePath!)).toBe(true);
+    const savedMd = fs.readFileSync(outputFilePath!, "utf8");
+    expect(savedMd).toContain("฿220,970");
+    expect(savedMd).toContain("## สรุปสำคัญ 5 ข้อ");
     expect(capture.errors).toEqual([]);
     expect(
       capture.logs.some((l) => l.includes("650 normalized lines"))
@@ -150,11 +167,47 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     ).toBe(true);
   });
 
+  it("sends brief card to Lark webhook when --send-lark is enabled", async () => {
+    const capture = createCaptureLogger();
+    const outDir = path.join(tmpDir, "out-lark");
+    const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ code: 0, msg: "ok" }), { status: 200 })
+    );
+
+    const opts = parseCliArgs([
+      "--data-dir",
+      REAL_DATA_DIR,
+      "--output-dir",
+      outDir,
+      "--no-ai",
+      "--send-lark",
+    ]);
+
+    const result = await runCliPipeline(opts, {
+      logger: capture.logger,
+      isInteractive: false,
+      geminiApiKey: "",
+      larkWebhookUrl: "https://open.larksuite.com/open-apis/bot/v2/hook/demo",
+      fetchImpl: mockFetch,
+    });
+
+    expect(result.exitCode).toBe(0);
+    expect(result.larkSent).toBe(true);
+    expect(result.outputFilePath).toBe(path.join(outDir, "brief-2026-12-07.md"));
+    expect(fs.existsSync(result.outputFilePath!)).toBe(true);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
   it("returns exitCode 1 when a non-CSV file is placed in dataDir", async () => {
     fs.writeFileSync(path.join(tmpDir, "wrong.xlsx"), "not a csv", "utf8");
 
     const capture = createCaptureLogger();
-    const opts = parseCliArgs(["--data-dir", tmpDir]);
+    const opts = parseCliArgs([
+      "--data-dir",
+      tmpDir,
+      "--output-dir",
+      path.join(tmpDir, "out"),
+    ]);
 
     const { exitCode, loaded } = await runCliPipeline(opts, {
       logger: capture.logger,
@@ -174,7 +227,12 @@ describe("CLI Phase 1–2 pipeline integration", () => {
   it("aborts in non-interactive mode when invalid rows exist without --skip-invalid-rows", async () => {
     seedDirtyDatasetDir(tmpDir);
     const capture = createCaptureLogger();
-    const opts = parseCliArgs(["--data-dir", tmpDir]);
+    const opts = parseCliArgs([
+      "--data-dir",
+      tmpDir,
+      "--output-dir",
+      path.join(tmpDir, "out"),
+    ]);
 
     const { exitCode } = await runCliPipeline(opts, {
       logger: capture.logger,
@@ -193,7 +251,13 @@ describe("CLI Phase 1–2 pipeline integration", () => {
   it("proceeds in non-interactive mode when --skip-invalid-rows is provided", async () => {
     seedDirtyDatasetDir(tmpDir);
     const capture = createCaptureLogger();
-    const opts = parseCliArgs(["--data-dir", tmpDir, "--skip-invalid-rows"]);
+    const opts = parseCliArgs([
+      "--data-dir",
+      tmpDir,
+      "--output-dir",
+      path.join(tmpDir, "out"),
+      "--skip-invalid-rows",
+    ]);
 
     const { exitCode, loaded } = await runCliPipeline(opts, {
       logger: capture.logger,
@@ -211,7 +275,12 @@ describe("CLI Phase 1–2 pipeline integration", () => {
 
   it("prompts the user in interactive mode and respects both No (abort) and Yes (continue)", async () => {
     seedDirtyDatasetDir(tmpDir);
-    const opts = parseCliArgs(["--data-dir", tmpDir]);
+    const opts = parseCliArgs([
+      "--data-dir",
+      tmpDir,
+      "--output-dir",
+      path.join(tmpDir, "out"),
+    ]);
 
     // User declines -> abort with exitCode 1
     const declineCapture = createCaptureLogger();
@@ -302,7 +371,14 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     // With --excel-date-order dmy -> parses cleanly as 2026-12-06
     const explicitCapture = createCaptureLogger();
     const withFlag = await runCliPipeline(
-      parseCliArgs(["--data-dir", tmpDir, "--excel-date-order", "dmy"]),
+      parseCliArgs([
+        "--data-dir",
+        tmpDir,
+        "--output-dir",
+        path.join(tmpDir, "out"),
+        "--excel-date-order",
+        "dmy",
+      ]),
       { logger: explicitCapture.logger, isInteractive: false, geminiApiKey: "" }
     );
     expect(withFlag.exitCode).toBe(0);

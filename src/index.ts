@@ -16,7 +16,9 @@ import {
   formatRowPreview,
   getDatasetLabel,
   hasExcelDateIssue,
-} from "./output/cliMessages.js";
+  sendBriefToLark,
+  writeBriefMarkdownReport,
+} from "./output/index.js";
 import {
   type ExcelDateOrder,
   type LoadSalesDataResult,
@@ -40,6 +42,7 @@ export interface CliOptions {
 export function parseCliArgs(argv: string[]): CliOptions {
   let targetDate = "2026-12-07";
   let dataDir = process.env.DATA_DIR || "./data";
+  let outputDir = process.env.OUTPUT_DIR || "./output";
   let sendLark = false;
   let strictHeaders = false;
   let skipInvalidRows = false;
@@ -59,6 +62,9 @@ export function parseCliArgs(argv: string[]): CliOptions {
       i++;
     } else if (arg === "--data-dir" && argv[i + 1]) {
       dataDir = argv[i + 1]!;
+      i++;
+    } else if (arg === "--output-dir" && argv[i + 1]) {
+      outputDir = argv[i + 1]!;
       i++;
     } else if (arg === "--send-lark") {
       sendLark = true;
@@ -84,7 +90,7 @@ export function parseCliArgs(argv: string[]): CliOptions {
   return {
     targetDate,
     dataDir,
-    outputDir: process.env.OUTPUT_DIR || "./output",
+    outputDir,
     sendLark,
     strictHeaders,
     skipInvalidRows,
@@ -104,6 +110,7 @@ export interface CliRuntimeDeps {
   isInteractive?: boolean;
   confirmContinue?: (promptMessage: string) => Promise<boolean>;
   geminiApiKey?: string;
+  larkWebhookUrl?: string;
   fetchImpl?: typeof fetch;
 }
 
@@ -135,6 +142,8 @@ export async function runCliPipeline(
   loaded: LoadSalesDataResult;
   payload: SalesBriefPayload | null;
   brief: GeneratedBriefResult | null;
+  outputFilePath: string | null;
+  larkSent: boolean;
 }> {
   const logger = deps.logger ?? console;
   const isInteractive =
@@ -157,7 +166,14 @@ export async function runCliPipeline(
       logger.error(
         "  → ตรวจสอบว่าไม่มี SKU ซ้ำ ชื่อสินค้าไม่ว่าง และราคาเป็นตัวเลขที่ถูกต้อง"
       );
-      return { exitCode: 1, loaded, payload: null, brief: null };
+      return {
+        exitCode: 1,
+        loaded,
+        payload: null,
+        brief: null,
+        outputFilePath: null,
+        larkSent: false,
+      };
     }
 
     logger.error(
@@ -169,7 +185,14 @@ export async function runCliPipeline(
       logger.error(`  ${index + 1}. ${problem}`);
       logger.error(`     → ${fix}`);
     });
-    return { exitCode: 1, loaded, payload: null, brief: null };
+    return {
+        exitCode: 1,
+        loaded,
+        payload: null,
+        brief: null,
+        outputFilePath: null,
+        larkSent: false,
+      };
   }
 
   logger.log("Validated input datasets:");
@@ -213,7 +236,14 @@ export async function runCliPipeline(
       for (const line of abortLines) {
         logger.error(line);
       }
-      return { exitCode: 1, loaded, payload: null, brief: null };
+      return {
+        exitCode: 1,
+        loaded,
+        payload: null,
+        brief: null,
+        outputFilePath: null,
+        larkSent: false,
+      };
     }
 
     if (options.skipInvalidRows) {
@@ -229,7 +259,14 @@ export async function runCliPipeline(
         logger.error(
           "❌ ยกเลิกการทำงานตามที่ผู้ใช้เลือก กรุณาแก้ไขข้อมูลในไฟล์ CSV แล้วลองใหม่อีกครั้ง"
         );
-        return { exitCode: 1, loaded, payload: null, brief: null };
+        return {
+        exitCode: 1,
+        loaded,
+        payload: null,
+        brief: null,
+        outputFilePath: null,
+        larkSent: false,
+      };
       }
     } else {
       logger.error("");
@@ -238,7 +275,14 @@ export async function runCliPipeline(
         "  → แก้ไขข้อมูลในไฟล์ CSV หรือรันใหม่พร้อมข้ามแถวที่เสียด้วยคำสั่ง:"
       );
       logger.error("    npm run brief -- --skip-invalid-rows");
-      return { exitCode: 1, loaded, payload: null, brief: null };
+      return {
+        exitCode: 1,
+        loaded,
+        payload: null,
+        brief: null,
+        outputFilePath: null,
+        larkSent: false,
+      };
     }
   }
 
@@ -277,10 +321,38 @@ export async function runCliPipeline(
     logger.log(line);
   }
 
+  const { filePath: outputFilePath } = writeBriefMarkdownReport(
+    options.outputDir,
+    payload,
+    brief
+  );
   logger.log("");
-  logger.log("Pipeline Phase 5 (Markdown report & Lark webhook) will be wired next.");
+  logger.log(`✅ บันทึกไฟล์สรุปเรียบร้อยแล้ว: ${outputFilePath}`);
 
-  return { exitCode: 0, loaded, payload, brief };
+  let larkSent = false;
+  if (options.sendLark) {
+    try {
+      await sendBriefToLark(payload, brief, {
+        webhookUrl: deps.larkWebhookUrl,
+        fetchImpl: deps.fetchImpl,
+      });
+      larkSent = true;
+      logger.log("✅ ส่งสรุปเข้า Lark ผ่าน webhook เรียบร้อยแล้ว");
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      logger.error(`❌ ส่งเข้า Lark ไม่สำเร็จ: ${detail}`);
+      return {
+        exitCode: 1,
+        loaded,
+        payload,
+        brief,
+        outputFilePath,
+        larkSent: false,
+      };
+    }
+  }
+
+  return { exitCode: 0, loaded, payload, brief, outputFilePath, larkSent };
 }
 
 async function main(): Promise<void> {
