@@ -1,0 +1,116 @@
+# Morning Sales Brief Bot
+
+โปรแกรมรวบรวมยอดขายอัตโนมัติจากไฟล์ export ของ **Shopee**, **Lazada**, และ **TikTok Shop** แปลงให้เป็นตารางมาตรฐานเดียว คำนวณตัวเลขสำคัญด้วยโค้ดแบบ deterministic 100% และส่งเฉพาะตัวเลขที่คำนวณแล้วให้ **Gemini AI** เขียนสรุปภาษาไทย 5 bullets + ข้อควรระวัง 1 ข้อ ที่ผู้จัดการอ่านจบใน 30 วินาที พร้อมบันทึกเป็นไฟล์ `output/brief-2026-12-07.md` (และรองรับโบนัสส่งเข้า **Lark** ผ่าน Webhook)
+
+---
+
+## วิธีติดตั้งและรัน (ภายใน 5 นาที)
+
+### 1. สิ่งที่ต้องมี
+- **Node.js `>= 20.0.0`** (`node -v`)
+- **Gemini API Key** (ใช้รุ่นฟรีจาก Google AI Studio ได้ — หรือรันด้วย `--no-ai` เพื่อทดสอบโดยไม่ใช้ key)
+
+### 2. ติดตั้งแพ็กเกจ
+```bash
+npm install
+```
+
+### 3. ตั้งค่า `.env`
+คัดลอกไฟล์ตัวอย่างแล้วใส่ค่า `GEMINI_API_KEY` (ไฟล์ `.env` อยู่ใน `.gitignore` แล้ว ห้าม commit API key):
+```bash
+# macOS / Linux
+cp .env.example .env
+
+# Windows (PowerShell)
+Copy-Item .env.example .env
+```
+
+ตัวอย่างค่าใน `.env`:
+```env
+GEMINI_API_KEY=your_real_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+
+# โบนัส (ใส่เมื่อต้องการใช้ --send-lark)
+LARK_WEBHOOK_URL=
+```
+
+### 4. รันสร้างรายงานประจำวันที่ 7 ธ.ค. 2026
+```bash
+npm run brief
+```
+ผลลัพธ์จะถูกบันทึกไว้ที่ **`output/brief-2026-12-07.md`** (ดูไฟล์ตัวอย่างได้ในโฟลเดอร์ `output/`)
+
+### คำสั่งอื่นๆ ที่รองรับ
+```bash
+# รันโดยระบุวันอื่น (YYYY-MM-DD)
+npm run start -- --date 2026-12-06
+
+# รันแบบไม่เรียก AI (ใช้เทมเพลตภาษาไทยจากโค้ดล้วนๆ)
+npm run brief -- --no-ai
+
+# โบนัส: บันทึกไฟล์ .md และส่งการ์ดเข้า Lark Webhook
+npm run brief -- --send-lark
+
+# รันชุดทดสอบทั้งหมด (11 ไฟล์ / 100 tests) และเช็ก TypeScript
+npm run typecheck
+npm test
+npm run build
+```
+
+| Flag | คำอธิบาย |
+| :--- | :--- |
+| `--date YYYY-MM-DD` | วันที่ต้องการสรุปยอด (ค่าเริ่มต้น `2026-12-07`) |
+| `--data-dir <path>` | โฟลเดอร์เก็บไฟล์ CSV ทั้ง 4 ไฟล์ (ค่าเริ่มต้น `./data`) |
+| `--output-dir <path>` | โฟลเดอร์ปลายทางสำหรับบันทึก `brief-<date>.md` (ค่าเริ่มต้น `./output`) |
+| `--no-ai` | ข้ามการเรียก Gemini API และใช้เทมเพลตสรุปจากโค้ดแทน |
+| `--send-lark` | ส่งสรุปแบบ Lark Interactive Card เข้า `LARK_WEBHOOK_URL` |
+| `--skip-invalid-rows` | ข้ามแถวที่ข้อมูลเสียหายอัตโนมัติ (เหมาะสำหรับรัน Cron/CI) |
+| `--strict-headers` | บังคับให้ล้มเหลวทันทีหากพบคอลัมน์แปลกปลอมใน CSV |
+| `--excel-date-order dmy\|mdy` | ระบุลำดับวัน/เดือนเมื่อไฟล์ Shopee/Lazada ถูกเปิดแล้วกด Save ใน Excel |
+
+---
+
+## โครงสร้างโปรเจกต์
+
+```text
+src/
+├── index.ts                # จุดเริ่มรัน CLI: คุมลำดับการทำงานตั้งแต่โหลดไฟล์จนถึงบันทึกผล
+├── types/sales.ts          # นิยาม Type กลาง (NormalizedOrderLine, DayMetrics, SalesBriefPayload)
+├── parsers/                # Step 1: ตรวจไฟล์ CSV, เดาแพลตฟอร์มจากหัวตาราง, คลีนและรวมข้อมูล
+│   ├── schemaRegistry.ts   # ตารางจับคู่ชื่อคอลัมน์ของ Shopee, Lazada, TikTok, Products
+│   ├── csvValidator.ts     # ตรวจนามสกุล .csv, กันไฟล์ไบนารี/Excel, ตรวจ UTF-8 และหัวตารางซ้ำ
+│   ├── datasetDetector.ts  # ระบุไฟล์แต่ละแพลตฟอร์มจากเนื้อหาหัวตาราง (ไม่ยึดติดชื่อไฟล์)
+│   ├── normalizers.ts      # แปลงวันที่ พ.ศ.→ค.ศ., SKU มาตรฐาน, ราคา ฿ และสถานะ 5 ระดับ
+│   ├── rowValidation.ts    # ตรวจข้อมูลทีละแถวและแยกแถวเสียออก (Quarantine pattern)
+│   ├── productsParser.ts   # อ่าน products.csv เป็นตารางเทียบ SKU → ชื่อสินค้ามาตรฐาน
+│   ├── shopeeParser.ts     # Shopee: ลบแถวซ้ำจาก export bug + เช็ก Quantity × Deal Price
+│   ├── lazadaParser.ts     # Lazada: 1 แถว = 1 ชิ้น (ห้ามลบแถวซ้ำ)
+│   └── tiktokParser.ts     # TikTok Shop: วันที่ พ.ศ. + ราคาติดสัญลักษณ์ ฿
+├── metrics/
+│   └── calculator.ts       # Step 2: คำนวณตัวเลขทั้งหมดตามนิยามโจทย์แบบ deterministic 100%
+├── ai/                     # Step 3: ส่ง JSON ตัวเลขให้ Gemini + ตรวจสอบกัน AI แต่งตัวเลข
+│   ├── promptBuilder.ts    # สร้าง AiPromptContext และ System/User Prompt คุมกฎเหล็ก
+│   ├── geminiClient.ts     # เรียก Gemini Structured JSON API + retry + fallback
+│   ├── numberGuard.ts      # ดึงตัวเลขทุกตัวในคำตอบ AI มาเช็กย้อนกลับกับ JSON จากโค้ด 100%
+│   └── fallbackBrief.ts    # เทมเพลตสำรองภาษาไทยจากโค้ดเมื่อไม่มี API Key หรือ API ล่ม
+└── output/                 # Step 4: แสดงผล terminal, สร้างไฟล์ Markdown และส่ง Lark
+    ├── markdownReport.ts   # สร้างไฟล์ output/brief-<date>.md (สรุปด้านบน + ตารางอ้างอิงด้านล่าง)
+    ├── larkWebhook.ts      # ส่ง Lark Interactive Card ผ่าน Webhook (โบนัส)
+    └── cliMessages.ts      # แปลข้อความแจ้งเตือนและ error เป็นภาษาไทยที่แก้ไขต่อได้ทันที
+```
+
+---
+
+## เหตุผลในการออกแบบ (Design Decisions)
+
+1. **จัดการกับดักในข้อมูลจริงครบทุกจุด:**
+   - **กรองวันที่สั่งซื้ออย่างเคร่งครัด:** ไฟล์ข้อมูลจริงมีออเดอร์วันที่ `2026-12-05` และ `2026-12-08` ปนอยู่ ระบบแปลงวันที่เป็นเวลาไทยตรงๆ (ไม่ shift timezone) และกรองเอาเฉพาะ `2026-12-07` สำหรับยอดวันนี้ และ `2026-12-06` เฉพาะเทียบเมื่อวาน
+   - **Shopee vs Lazada:** Shopee ลบแถวที่ซ้ำกันทุกคอลัมน์ (export bug 4 แถว) ส่วน Lazada **ไม่ลบ** เพราะ 1 แถวคือ 1 ชิ้น และนับจำนวนออเดอร์แบบไม่ซ้ำด้วย `orderId`
+   - **SKU และสถานะมาตรฐาน:** ลบขีด/เว้นวรรค/ตัวพิมพ์เล็ก (`GC-0640`, `ss0800 `, `BT 0750`) เพื่อเทียบกับ `products.csv` และรวมสถานะ 3 แพลตฟอร์มเป็นกลุ่ม `valid` / `cancelled` / `returned` โดยแยกยอดยกเลิกกับคืนสินค้าชัดเจน
+2. **Core Metrics + Supporting Breakdown (ทุกตัวคำนวณจากโค้ด):**
+   - ตัวเลขหลักยึดตาม 7 นิยามของโจทย์ 100%
+   - เพิ่มตัวเลขประกอบรายแพลตฟอร์มและส่วนต่างเทียบเมื่อวานที่คำนวณด้วย **นิยามเดียวกันในโค้ด** (`calculator.ts`) เพื่อช่วยให้ข้อควรระวัง (`watchOut`) มองเห็นความผิดปกติที่ซ่อนอยู่ (เช่น วันที่ 7 ธ.ค. ยอดรวมโต `+7.71%` แต่ Lazada ร่วง `-40.66%` และคืนสินค้าพุ่ง `+133.33%`)
+   - ในไฟล์ `output/brief-2026-12-07.md` แสดงตารางตัวเลขที่โค้ดคำนวณทั้ง Core และ Supporting ไว้ด้านล่างพร้อม `<details>` แสดงแหล่งที่มาของทุกตัวเลข เพื่อให้ผู้ตรวจตรวจสอบได้ทันทีว่าไม่มีตัวเลขที่ AI คิดเอง
+3. **Zero-Hallucination Guardrail (`numberGuard.ts`):**
+   - บังคับ Gemini ตอบเป็น Structured JSON (`responseSchema`: 5 bullets + 1 watchOut, `temperature: 0.2`)
+   - หลังได้คำตอบ โค้ดจะดึงตัวเลขทุกตัวในข้อความมาเทียบกับ whitelist จาก JSON ที่โค้ดคำนวณ (หลัง mask ชื่อสินค้าที่มีตัวเลข เช่น `750 ml`, `5 pcs`) หากพบตัวเลขแปลกปลอมจะสั่ง retry พร้อมแจ้งเลขที่ผิด และหากยังไม่ผ่านหรือ API ขัดข้องจะสลับใช้ `fallbackBrief.ts` เพื่อให้ระบบทำงานต่อได้เสมอ
