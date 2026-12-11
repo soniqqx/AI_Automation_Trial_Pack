@@ -6,14 +6,19 @@ import { generateMorningBrief } from "../src/ai/index.js";
 import { buildSalesBriefPayload } from "../src/metrics/index.js";
 import {
   getBriefOutputFilePath,
+  getMetricsOutputFilePath,
+  getNormalizedOrdersOutputFilePath,
   renderBriefMarkdown,
+  renderNormalizedOrdersCsv,
   writeBriefMarkdownReport,
+  writeMetricsJsonReport,
+  writeNormalizedOrdersCsv,
 } from "../src/output/markdownReport.js";
 import { loadSalesData } from "../src/parsers/index.js";
 
 const REAL_DATA_DIR = path.resolve(process.cwd(), "data");
 
-describe("Markdown Morning Brief report generator", () => {
+describe("Output report generators (Markdown brief, JSON metrics, Excel-ready CSV)", () => {
   let tmpDir: string;
 
   beforeEach(() => {
@@ -24,7 +29,7 @@ describe("Markdown Morning Brief report generator", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("renders 5 Thai bullets, 1 watch-out, code-calculated Core + Supporting tables, and Number Guard trace", async () => {
+  it("renders a concise 30-second Markdown brief with 5 Thai bullets, 1 watch-out, and references to JSON + CSV", async () => {
     const loaded = loadSalesData(REAL_DATA_DIR);
     expect(loaded.ok).toBe(true);
     if (!loaded.ok) return;
@@ -37,34 +42,22 @@ describe("Markdown Morning Brief report generator", () => {
     const brief = await generateMorningBrief(payload, { disableAi: true });
 
     const markdown = renderBriefMarkdown(payload, brief);
+    const lineCount = markdown.trim().split("\n").length;
 
-    // Manager top section
-    expect(markdown).toContain("# สรุปยอดขายประจำวัน (Morning Sales Brief) — 2026-12-07");
+    expect(markdown).toContain("# สรุปยอดขายประจำวัน — 2026-12-07");
     expect(markdown).toContain("## สรุปสำคัญ 5 ข้อ");
     expect(markdown).toContain("## ⚠️ ข้อควรระวัง");
+    expect(markdown).toContain("metrics-2026-12-07.json");
+    expect(markdown).toContain("normalized-orders.csv");
+    expect(lineCount).toBeLessThanOrEqual(25);
 
-    // All 5 bullets and watch-out appear verbatim
     for (const bullet of brief.content.bullets) {
       expect(markdown).toContain(`- ${bullet}`);
     }
     expect(markdown).toContain(`> ${brief.content.watchOut}`);
-
-    // Code-calculated reference tables
-    expect(markdown).toContain("## ตัวเลขที่คำนวณจากโค้ด (Source of Truth)");
-    expect(markdown).toContain("### 1. ตัวเลขหลักตามนิยามโจทย์ (Core Metrics)");
-    expect(markdown).toContain("฿220,970");
-    expect(markdown).toContain("+7.71%");
-    expect(markdown).toContain("฿1,463.38");
-    expect(markdown).toContain("### 2. สินค้าขายดี 5 อันดับแรก");
-    expect(markdown).toContain("`KN0005`");
-    expect(markdown).toContain("### 3. ตัวเลขประกอบรายแพลตฟอร์ม");
-    expect(markdown).toContain("Lazada");
-    expect(markdown).toContain("-40.66%");
-    expect(markdown).toContain("Number Guard");
-    expect(markdown).toContain("<details>");
   });
 
-  it("writes output/brief-2026-12-07.md and creates missing output directories automatically", async () => {
+  it("writes brief-2026-12-07.md, metrics-2026-12-07.json, and UTF-8 BOM normalized-orders.csv", async () => {
     const loaded = loadSalesData(REAL_DATA_DIR);
     expect(loaded.ok).toBe(true);
     if (!loaded.ok) return;
@@ -77,11 +70,56 @@ describe("Markdown Morning Brief report generator", () => {
     const brief = await generateMorningBrief(payload, { disableAi: true });
 
     const nestedOutDir = path.join(tmpDir, "nested", "output");
-    const expectedPath = getBriefOutputFilePath(nestedOutDir, "2026-12-07");
-    const result = writeBriefMarkdownReport(nestedOutDir, payload, brief);
 
-    expect(result.filePath).toBe(expectedPath);
-    expect(fs.existsSync(expectedPath)).toBe(true);
-    expect(fs.readFileSync(expectedPath, "utf8")).toBe(result.markdown);
+    // 1. Markdown brief
+    const mdResult = writeBriefMarkdownReport(nestedOutDir, payload, brief);
+    expect(mdResult.filePath).toBe(
+      getBriefOutputFilePath(nestedOutDir, "2026-12-07")
+    );
+    expect(fs.readFileSync(mdResult.filePath, "utf8")).toBe(mdResult.markdown);
+
+    // 2. JSON metrics Source of Truth
+    const jsonResult = writeMetricsJsonReport(nestedOutDir, payload, brief);
+    expect(jsonResult.filePath).toBe(
+      getMetricsOutputFilePath(nestedOutDir, "2026-12-07")
+    );
+    const parsedJson = JSON.parse(fs.readFileSync(jsonResult.filePath, "utf8"));
+    expect(parsedJson.targetDate).toBe("2026-12-07");
+    expect(parsedJson.metrics.salesThb).toBe(220970);
+    expect(parsedJson.metrics.validOrders).toBe(151);
+    expect(parsedJson.comparison.salesChangePct).toBe(7.71);
+    expect(parsedJson.briefAudit.verification.valid).toBe(true);
+    expect(parsedJson.briefAudit.verification.verifiedNumbers.length).toBeGreaterThan(20);
+
+    // 3. Excel-ready normalized CSV (UTF-8 BOM + 650 clean rows)
+    const csvResult = writeNormalizedOrdersCsv(nestedOutDir, loaded.lines);
+    expect(csvResult.filePath).toBe(
+      getNormalizedOrdersOutputFilePath(nestedOutDir)
+    );
+    expect(csvResult.rowCount).toBe(650);
+    const rawCsv = fs.readFileSync(csvResult.filePath, "utf8");
+    expect(rawCsv.startsWith("\uFEFFplatform,order_id,order_date,")).toBe(true);
+    const csvLines = rawCsv.trim().split(/\r?\n/);
+    expect(csvLines).toHaveLength(651); // 1 header + 650 normalized lines
+  });
+
+  it("properly escapes commas and quotes in normalized CSV output", () => {
+    const csv = renderNormalizedOrdersCsv([
+      {
+        platform: "shopee",
+        orderId: "SP1",
+        orderDate: "2026-12-07",
+        orderTimestamp: "2026-12-07 10:00",
+        rawStatus: "Completed",
+        status: "completed",
+        rawSku: "KN-0005",
+        sku: "KN0005",
+        productName: 'Knife Set, "Pro" 5 pcs',
+        quantity: 1,
+        unitPriceThb: 1290,
+        lineTotalThb: 1290,
+      },
+    ]);
+    expect(csv).toContain('"Knife Set, ""Pro"" 5 pcs"');
   });
 });

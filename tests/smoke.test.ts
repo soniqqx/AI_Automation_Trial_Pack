@@ -134,12 +134,20 @@ describe("CLI Phase 1–2 pipeline integration", () => {
       "--no-ai",
     ]);
 
-    const { exitCode, loaded, payload, brief, outputFilePath, larkSent } =
-      await runCliPipeline(opts, {
-        logger: capture.logger,
-        isInteractive: false,
-        geminiApiKey: "",
-      });
+    const {
+      exitCode,
+      loaded,
+      payload,
+      brief,
+      outputFilePath,
+      metricsFilePath,
+      normalizedCsvPath,
+      larkSent,
+    } = await runCliPipeline(opts, {
+      logger: capture.logger,
+      isInteractive: false,
+      geminiApiKey: "",
+    });
 
     expect(exitCode).toBe(0);
     expect(loaded.ok).toBe(true);
@@ -151,9 +159,13 @@ describe("CLI Phase 1–2 pipeline integration", () => {
     expect(brief?.verification.valid).toBe(true);
     expect(larkSent).toBe(false);
     expect(outputFilePath).toBe(path.join(outDir, "brief-2026-12-07.md"));
+    expect(metricsFilePath).toBe(path.join(outDir, "metrics-2026-12-07.json"));
+    expect(normalizedCsvPath).toBe(path.join(outDir, "normalized-orders.csv"));
     expect(fs.existsSync(outputFilePath!)).toBe(true);
+    expect(fs.existsSync(metricsFilePath!)).toBe(true);
+    expect(fs.existsSync(normalizedCsvPath!)).toBe(true);
     const savedMd = fs.readFileSync(outputFilePath!, "utf8");
-    expect(savedMd).toContain("฿220,970");
+    expect(savedMd).toContain("220,970");
     expect(savedMd).toContain("## สรุปสำคัญ 5 ข้อ");
     expect(capture.errors).toEqual([]);
     expect(

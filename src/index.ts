@@ -18,6 +18,8 @@ import {
   hasExcelDateIssue,
   sendBriefToLark,
   writeBriefMarkdownReport,
+  writeMetricsJsonReport,
+  writeNormalizedOrdersCsv,
 } from "./output/index.js";
 import {
   type ExcelDateOrder,
@@ -143,6 +145,8 @@ export async function runCliPipeline(
   payload: SalesBriefPayload | null;
   brief: GeneratedBriefResult | null;
   outputFilePath: string | null;
+  metricsFilePath: string | null;
+  normalizedCsvPath: string | null;
   larkSent: boolean;
 }> {
   const logger = deps.logger ?? console;
@@ -172,6 +176,8 @@ export async function runCliPipeline(
         payload: null,
         brief: null,
         outputFilePath: null,
+        metricsFilePath: null,
+        normalizedCsvPath: null,
         larkSent: false,
       };
     }
@@ -191,6 +197,8 @@ export async function runCliPipeline(
         payload: null,
         brief: null,
         outputFilePath: null,
+        metricsFilePath: null,
+        normalizedCsvPath: null,
         larkSent: false,
       };
   }
@@ -242,6 +250,8 @@ export async function runCliPipeline(
         payload: null,
         brief: null,
         outputFilePath: null,
+        metricsFilePath: null,
+        normalizedCsvPath: null,
         larkSent: false,
       };
     }
@@ -265,6 +275,8 @@ export async function runCliPipeline(
         payload: null,
         brief: null,
         outputFilePath: null,
+        metricsFilePath: null,
+        normalizedCsvPath: null,
         larkSent: false,
       };
       }
@@ -281,6 +293,8 @@ export async function runCliPipeline(
         payload: null,
         brief: null,
         outputFilePath: null,
+        metricsFilePath: null,
+        normalizedCsvPath: null,
         larkSent: false,
       };
     }
@@ -326,8 +340,20 @@ export async function runCliPipeline(
     payload,
     brief
   );
+  const { filePath: metricsFilePath } = writeMetricsJsonReport(
+    options.outputDir,
+    payload,
+    brief
+  );
+  const { filePath: normalizedCsvPath, rowCount: normalizedRowCount } =
+    writeNormalizedOrdersCsv(options.outputDir, loaded.lines);
+
   logger.log("");
   logger.log(`✅ บันทึกไฟล์สรุปเรียบร้อยแล้ว: ${outputFilePath}`);
+  logger.log(`✅ บันทึกตัวเลข Source of Truth: ${metricsFilePath}`);
+  logger.log(
+    `✅ บันทึกตารางข้อมูลรวม (เปิดใน Excel ได้ทันที): ${normalizedCsvPath} (${normalizedRowCount} rows)`
+  );
 
   let larkSent = false;
   if (options.sendLark) {
@@ -347,12 +373,23 @@ export async function runCliPipeline(
         payload,
         brief,
         outputFilePath,
+        metricsFilePath,
+        normalizedCsvPath,
         larkSent: false,
       };
     }
   }
 
-  return { exitCode: 0, loaded, payload, brief, outputFilePath, larkSent };
+  return {
+    exitCode: 0,
+    loaded,
+    payload,
+    brief,
+    outputFilePath,
+    metricsFilePath,
+    normalizedCsvPath,
+    larkSent,
+  };
 }
 
 async function main(): Promise<void> {
