@@ -1,0 +1,401 @@
+{
+  "targetDate": "2026-12-07",
+  "previousDate": "2026-12-06",
+  "metrics": {
+    "date": "2026-12-07",
+    "salesThb": 220970,
+    "validOrders": 151,
+    "aovThb": 1463.38,
+    "cancelledOrders": 14,
+    "returnedOrders": 14,
+    "topProducts": [
+      {
+        "rank": 1,
+        "sku": "KN0005",
+        "productName": "Kitchen Knife Set (5 pcs)",
+        "salesThb": 46440,
+        "unitsSold": 36
+      },
+      {
+        "rank": 2,
+        "sku": "VC0001",
+        "productName": "Vacuum Seal Container Set",
+        "salesThb": 39600,
+        "unitsSold": 40
+      },
+      {
+        "rank": 3,
+        "sku": "WK0026",
+        "productName": "Non-stick Wok 26 cm",
+        "salesThb": 27600,
+        "unitsSold": 40
+      },
+      {
+        "rank": 4,
+        "sku": "BT0500",
+        "productName": "Insulated Bottle 500 ml",
+        "salesThb": 21070,
+        "unitsSold": 43
+      },
+      {
+        "rank": 5,
+        "sku": "BT0750",
+        "productName": "Insulated Bottle 750 ml",
+        "salesThb": 14160,
+        "unitsSold": 24
+      }
+    ],
+    "byPlatform": [
+      {
+        "platform": "shopee",
+        "salesThb": 108030,
+        "validOrders": 71,
+        "aovThb": 1521.55,
+        "cancelledOrders": 8,
+        "returnedOrders": 6
+      },
+      {
+        "platform": "lazada",
+        "salesThb": 25320,
+        "validOrders": 25,
+        "aovThb": 1012.8,
+        "cancelledOrders": 2,
+        "returnedOrders": 3
+      },
+      {
+        "platform": "tiktok",
+        "salesThb": 87620,
+        "validOrders": 55,
+        "aovThb": 1593.09,
+        "cancelledOrders": 4,
+        "returnedOrders": 5
+      }
+    ]
+  },
+  "comparison": {
+    "previousDate": "2026-12-06",
+    "previousSalesThb": 205160,
+    "previousValidOrders": 141,
+    "salesChangeThb": 15810,
+    "salesChangePct": 7.71,
+    "ordersChange": 10,
+    "ordersChangePct": 7.09,
+    "previousCancelledOrders": 13,
+    "previousReturnedOrders": 6,
+    "cancelledOrdersChange": 1,
+    "returnedOrdersChange": 8,
+    "returnedOrdersChangePct": 133.33,
+    "byPlatform": [
+      {
+        "platform": "shopee",
+        "salesThb": 108030,
+        "salesSharePct": 48.89,
+        "previousSalesThb": 90610,
+        "salesChangeThb": 17420,
+        "salesChangePct": 19.23,
+        "validOrders": 71,
+        "cancelledOrders": 8,
+        "returnedOrders": 6
+      },
+      {
+        "platform": "lazada",
+        "salesThb": 25320,
+        "salesSharePct": 11.46,
+        "previousSalesThb": 42670,
+        "salesChangeThb": -17350,
+        "salesChangePct": -40.66,
+        "validOrders": 25,
+        "cancelledOrders": 2,
+        "returnedOrders": 3
+      },
+      {
+        "platform": "tiktok",
+        "salesThb": 87620,
+        "salesSharePct": 39.65,
+        "previousSalesThb": 71880,
+        "salesChangeThb": 15740,
+        "salesChangePct": 21.9,
+        "validOrders": 55,
+        "cancelledOrders": 4,
+        "returnedOrders": 5
+      }
+    ]
+  },
+  "dataQuality": {
+    "shopeeRawRows": 265,
+    "shopeeDuplicateRowsRemoved": 4,
+    "lazadaRawRows": 185,
+    "tiktokRawRows": 204,
+    "totalNormalizedRows": 650,
+    "rejectedRowCount": 0,
+    "unknownSkuCount": 0
+  },
+  "briefAudit": {
+    "source": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "attempts": 2,
+    "fallbackReason": null,
+    "verification": {
+      "valid": true,
+      "structureErrors": [],
+      "unauthorizedNumbers": [],
+      "checkedNumberCount": 34,
+      "verifiedNumbers": [
+        {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "07",
+          "value": 7,
+          "sources": [
+            "meta.targetDate.day"
+          ]
+        },
+        {
+          "raw": "220970",
+          "value": 220970,
+          "sources": [
+            "metrics.salesThb"
+          ]
+        },
+        {
+          "raw": "15810",
+          "value": 15810,
+          "sources": [
+            "comparison.salesChangeThb"
+          ]
+        },
+        {
+          "raw": "7.71",
+          "value": 7.71,
+          "sources": [
+            "comparison.salesChangePct"
+          ]
+        },
+        {
+          "raw": "19.23",
+          "value": 19.23,
+          "sources": [
+            "platformSupport.shopee.salesChangePct"
+          ]
+        },
+        {
+          "raw": "151",
+          "value": 151,
+          "sources": [
+            "metrics.validOrders"
+          ]
+        },
+        {
+          "raw": "10",
+          "value": 10,
+          "sources": [
+            "comparison.ordersChange"
+          ]
+        },
+        {
+          "raw": "7.09",
+          "value": 7.09,
+          "sources": [
+            "comparison.ordersChangePct"
+          ]
+        },
+        {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "06",
+          "value": 6,
+          "sources": [
+            "meta.previousDate.day",
+            "comparison.previousReturnedOrders",
+            "platformSupport.shopee.returnedOrders"
+          ]
+        },
+        {
+          "raw": "1463.38",
+          "value": 1463.38,
+          "sources": [
+            "metrics.aovThb"
+          ]
+        },
+        {
+          "raw": "5",
+          "value": 5,
+          "sources": [
+            "meta.topProductsCount",
+            "meta.topProductsLimit",
+            "metrics.topProducts[BT0750].rank",
+            "platformSupport.tiktok.returnedOrders"
+          ]
+        },
+        {
+          "raw": "46440",
+          "value": 46440,
+          "sources": [
+            "metrics.topProducts[KN0005].salesThb"
+          ]
+        },
+        {
+          "raw": "36",
+          "value": 36,
+          "sources": [
+            "metrics.topProducts[KN0005].unitsSold"
+          ]
+        },
+        {
+          "raw": "39600",
+          "value": 39600,
+          "sources": [
+            "metrics.topProducts[VC0001].salesThb"
+          ]
+        },
+        {
+          "raw": "40",
+          "value": 40,
+          "sources": [
+            "metrics.topProducts[VC0001].unitsSold",
+            "metrics.topProducts[WK0026].unitsSold"
+          ]
+        },
+        {
+          "raw": "27600",
+          "value": 27600,
+          "sources": [
+            "metrics.topProducts[WK0026].salesThb"
+          ]
+        },
+        {
+          "raw": "40",
+          "value": 40,
+          "sources": [
+            "metrics.topProducts[VC0001].unitsSold",
+            "metrics.topProducts[WK0026].unitsSold"
+          ]
+        },
+        {
+          "raw": "21070",
+          "value": 21070,
+          "sources": [
+            "metrics.topProducts[BT0500].salesThb"
+          ]
+        },
+        {
+          "raw": "43",
+          "value": 43,
+          "sources": [
+            "metrics.topProducts[BT0500].unitsSold"
+          ]
+        },
+        {
+          "raw": "14160",
+          "value": 14160,
+          "sources": [
+            "metrics.topProducts[BT0750].salesThb"
+          ]
+        },
+        {
+          "raw": "24",
+          "value": 24,
+          "sources": [
+            "metrics.topProducts[BT0750].unitsSold"
+          ]
+        },
+        {
+          "raw": "14",
+          "value": 14,
+          "sources": [
+            "metrics.cancelledOrders",
+            "metrics.returnedOrders"
+          ]
+        },
+        {
+          "raw": "1",
+          "value": 1,
+          "sources": [
+            "comparison.cancelledOrdersChange",
+            "metrics.topProducts[KN0005].rank"
+          ]
+        },
+        {
+          "raw": "14",
+          "value": 14,
+          "sources": [
+            "metrics.cancelledOrders",
+            "metrics.returnedOrders"
+          ]
+        },
+        {
+          "raw": "8",
+          "value": 8,
+          "sources": [
+            "comparison.returnedOrdersChange",
+            "platformSupport.shopee.cancelledOrders"
+          ]
+        },
+        {
+          "raw": "133.33",
+          "value": 133.33,
+          "sources": [
+            "comparison.returnedOrdersChangePct"
+          ]
+        },
+        {
+          "raw": "133.33",
+          "value": 133.33,
+          "sources": [
+            "comparison.returnedOrdersChangePct"
+          ]
+        },
+        {
+          "raw": "8",
+          "value": 8,
+          "sources": [
+            "comparison.returnedOrdersChange",
+            "platformSupport.shopee.cancelledOrders"
+          ]
+        },
+        {
+          "raw": "40.66",
+          "value": 40.66,
+          "sources": [
+            "platformSupport.lazada.salesChangePct"
+          ]
+        },
+        {
+          "raw": "17350",
+          "value": 17350,
+          "sources": [
+            "platformSupport.lazada.salesChangeThb"
+          ]
+        }
+      ]
+    }
+  }
+}

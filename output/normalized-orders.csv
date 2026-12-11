@@ -1,0 +1,651 @@
+﻿platform,order_id,order_date,order_timestamp,status,sales_category,raw_status,sku,raw_sku,product_name,quantity,unit_price_thb,line_total_thb
+shopee,SP2612050000,2026-12-05,2026-12-05 23:23,to_ship,valid,To ship,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+tiktok,TT2612050000,2026-12-05,2026-12-05 23:25,to_ship,valid,รอจัดส่ง,BT0750,BT 0750,Insulated Bottle 750 ml,2,590,1180
+shopee,SP2612050001,2026-12-05,2026-12-05 23:32,shipping,valid,Shipping,GC1000,GC-1000,Glass Food Container 1000 ml,2,290,580
+tiktok,TT2612050001,2026-12-05,2026-12-05 23:35,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,3,290,870
+lazada,LZ2612050001,2026-12-05,2026-12-05 23:49,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612050001,2026-12-05,2026-12-05 23:49,to_ship,valid,ready_to_ship,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612050000,2026-12-05,2026-12-05 23:57,completed,valid,delivered,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612050000,2026-12-05,2026-12-05 23:57,completed,valid,delivered,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612050000,2026-12-05,2026-12-05 23:57,completed,valid,delivered,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612050000,2026-12-05,2026-12-05 23:57,completed,valid,delivered,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612050000,2026-12-05,2026-12-05 23:57,completed,valid,delivered,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+shopee,SP2612060061,2026-12-06,2026-12-06 00:06,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,2,250,500
+shopee,SP2612060061,2026-12-06,2026-12-06 00:06,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+lazada,LZ2612060027,2026-12-06,2026-12-06 00:35,cancelled,cancelled,canceled,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612060027,2026-12-06,2026-12-06 00:35,cancelled,cancelled,canceled,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612060005,2026-12-06,2026-12-06 00:47,to_ship,valid,To ship,SS0800,SS-0800,Stainless Lunch Box 800 ml,3,450,1350
+lazada,LZ2612060033,2026-12-06,2026-12-06 00:51,completed,valid,delivered,GC0640,gc0640,Glass Food Container 640 ml,1,220,220
+lazada,LZ2612060033,2026-12-06,2026-12-06 00:51,completed,valid,delivered,GC0640,gc0640,Glass Food Container 640 ml,1,220,220
+lazada,LZ2612060033,2026-12-06,2026-12-06 00:51,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060010,2026-12-06,2026-12-06 00:53,cancelled,cancelled,Cancelled,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612060028,2026-12-06,2026-12-06 00:59,cancelled,cancelled,Cancelled,WK0026,WK-0026,Non-stick Wok 26 cm,3,690,2070
+shopee,SP2612060059,2026-12-06,2026-12-06 00:59,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),2,1290,2580
+shopee,SP2612060057,2026-12-06,2026-12-06 01:04,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612060033,2026-12-06,2026-12-06 01:14,cancelled,cancelled,Cancelled,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612060030,2026-12-06,2026-12-06 01:16,to_ship,valid,รอจัดส่ง,GC1000,GC 1000,Glass Food Container 1000 ml,2,290,580
+tiktok,TT2612060030,2026-12-06,2026-12-06 01:16,to_ship,valid,รอจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060050,2026-12-06,2026-12-06 01:26,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,2,290,580
+tiktok,TT2612060019,2026-12-06,2026-12-06 01:33,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612060019,2026-12-06,2026-12-06 01:33,shipping,valid,กำลังจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612060033,2026-12-06,2026-12-06 01:47,to_ship,valid,รอจัดส่ง,BT0750,BT 0750,Insulated Bottle 750 ml,3,590,1770
+tiktok,TT2612060033,2026-12-06,2026-12-06 01:47,to_ship,valid,รอจัดส่ง,LB0002,LB 0002,Lunch Bag Insulated,2,250,500
+shopee,SP2612060012,2026-12-06,2026-12-06 01:55,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060034,2026-12-06,2026-12-06 02:00,to_ship,valid,To ship,BT0500,BT-0500,Insulated Bottle 500 ml,3,490,1470
+shopee,SP2612060034,2026-12-06,2026-12-06 02:00,to_ship,valid,To ship,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612060034,2026-12-06,2026-12-06 02:00,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),3,1290,3870
+shopee,SP2612060024,2026-12-06,2026-12-06 02:12,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,1,490,490
+shopee,SP2612060024,2026-12-06,2026-12-06 02:12,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612060007,2026-12-06,2026-12-06 02:28,shipping,valid,Shipping,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612060047,2026-12-06,2026-12-06 02:28,shipping,valid,Shipping,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612060022,2026-12-06,2026-12-06 02:30,to_ship,valid,รอจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612060022,2026-12-06,2026-12-06 02:30,to_ship,valid,รอจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060020,2026-12-06,2026-12-06 02:33,shipping,valid,กำลังจัดส่ง,SS0800,SS 0800,Stainless Lunch Box 800 ml,1,450,450
+tiktok,TT2612060020,2026-12-06,2026-12-06 02:33,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,2,390,780
+tiktok,TT2612060020,2026-12-06,2026-12-06 02:33,shipping,valid,กำลังจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612060011,2026-12-06,2026-12-06 02:48,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060011,2026-12-06,2026-12-06 02:48,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060011,2026-12-06,2026-12-06 02:48,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060011,2026-12-06,2026-12-06 02:48,to_ship,valid,ready_to_ship,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612060026,2026-12-06,2026-12-06 03:19,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060034,2026-12-06,2026-12-06 03:22,completed,valid,สำเร็จ,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612060010,2026-12-06,2026-12-06 03:24,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060046,2026-12-06,2026-12-06 03:31,completed,valid,Completed,CB0003,CB-0003,Cutting Board Set (3 pcs),3,350,1050
+shopee,SP2612060046,2026-12-06,2026-12-06 03:31,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612060046,2026-12-06,2026-12-06 03:31,completed,valid,Completed,SP0010,SP-0010,Spice Jar Set (10 pcs),3,320,960
+tiktok,TT2612060002,2026-12-06,2026-12-06 03:32,shipping,valid,กำลังจัดส่ง,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612060002,2026-12-06,2026-12-06 03:32,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),3,350,1050
+tiktok,TT2612060024,2026-12-06,2026-12-06 03:36,completed,valid,สำเร็จ,CB0003,CB 0003,Cutting Board Set (3 pcs),3,350,1050
+shopee,SP2612060031,2026-12-06,2026-12-06 03:51,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,1,490,490
+shopee,SP2612060031,2026-12-06,2026-12-06 03:51,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,3,220,660
+shopee,SP2612060031,2026-12-06,2026-12-06 03:51,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060048,2026-12-06,2026-12-06 03:53,shipping,valid,Shipping,KN0005,KN-0005,Kitchen Knife Set (5 pcs),2,1290,2580
+shopee,SP2612060040,2026-12-06,2026-12-06 04:18,to_ship,valid,To ship,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612060004,2026-12-06,2026-12-06 04:25,shipping,valid,shipped,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612060004,2026-12-06,2026-12-06 04:25,shipping,valid,shipped,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612060004,2026-12-06,2026-12-06 04:25,shipping,valid,shipped,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060004,2026-12-06,2026-12-06 04:25,shipping,valid,shipped,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060042,2026-12-06,2026-12-06 04:27,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612060031,2026-12-06,2026-12-06 04:37,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060031,2026-12-06,2026-12-06 04:37,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060017,2026-12-06,2026-12-06 04:47,to_ship,valid,To ship,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612060028,2026-12-06,2026-12-06 05:29,shipping,valid,กำลังจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,3,490,1470
+tiktok,TT2612060028,2026-12-06,2026-12-06 05:29,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612060028,2026-12-06,2026-12-06 05:29,shipping,valid,กำลังจัดส่ง,SS0800,SS 0800,Stainless Lunch Box 800 ml,2,450,900
+shopee,SP2612060065,2026-12-06,2026-12-06 05:32,returned,returned,Return/Refund,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060065,2026-12-06,2026-12-06 05:32,returned,returned,Return/Refund,WK0026,WK-0026,Non-stick Wok 26 cm,3,690,2070
+shopee,SP2612060043,2026-12-06,2026-12-06 05:36,to_ship,valid,To ship,BT0750,BT-0750,Insulated Bottle 750 ml,2,590,1180
+shopee,SP2612060043,2026-12-06,2026-12-06 05:36,to_ship,valid,To ship,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060043,2026-12-06,2026-12-06 05:36,to_ship,valid,To ship,VC0001,VC-0001,Vacuum Seal Container Set,2,990,1980
+shopee,SP2612060029,2026-12-06,2026-12-06 05:44,shipping,valid,Shipping,BT0500,BT-0500,Insulated Bottle 500 ml,3,490,1470
+shopee,SP2612060029,2026-12-06,2026-12-06 05:44,shipping,valid,Shipping,LB0002,LB-0002,Lunch Bag Insulated,3,250,750
+shopee,SP2612060029,2026-12-06,2026-12-06 05:44,shipping,valid,Shipping,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612060021,2026-12-06,2026-12-06 06:12,shipping,valid,กำลังจัดส่ง,KN0005,KN 0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612060021,2026-12-06,2026-12-06 06:12,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612060021,2026-12-06,2026-12-06 06:12,shipping,valid,กำลังจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612060009,2026-12-06,2026-12-06 06:14,completed,valid,delivered,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612060053,2026-12-06,2026-12-06 06:27,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612060009,2026-12-06,2026-12-06 06:41,completed,valid,สำเร็จ,LB0002,LB 0002,Lunch Bag Insulated,2,250,500
+tiktok,TT2612060009,2026-12-06,2026-12-06 06:41,completed,valid,สำเร็จ,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612060030,2026-12-06,2026-12-06 06:50,to_ship,valid,ready_to_ship,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612060030,2026-12-06,2026-12-06 06:50,to_ship,valid,ready_to_ship,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612060030,2026-12-06,2026-12-06 06:50,to_ship,valid,ready_to_ship,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612060022,2026-12-06,2026-12-06 06:58,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060022,2026-12-06,2026-12-06 06:58,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060022,2026-12-06,2026-12-06 06:58,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060022,2026-12-06,2026-12-06 06:58,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060022,2026-12-06,2026-12-06 06:58,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060022,2026-12-06,2026-12-06 06:58,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+shopee,SP2612060060,2026-12-06,2026-12-06 07:02,to_ship,valid,To ship,CB0003,CB-0003,Cutting Board Set (3 pcs),2,350,700
+tiktok,TT2612060035,2026-12-06,2026-12-06 07:14,completed,valid,สำเร็จ,SP0010,SP 0010,Spice Jar Set (10 pcs),1,320,320
+lazada,LZ2612060001,2026-12-06,2026-12-06 07:16,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612060001,2026-12-06,2026-12-06 07:16,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612060001,2026-12-06,2026-12-06 07:16,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612060012,2026-12-06,2026-12-06 08:04,shipping,valid,กำลังจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612060015,2026-12-06,2026-12-06 08:10,to_ship,valid,To ship,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060014,2026-12-06,2026-12-06 08:13,to_ship,valid,To ship,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612060014,2026-12-06,2026-12-06 08:13,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060029,2026-12-06,2026-12-06 08:14,shipping,valid,กำลังจัดส่ง,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+tiktok,TT2612060004,2026-12-06,2026-12-06 08:16,shipping,valid,กำลังจัดส่ง,KN0005,KN 0005,Kitchen Knife Set (5 pcs),3,1290,3870
+tiktok,TT2612060004,2026-12-06,2026-12-06 08:16,shipping,valid,กำลังจัดส่ง,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612060004,2026-12-06,2026-12-06 08:16,shipping,valid,กำลังจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),2,320,640
+shopee,SP2612060068,2026-12-06,2026-12-06 08:21,completed,valid,Completed,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060005,2026-12-06,2026-12-06 08:25,shipping,valid,shipped,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060005,2026-12-06,2026-12-06 08:25,shipping,valid,shipped,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060005,2026-12-06,2026-12-06 08:25,shipping,valid,shipped,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+shopee,SP2612060025,2026-12-06,2026-12-06 09:07,completed,valid,Completed,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612060025,2026-12-06,2026-12-06 09:07,completed,valid,Completed,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612060025,2026-12-06,2026-12-06 09:10,returned,returned,คืนเงิน/คืนสินค้า,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612060025,2026-12-06,2026-12-06 09:10,returned,returned,คืนเงิน/คืนสินค้า,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060024,2026-12-06,2026-12-06 09:22,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060024,2026-12-06,2026-12-06 09:22,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060024,2026-12-06,2026-12-06 09:22,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060066,2026-12-06,2026-12-06 09:41,to_ship,valid,To ship,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060028,2026-12-06,2026-12-06 09:53,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060028,2026-12-06,2026-12-06 09:53,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060028,2026-12-06,2026-12-06 09:53,to_ship,valid,ready_to_ship,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612060018,2026-12-06,2026-12-06 10:00,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060018,2026-12-06,2026-12-06 10:00,to_ship,valid,ready_to_ship,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612060018,2026-12-06,2026-12-06 10:00,to_ship,valid,ready_to_ship,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612060018,2026-12-06,2026-12-06 10:00,to_ship,valid,ready_to_ship,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612060036,2026-12-06,2026-12-06 10:13,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612060036,2026-12-06,2026-12-06 10:13,shipping,valid,กำลังจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612060044,2026-12-06,2026-12-06 10:22,completed,valid,Completed,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612060044,2026-12-06,2026-12-06 10:22,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612060049,2026-12-06,2026-12-06 10:25,returned,returned,Return/Refund,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612060002,2026-12-06,2026-12-06 10:31,cancelled,cancelled,Cancelled,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060002,2026-12-06,2026-12-06 10:31,cancelled,cancelled,Cancelled,TM0600,TM-0600,Travel Mug 600 ml,2,390,780
+lazada,LZ2612060014,2026-12-06,2026-12-06 10:42,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612060014,2026-12-06,2026-12-06 10:42,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612060014,2026-12-06,2026-12-06 10:42,to_ship,valid,ready_to_ship,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612060002,2026-12-06,2026-12-06 10:44,shipping,valid,shipped,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612060002,2026-12-06,2026-12-06 10:44,shipping,valid,shipped,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060020,2026-12-06,2026-12-06 10:50,shipping,valid,Shipping,BT0500,BT-0500,Insulated Bottle 500 ml,3,490,1470
+tiktok,TT2612060032,2026-12-06,2026-12-06 10:50,to_ship,valid,รอจัดส่ง,KN0005,KN 0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612060032,2026-12-06,2026-12-06 10:50,to_ship,valid,รอจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612060032,2026-12-06,2026-12-06 10:50,to_ship,valid,รอจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612060036,2026-12-06,2026-12-06 10:53,shipping,valid,Shipping,BT0750,BT-0750,Insulated Bottle 750 ml,3,590,1770
+shopee,SP2612060036,2026-12-06,2026-12-06 10:53,shipping,valid,Shipping,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060011,2026-12-06,2026-12-06 11:07,shipping,valid,Shipping,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612060039,2026-12-06,2026-12-06 11:09,completed,valid,Completed,KN0005,KN-0005,Kitchen Knife Set (5 pcs),3,1290,3870
+shopee,SP2612060039,2026-12-06,2026-12-06 11:09,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060000,2026-12-06,2026-12-06 11:12,completed,valid,สำเร็จ,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612060052,2026-12-06,2026-12-06 11:18,shipping,valid,Shipping,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612060052,2026-12-06,2026-12-06 11:18,shipping,valid,Shipping,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060052,2026-12-06,2026-12-06 11:18,shipping,valid,Shipping,TM0600,TM-0600,Travel Mug 600 ml,3,390,1170
+shopee,SP2612060032,2026-12-06,2026-12-06 11:40,to_ship,valid,To ship,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+lazada,LZ2612060032,2026-12-06,2026-12-06 11:43,shipping,valid,shipped,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060032,2026-12-06,2026-12-06 11:43,shipping,valid,shipped,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060001,2026-12-06,2026-12-06 11:53,shipping,valid,Shipping,GC1000,GC-1000,Glass Food Container 1000 ml,2,290,580
+shopee,SP2612060045,2026-12-06,2026-12-06 11:59,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060045,2026-12-06,2026-12-06 11:59,completed,valid,Completed,SP0010,SP-0010,Spice Jar Set (10 pcs),2,320,640
+shopee,SP2612060045,2026-12-06,2026-12-06 11:59,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612060048,2026-12-06,2026-12-06 12:02,completed,valid,สำเร็จ,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612060035,2026-12-06,2026-12-06 12:04,completed,valid,Completed,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612060046,2026-12-06,2026-12-06 12:12,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,2,290,580
+tiktok,TT2612060046,2026-12-06,2026-12-06 12:12,completed,valid,สำเร็จ,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612060040,2026-12-06,2026-12-06 12:28,shipping,valid,กำลังจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,3,690,2070
+tiktok,TT2612060023,2026-12-06,2026-12-06 12:52,cancelled,cancelled,ยกเลิก,VC0001,VC 0001,Vacuum Seal Container Set,2,990,1980
+shopee,SP2612060009,2026-12-06,2026-12-06 12:57,shipping,valid,Shipping,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060016,2026-12-06,2026-12-06 13:05,shipping,valid,Shipping,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612060016,2026-12-06,2026-12-06 13:05,shipping,valid,Shipping,KN0005,KN-0005,Kitchen Knife Set (5 pcs),3,1290,3870
+shopee,SP2612060016,2026-12-06,2026-12-06 13:05,shipping,valid,Shipping,VC0001,VC-0001,Vacuum Seal Container Set,3,990,2970
+shopee,SP2612060004,2026-12-06,2026-12-06 13:15,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612060034,2026-12-06,2026-12-06 13:26,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612060034,2026-12-06,2026-12-06 13:26,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612060064,2026-12-06,2026-12-06 13:28,to_ship,valid,To ship,LB0002,LB-0002,Lunch Bag Insulated,2,250,500
+shopee,SP2612060003,2026-12-06,2026-12-06 13:35,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612060051,2026-12-06,2026-12-06 13:36,shipping,valid,Shipping,SS0800,SS-0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060019,2026-12-06,2026-12-06 13:43,returned,returned,returned,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612060019,2026-12-06,2026-12-06 13:43,returned,returned,returned,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612060052,2026-12-06,2026-12-06 13:46,cancelled,cancelled,ยกเลิก,SP0010,SP 0010,Spice Jar Set (10 pcs),2,320,640
+tiktok,TT2612060052,2026-12-06,2026-12-06 13:46,cancelled,cancelled,ยกเลิก,VC0001,VC 0001,Vacuum Seal Container Set,2,990,1980
+tiktok,TT2612060047,2026-12-06,2026-12-06 13:58,completed,valid,สำเร็จ,BT0750,BT 0750,Insulated Bottle 750 ml,2,590,1180
+tiktok,TT2612060047,2026-12-06,2026-12-06 13:58,completed,valid,สำเร็จ,VC0001,VC 0001,Vacuum Seal Container Set,3,990,2970
+lazada,LZ2612060006,2026-12-06,2026-12-06 14:03,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060006,2026-12-06,2026-12-06 14:03,completed,valid,delivered,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060006,2026-12-06,2026-12-06 14:03,completed,valid,delivered,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+tiktok,TT2612060016,2026-12-06,2026-12-06 14:14,to_ship,valid,รอจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,3,990,2970
+tiktok,TT2612060015,2026-12-06,2026-12-06 14:18,completed,valid,สำเร็จ,VC0001,VC 0001,Vacuum Seal Container Set,2,990,1980
+shopee,SP2612060023,2026-12-06,2026-12-06 14:19,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,3,220,660
+lazada,LZ2612060003,2026-12-06,2026-12-06 14:28,completed,valid,delivered,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612060051,2026-12-06,2026-12-06 14:33,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612060051,2026-12-06,2026-12-06 14:33,shipping,valid,กำลังจัดส่ง,SS0800,SS 0800,Stainless Lunch Box 800 ml,2,450,900
+tiktok,TT2612060045,2026-12-06,2026-12-06 14:55,shipping,valid,กำลังจัดส่ง,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612060027,2026-12-06,2026-12-06 15:43,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612060043,2026-12-06,2026-12-06 15:45,completed,valid,สำเร็จ,BT0750,BT 0750,Insulated Bottle 750 ml,3,590,1770
+tiktok,TT2612060043,2026-12-06,2026-12-06 15:45,completed,valid,สำเร็จ,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612060007,2026-12-06,2026-12-06 15:53,completed,valid,สำเร็จ,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612060007,2026-12-06,2026-12-06 15:53,completed,valid,สำเร็จ,SS0800,SS 0800,Stainless Lunch Box 800 ml,3,450,1350
+tiktok,TT2612060007,2026-12-06,2026-12-06 15:53,completed,valid,สำเร็จ,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612060023,2026-12-06,2026-12-06 15:55,shipping,valid,shipped,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+shopee,SP2612060067,2026-12-06,2026-12-06 15:59,completed,valid,Completed,GC1000,GC-1000,Glass Food Container 1000 ml,2,290,580
+shopee,SP2612060022,2026-12-06,2026-12-06 16:15,returned,returned,Return/Refund,CB0003,CB-0003,Cutting Board Set (3 pcs),3,350,1050
+shopee,SP2612060022,2026-12-06,2026-12-06 16:15,returned,returned,Return/Refund,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612060022,2026-12-06,2026-12-06 16:15,returned,returned,Return/Refund,SS0800,SS-0800,Stainless Lunch Box 800 ml,3,450,1350
+shopee,SP2612060063,2026-12-06,2026-12-06 16:38,to_ship,valid,To ship,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612060054,2026-12-06,2026-12-06 16:49,cancelled,cancelled,ยกเลิก,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612060062,2026-12-06,2026-12-06 17:02,to_ship,valid,To ship,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612060062,2026-12-06,2026-12-06 17:02,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+shopee,SP2612060021,2026-12-06,2026-12-06 17:10,shipping,valid,Shipping,KN0005,KN-0005,Kitchen Knife Set (5 pcs),2,1290,2580
+shopee,SP2612060021,2026-12-06,2026-12-06 17:10,shipping,valid,Shipping,TM0600,TM-0600,Travel Mug 600 ml,2,390,780
+shopee,SP2612060037,2026-12-06,2026-12-06 17:11,completed,valid,Completed,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612060037,2026-12-06,2026-12-06 17:11,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,3,250,750
+shopee,SP2612060037,2026-12-06,2026-12-06 17:11,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,3,990,2970
+lazada,LZ2612060026,2026-12-06,2026-12-06 17:21,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612060026,2026-12-06,2026-12-06 17:21,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612060026,2026-12-06,2026-12-06 17:21,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060026,2026-12-06,2026-12-06 17:21,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060026,2026-12-06,2026-12-06 17:21,to_ship,valid,ready_to_ship,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612060026,2026-12-06,2026-12-06 17:21,to_ship,valid,ready_to_ship,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612060026,2026-12-06,2026-12-06 17:21,to_ship,valid,ready_to_ship,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612060001,2026-12-06,2026-12-06 17:32,to_ship,valid,รอจัดส่ง,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+tiktok,TT2612060001,2026-12-06,2026-12-06 17:32,to_ship,valid,รอจัดส่ง,LB0002,LB 0002,Lunch Bag Insulated,3,250,750
+shopee,SP2612060038,2026-12-06,2026-12-06 17:33,returned,returned,Return/Refund,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612060006,2026-12-06,2026-12-06 17:35,shipping,valid,Shipping,BT0750,BT-0750,Insulated Bottle 750 ml,3,590,1770
+shopee,SP2612060006,2026-12-06,2026-12-06 17:35,shipping,valid,Shipping,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612060030,2026-12-06,2026-12-06 17:36,cancelled,cancelled,Cancelled,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060030,2026-12-06,2026-12-06 17:36,cancelled,cancelled,Cancelled,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612060030,2026-12-06,2026-12-06 17:36,cancelled,cancelled,Cancelled,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612060019,2026-12-06,2026-12-06 17:43,shipping,valid,Shipping,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612060019,2026-12-06,2026-12-06 17:43,shipping,valid,Shipping,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060003,2026-12-06,2026-12-06 18:03,shipping,valid,กำลังจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,2,220,440
+shopee,SP2612060018,2026-12-06,2026-12-06 18:13,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,2,250,500
+lazada,LZ2612060013,2026-12-06,2026-12-06 18:16,shipping,valid,shipped,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612060013,2026-12-06,2026-12-06 18:16,shipping,valid,shipped,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612060013,2026-12-06,2026-12-06 18:16,shipping,valid,shipped,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612060013,2026-12-06,2026-12-06 18:16,shipping,valid,shipped,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612060013,2026-12-06,2026-12-06 18:16,shipping,valid,shipped,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612060016,2026-12-06,2026-12-06 18:23,completed,valid,delivered,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612060018,2026-12-06,2026-12-06 18:47,cancelled,cancelled,ยกเลิก,KN0005,KN 0005,Kitchen Knife Set (5 pcs),3,1290,3870
+lazada,LZ2612060020,2026-12-06,2026-12-06 19:06,cancelled,cancelled,canceled,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060020,2026-12-06,2026-12-06 19:06,cancelled,cancelled,canceled,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060020,2026-12-06,2026-12-06 19:06,cancelled,cancelled,canceled,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612060011,2026-12-06,2026-12-06 19:07,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612060039,2026-12-06,2026-12-06 19:10,to_ship,valid,รอจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+tiktok,TT2612060039,2026-12-06,2026-12-06 19:10,to_ship,valid,รอจัดส่ง,SS0800,SS 0800,Stainless Lunch Box 800 ml,1,450,450
+tiktok,TT2612060039,2026-12-06,2026-12-06 19:10,to_ship,valid,รอจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,2,990,1980
+tiktok,TT2612060044,2026-12-06,2026-12-06 19:12,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612060044,2026-12-06,2026-12-06 19:12,shipping,valid,กำลังจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612060049,2026-12-06,2026-12-06 19:17,to_ship,valid,รอจัดส่ง,SS0800,SS 0800,Stainless Lunch Box 800 ml,1,450,450
+tiktok,TT2612060017,2026-12-06,2026-12-06 19:19,completed,valid,สำเร็จ,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612060007,2026-12-06,2026-12-06 19:23,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060007,2026-12-06,2026-12-06 19:23,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060007,2026-12-06,2026-12-06 19:23,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060007,2026-12-06,2026-12-06 19:23,to_ship,valid,ready_to_ship,WK0026,wk0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060027,2026-12-06,2026-12-06 19:40,shipping,valid,กำลังจัดส่ง,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612060027,2026-12-06,2026-12-06 19:40,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,2,390,780
+shopee,SP2612060069,2026-12-06,2026-12-06 20:07,shipping,valid,Shipping,BT0500,BT-0500,Insulated Bottle 500 ml,2,490,980
+shopee,SP2612060069,2026-12-06,2026-12-06 20:07,shipping,valid,Shipping,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612060069,2026-12-06,2026-12-06 20:07,shipping,valid,Shipping,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+shopee,SP2612060000,2026-12-06,2026-12-06 20:17,shipping,valid,Shipping,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612060026,2026-12-06,2026-12-06 20:18,shipping,valid,กำลังจัดส่ง,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612060026,2026-12-06,2026-12-06 20:18,shipping,valid,กำลังจัดส่ง,KN0005,KN 0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612060026,2026-12-06,2026-12-06 20:18,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612060013,2026-12-06,2026-12-06 20:21,to_ship,valid,To ship,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612060013,2026-12-06,2026-12-06 20:21,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060037,2026-12-06,2026-12-06 20:28,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,3,390,1170
+lazada,LZ2612060000,2026-12-06,2026-12-06 20:31,shipping,valid,shipped,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612060000,2026-12-06,2026-12-06 20:31,shipping,valid,shipped,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612060012,2026-12-06,2026-12-06 20:33,shipping,valid,shipped,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612060055,2026-12-06,2026-12-06 20:37,to_ship,valid,To ship,GC0640,GC-0640,Glass Food Container 640 ml,3,220,660
+shopee,SP2612060053,2026-12-06,2026-12-06 20:38,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612060013,2026-12-06,2026-12-06 20:50,completed,valid,สำเร็จ,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612060013,2026-12-06,2026-12-06 20:50,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,2,290,580
+tiktok,TT2612060013,2026-12-06,2026-12-06 20:50,completed,valid,สำเร็จ,TM0600,TM 0600,Travel Mug 600 ml,2,390,780
+tiktok,TT2612060005,2026-12-06,2026-12-06 20:57,shipping,valid,กำลังจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612060008,2026-12-06,2026-12-06 20:58,to_ship,valid,รอจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,3,390,1170
+lazada,LZ2612060015,2026-12-06,2026-12-06 21:03,shipping,valid,shipped,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612060015,2026-12-06,2026-12-06 21:03,shipping,valid,shipped,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612060050,2026-12-06,2026-12-06 21:07,to_ship,valid,To ship,BT0500,BT-0500,Insulated Bottle 500 ml,3,490,1470
+shopee,SP2612060050,2026-12-06,2026-12-06 21:07,to_ship,valid,To ship,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612060050,2026-12-06,2026-12-06 21:07,to_ship,valid,To ship,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612060054,2026-12-06,2026-12-06 21:31,shipping,valid,Shipping,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612060014,2026-12-06,2026-12-06 21:39,shipping,valid,กำลังจัดส่ง,KN0005,KN 0005,Kitchen Knife Set (5 pcs),2,1290,2580
+tiktok,TT2612060014,2026-12-06,2026-12-06 21:39,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612060014,2026-12-06,2026-12-06 21:39,shipping,valid,กำลังจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,2,990,1980
+tiktok,TT2612060010,2026-12-06,2026-12-06 21:43,to_ship,valid,รอจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,3,390,1170
+lazada,LZ2612060017,2026-12-06,2026-12-06 21:44,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060017,2026-12-06,2026-12-06 21:44,to_ship,valid,ready_to_ship,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060017,2026-12-06,2026-12-06 21:44,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060017,2026-12-06,2026-12-06 21:44,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060017,2026-12-06,2026-12-06 21:44,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612060017,2026-12-06,2026-12-06 21:44,to_ship,valid,ready_to_ship,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+lazada,LZ2612060017,2026-12-06,2026-12-06 21:44,to_ship,valid,ready_to_ship,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612060042,2026-12-06,2026-12-06 21:44,cancelled,cancelled,ยกเลิก,BT0750,BT 0750,Insulated Bottle 750 ml,2,590,1180
+tiktok,TT2612060042,2026-12-06,2026-12-06 21:44,cancelled,cancelled,ยกเลิก,SS0800,SS 0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612060021,2026-12-06,2026-12-06 21:51,cancelled,cancelled,canceled,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612060021,2026-12-06,2026-12-06 21:51,cancelled,cancelled,canceled,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612060021,2026-12-06,2026-12-06 21:51,cancelled,cancelled,canceled,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612060008,2026-12-06,2026-12-06 21:53,completed,valid,delivered,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612060038,2026-12-06,2026-12-06 22:10,shipping,valid,กำลังจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612060041,2026-12-06,2026-12-06 22:14,shipping,valid,Shipping,BT0750,BT-0750,Insulated Bottle 750 ml,3,590,1770
+tiktok,TT2612060006,2026-12-06,2026-12-06 22:28,shipping,valid,กำลังจัดส่ง,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612060006,2026-12-06,2026-12-06 22:28,shipping,valid,กำลังจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,2,990,1980
+shopee,SP2612060058,2026-12-06,2026-12-06 22:34,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612060031,2026-12-06,2026-12-06 22:41,completed,valid,สำเร็จ,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612060031,2026-12-06,2026-12-06 22:41,completed,valid,สำเร็จ,GC0640,GC 0640,Glass Food Container 640 ml,2,220,440
+tiktok,TT2612060041,2026-12-06,2026-12-06 22:45,to_ship,valid,รอจัดส่ง,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060056,2026-12-06,2026-12-06 23:07,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612060056,2026-12-06,2026-12-06 23:07,completed,valid,Completed,KN0005,KN-0005,Kitchen Knife Set (5 pcs),2,1290,2580
+shopee,SP2612060056,2026-12-06,2026-12-06 23:07,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,2,250,500
+lazada,LZ2612060025,2026-12-06,2026-12-06 23:17,shipping,valid,shipped,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612060025,2026-12-06,2026-12-06 23:17,shipping,valid,shipped,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612060025,2026-12-06,2026-12-06 23:17,shipping,valid,shipped,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612060008,2026-12-06,2026-12-06 23:35,to_ship,valid,To ship,BT0500,BT-0500,Insulated Bottle 500 ml,2,490,980
+shopee,SP2612060008,2026-12-06,2026-12-06 23:35,to_ship,valid,To ship,GC0640,GC-0640,Glass Food Container 640 ml,2,220,440
+lazada,LZ2612060029,2026-12-06,2026-12-06 23:55,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612060029,2026-12-06,2026-12-06 23:55,completed,valid,delivered,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070048,2026-12-07,2026-12-07 00:05,completed,valid,Completed,TM0600,TM-0600,Travel Mug 600 ml,2,390,780
+shopee,SP2612070048,2026-12-07,2026-12-07 00:05,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070052,2026-12-07,2026-12-07 00:06,to_ship,valid,To ship,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+tiktok,TT2612070030,2026-12-07,2026-12-07 00:08,cancelled,cancelled,ยกเลิก,BT0750,BT 0750,Insulated Bottle 750 ml,2,590,1180
+lazada,LZ2612070021,2026-12-07,2026-12-07 00:11,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612070038,2026-12-07,2026-12-07 00:14,returned,returned,คืนเงิน/คืนสินค้า,BT0750,BT 0750,Insulated Bottle 750 ml,3,590,1770
+tiktok,TT2612070038,2026-12-07,2026-12-07 00:14,returned,returned,คืนเงิน/คืนสินค้า,SS0800,SS 0800,Stainless Lunch Box 800 ml,2,450,900
+tiktok,TT2612070062,2026-12-07,2026-12-07 00:17,shipping,valid,กำลังจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+tiktok,TT2612070062,2026-12-07,2026-12-07 00:17,shipping,valid,กำลังจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612070014,2026-12-07,2026-12-07 00:18,completed,valid,delivered,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612070014,2026-12-07,2026-12-07 00:18,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612070014,2026-12-07,2026-12-07 00:18,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612070014,2026-12-07,2026-12-07 00:18,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612070014,2026-12-07,2026-12-07 00:18,completed,valid,delivered,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612070027,2026-12-07,2026-12-07 00:38,completed,valid,สำเร็จ,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+lazada,LZ2612070010,2026-12-07,2026-12-07 00:39,completed,valid,delivered,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070071,2026-12-07,2026-12-07 00:43,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070071,2026-12-07,2026-12-07 00:43,completed,valid,Completed,GC1000,GC-1000,Glass Food Container 1000 ml,3,290,870
+shopee,SP2612070071,2026-12-07,2026-12-07 00:43,completed,valid,Completed,SS0800,SS-0800,Stainless Lunch Box 800 ml,1,450,450
+tiktok,TT2612070056,2026-12-07,2026-12-07 00:46,shipping,valid,กำลังจัดส่ง,BT0750,BT 0750,Insulated Bottle 750 ml,3,590,1770
+shopee,SP2612070028,2026-12-07,2026-12-07 00:59,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612070023,2026-12-07,2026-12-07 01:01,completed,valid,Completed,BT0750,BT-0750,Insulated Bottle 750 ml,2,590,1180
+tiktok,TT2612070039,2026-12-07,2026-12-07 01:07,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,3,290,870
+tiktok,TT2612070020,2026-12-07,2026-12-07 01:43,to_ship,valid,รอจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,3,390,1170
+shopee,SP2612070002,2026-12-07,2026-12-07 01:56,shipping,valid,Shipping,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070002,2026-12-07,2026-12-07 01:56,shipping,valid,Shipping,SP0010,SP-0010,Spice Jar Set (10 pcs),2,320,640
+shopee,SP2612070002,2026-12-07,2026-12-07 01:56,shipping,valid,Shipping,VC0001,VC-0001,Vacuum Seal Container Set,2,990,1980
+tiktok,TT2612070031,2026-12-07,2026-12-07 01:57,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070000,2026-12-07,2026-12-07 02:02,to_ship,valid,To ship,BT0500,BT-0500,Insulated Bottle 500 ml,1,490,490
+shopee,SP2612070000,2026-12-07,2026-12-07 02:02,to_ship,valid,To ship,SS0800,SS-0800,Stainless Lunch Box 800 ml,1,450,450
+shopee,SP2612070000,2026-12-07,2026-12-07 02:02,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+lazada,LZ2612070028,2026-12-07,2026-12-07 02:03,cancelled,cancelled,canceled,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612070028,2026-12-07,2026-12-07 02:03,cancelled,cancelled,canceled,GC0640,gc0640,Glass Food Container 640 ml,1,220,220
+lazada,LZ2612070028,2026-12-07,2026-12-07 02:03,cancelled,cancelled,canceled,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612070036,2026-12-07,2026-12-07 02:14,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,2,990,1980
+shopee,SP2612070058,2026-12-07,2026-12-07 02:28,cancelled,cancelled,Cancelled,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070058,2026-12-07,2026-12-07 02:28,cancelled,cancelled,Cancelled,VC0001,VC-0001,Vacuum Seal Container Set,2,990,1980
+shopee,SP2612070058,2026-12-07,2026-12-07 02:28,cancelled,cancelled,Cancelled,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+lazada,LZ2612070023,2026-12-07,2026-12-07 02:31,to_ship,valid,ready_to_ship,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+lazada,LZ2612070023,2026-12-07,2026-12-07 02:31,to_ship,valid,ready_to_ship,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+lazada,LZ2612070023,2026-12-07,2026-12-07 02:31,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612070023,2026-12-07,2026-12-07 02:31,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612070023,2026-12-07,2026-12-07 02:31,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+tiktok,TT2612070016,2026-12-07,2026-12-07 02:36,to_ship,valid,รอจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,1,490,490
+shopee,SP2612070084,2026-12-07,2026-12-07 02:43,shipping,valid,Shipping,SS0800,SS-0800,Stainless Lunch Box 800 ml,1,450,450
+shopee,SP2612070026,2026-12-07,2026-12-07 03:06,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,2,490,980
+shopee,SP2612070026,2026-12-07,2026-12-07 03:06,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612070050,2026-12-07,2026-12-07 03:12,to_ship,valid,รอจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612070060,2026-12-07,2026-12-07 03:17,to_ship,valid,รอจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612070060,2026-12-07,2026-12-07 03:17,to_ship,valid,รอจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,3,990,2970
+tiktok,TT2612070060,2026-12-07,2026-12-07 03:17,to_ship,valid,รอจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612070004,2026-12-07,2026-12-07 03:30,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612070077,2026-12-07,2026-12-07 03:33,shipping,valid,Shipping,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070050,2026-12-07,2026-12-07 03:52,to_ship,valid,To ship,TM0600,TM-0600,Travel Mug 600 ml,3,390,1170
+shopee,SP2612070050,2026-12-07,2026-12-07 03:52,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070033,2026-12-07,2026-12-07 04:17,to_ship,valid,To ship,GC0640,GC-0640,Glass Food Container 640 ml,3,220,660
+shopee,SP2612070033,2026-12-07,2026-12-07 04:17,to_ship,valid,To ship,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612070005,2026-12-07,2026-12-07 04:22,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070083,2026-12-07,2026-12-07 04:29,shipping,valid,Shipping,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070083,2026-12-07,2026-12-07 04:29,shipping,valid,Shipping,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070029,2026-12-07,2026-12-07 04:38,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,3,490,1470
+lazada,LZ2612070009,2026-12-07,2026-12-07 04:56,to_ship,valid,ready_to_ship,WK0026,wk0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070035,2026-12-07,2026-12-07 05:20,completed,valid,Completed,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070035,2026-12-07,2026-12-07 05:20,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,2,220,440
+tiktok,TT2612070017,2026-12-07,2026-12-07 05:21,completed,valid,สำเร็จ,BT0500,BT 0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612070017,2026-12-07,2026-12-07 05:21,completed,valid,สำเร็จ,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612070048,2026-12-07,2026-12-07 05:21,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),2,1290,2580
+tiktok,TT2612070048,2026-12-07,2026-12-07 05:21,completed,valid,สำเร็จ,TM0600,TM 0600,Travel Mug 600 ml,3,390,1170
+tiktok,TT2612070048,2026-12-07,2026-12-07 05:21,completed,valid,สำเร็จ,VC0001,VC 0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612070040,2026-12-07,2026-12-07 05:31,completed,valid,Completed,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612070002,2026-12-07,2026-12-07 05:32,completed,valid,delivered,WK0026,wk0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070061,2026-12-07,2026-12-07 05:38,cancelled,cancelled,Cancelled,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+lazada,LZ2612070025,2026-12-07,2026-12-07 05:52,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612070025,2026-12-07,2026-12-07 05:52,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612070025,2026-12-07,2026-12-07 05:52,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612070025,2026-12-07,2026-12-07 05:52,to_ship,valid,ready_to_ship,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612070063,2026-12-07,2026-12-07 05:54,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,2,490,980
+shopee,SP2612070063,2026-12-07,2026-12-07 05:54,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070003,2026-12-07,2026-12-07 06:03,shipping,valid,Shipping,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070003,2026-12-07,2026-12-07 06:03,shipping,valid,Shipping,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070074,2026-12-07,2026-12-07 06:03,completed,valid,Completed,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070074,2026-12-07,2026-12-07 06:03,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,3,990,2970
+lazada,LZ2612070019,2026-12-07,2026-12-07 06:47,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612070019,2026-12-07,2026-12-07 06:47,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612070019,2026-12-07,2026-12-07 06:47,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612070019,2026-12-07,2026-12-07 06:47,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612070015,2026-12-07,2026-12-07 06:56,to_ship,valid,รอจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,2,690,1380
+lazada,LZ2612070015,2026-12-07,2026-12-07 07:00,to_ship,valid,ready_to_ship,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612070012,2026-12-07,2026-12-07 07:01,completed,valid,สำเร็จ,BT0750,BT 0750,Insulated Bottle 750 ml,1,590,590
+tiktok,TT2612070012,2026-12-07,2026-12-07 07:01,completed,valid,สำเร็จ,SP0010,SP 0010,Spice Jar Set (10 pcs),3,320,960
+shopee,SP2612070072,2026-12-07,2026-12-07 07:15,to_ship,valid,To ship,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070072,2026-12-07,2026-12-07 07:15,to_ship,valid,To ship,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612070057,2026-12-07,2026-12-07 07:19,shipping,valid,กำลังจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),3,320,960
+tiktok,TT2612070057,2026-12-07,2026-12-07 07:19,shipping,valid,กำลังจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,3,390,1170
+shopee,SP2612070065,2026-12-07,2026-12-07 07:22,completed,valid,Completed,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612070065,2026-12-07,2026-12-07 07:22,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070031,2026-12-07,2026-12-07 07:28,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,3,220,660
+shopee,SP2612070031,2026-12-07,2026-12-07 07:28,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612070079,2026-12-07,2026-12-07 07:56,to_ship,valid,To ship,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070079,2026-12-07,2026-12-07 07:56,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+shopee,SP2612070019,2026-12-07,2026-12-07 07:57,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612070036,2026-12-07,2026-12-07 07:59,shipping,valid,กำลังจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070057,2026-12-07,2026-12-07 08:01,shipping,valid,Shipping,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612070057,2026-12-07,2026-12-07 08:01,shipping,valid,Shipping,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+shopee,SP2612070073,2026-12-07,2026-12-07 08:09,completed,valid,Completed,TM0600,TM-0600,Travel Mug 600 ml,3,390,1170
+tiktok,TT2612070006,2026-12-07,2026-12-07 08:18,shipping,valid,กำลังจัดส่ง,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070005,2026-12-07,2026-12-07 08:28,to_ship,valid,To ship,BT0500,BT-0500,Insulated Bottle 500 ml,1,490,490
+shopee,SP2612070064,2026-12-07,2026-12-07 08:37,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612070064,2026-12-07,2026-12-07 08:37,completed,valid,Completed,WK0026,WK-0026,Non-stick Wok 26 cm,3,690,2070
+tiktok,TT2612070011,2026-12-07,2026-12-07 08:43,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),3,1290,3870
+tiktok,TT2612070011,2026-12-07,2026-12-07 08:43,completed,valid,สำเร็จ,SP0010,SP 0010,Spice Jar Set (10 pcs),3,320,960
+tiktok,TT2612070022,2026-12-07,2026-12-07 08:43,cancelled,cancelled,ยกเลิก,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070043,2026-12-07,2026-12-07 08:48,to_ship,valid,To ship,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612070043,2026-12-07,2026-12-07 08:48,to_ship,valid,To ship,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612070034,2026-12-07,2026-12-07 08:53,shipping,valid,Shipping,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612070034,2026-12-07,2026-12-07 08:57,to_ship,valid,รอจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612070034,2026-12-07,2026-12-07 08:57,to_ship,valid,รอจัดส่ง,GC1000,GC 1000,Glass Food Container 1000 ml,2,290,580
+shopee,SP2612070049,2026-12-07,2026-12-07 09:11,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,3,990,2970
+tiktok,TT2612070061,2026-12-07,2026-12-07 09:31,returned,returned,คืนเงิน/คืนสินค้า,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612070061,2026-12-07,2026-12-07 09:31,returned,returned,คืนเงิน/คืนสินค้า,WK0026,WK 0026,Non-stick Wok 26 cm,3,690,2070
+shopee,SP2612070069,2026-12-07,2026-12-07 09:59,to_ship,valid,To ship,VC0001,VC-0001,Vacuum Seal Container Set,3,990,2970
+shopee,SP2612070070,2026-12-07,2026-12-07 10:12,shipping,valid,Shipping,GC1000,GC-1000,Glass Food Container 1000 ml,2,290,580
+shopee,SP2612070070,2026-12-07,2026-12-07 10:12,shipping,valid,Shipping,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070070,2026-12-07,2026-12-07 10:12,shipping,valid,Shipping,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612070006,2026-12-07,2026-12-07 10:14,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,2,250,500
+lazada,LZ2612070024,2026-12-07,2026-12-07 10:17,to_ship,valid,ready_to_ship,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612070042,2026-12-07,2026-12-07 10:18,to_ship,valid,รอจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+tiktok,TT2612070028,2026-12-07,2026-12-07 10:23,cancelled,cancelled,ยกเลิก,BT0500,BT 0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612070028,2026-12-07,2026-12-07 10:23,cancelled,cancelled,ยกเลิก,TM0600,TM 0600,Travel Mug 600 ml,3,390,1170
+tiktok,TT2612070028,2026-12-07,2026-12-07 10:23,cancelled,cancelled,ยกเลิก,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070030,2026-12-07,2026-12-07 10:24,to_ship,valid,To ship,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612070030,2026-12-07,2026-12-07 10:24,to_ship,valid,To ship,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070030,2026-12-07,2026-12-07 10:24,to_ship,valid,To ship,GC0640,GC-0640,Glass Food Container 640 ml,3,220,660
+shopee,SP2612070051,2026-12-07,2026-12-07 10:35,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612070051,2026-12-07,2026-12-07 10:35,to_ship,valid,To ship,SP0010,SP-0010,Spice Jar Set (10 pcs),3,320,960
+shopee,SP2612070011,2026-12-07,2026-12-07 10:36,returned,returned,Return/Refund,GC1000,GC-1000,Glass Food Container 1000 ml,3,290,870
+shopee,SP2612070011,2026-12-07,2026-12-07 10:36,returned,returned,Return/Refund,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612070002,2026-12-07,2026-12-07 10:42,to_ship,valid,รอจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,2,490,980
+tiktok,TT2612070014,2026-12-07,2026-12-07 10:43,returned,returned,คืนเงิน/คืนสินค้า,BT0500,BT 0500,Insulated Bottle 500 ml,3,490,1470
+shopee,SP2612070016,2026-12-07,2026-12-07 10:47,returned,returned,Return/Refund,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612070025,2026-12-07,2026-12-07 10:51,to_ship,valid,รอจัดส่ง,KN0005,KN 0005,Kitchen Knife Set (5 pcs),2,1290,2580
+lazada,LZ2612070005,2026-12-07,2026-12-07 11:04,returned,returned,returned,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612070005,2026-12-07,2026-12-07 11:04,returned,returned,returned,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612070038,2026-12-07,2026-12-07 11:15,to_ship,valid,To ship,GC1000,GC-1000,Glass Food Container 1000 ml,2,290,580
+shopee,SP2612070038,2026-12-07,2026-12-07 11:15,to_ship,valid,To ship,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+shopee,SP2612070053,2026-12-07,2026-12-07 11:29,shipping,valid,Shipping,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612070045,2026-12-07,2026-12-07 11:43,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,3,290,870
+tiktok,TT2612070045,2026-12-07,2026-12-07 11:43,completed,valid,สำเร็จ,TM0600,TM 0600,Travel Mug 600 ml,3,390,1170
+lazada,LZ2612070000,2026-12-07,2026-12-07 11:54,shipping,valid,shipped,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+tiktok,TT2612070052,2026-12-07,2026-12-07 11:54,to_ship,valid,รอจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,2,490,980
+tiktok,TT2612070052,2026-12-07,2026-12-07 11:54,to_ship,valid,รอจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,3,220,660
+tiktok,TT2612070052,2026-12-07,2026-12-07 11:54,to_ship,valid,รอจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,3,990,2970
+shopee,SP2612070059,2026-12-07,2026-12-07 11:56,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,3,490,1470
+shopee,SP2612070059,2026-12-07,2026-12-07 11:56,completed,valid,Completed,BT0750,BT-0750,Insulated Bottle 750 ml,2,590,1180
+tiktok,TT2612070037,2026-12-07,2026-12-07 12:01,to_ship,valid,รอจัดส่ง,TM0600,TM 0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612070037,2026-12-07,2026-12-07 12:01,to_ship,valid,รอจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612070011,2026-12-07,2026-12-07 12:08,completed,valid,delivered,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612070011,2026-12-07,2026-12-07 12:08,completed,valid,delivered,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612070011,2026-12-07,2026-12-07 12:08,completed,valid,delivered,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612070011,2026-12-07,2026-12-07 12:08,completed,valid,delivered,WK0026,wk0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070007,2026-12-07,2026-12-07 12:08,shipping,valid,Shipping,BT0750,BT-0750,Insulated Bottle 750 ml,2,590,1180
+shopee,SP2612070007,2026-12-07,2026-12-07 12:08,shipping,valid,Shipping,GC1000,GC-1000,Glass Food Container 1000 ml,3,290,870
+tiktok,TT2612070047,2026-12-07,2026-12-07 12:23,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+tiktok,TT2612070047,2026-12-07,2026-12-07 12:23,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),3,1290,3870
+tiktok,TT2612070047,2026-12-07,2026-12-07 12:23,completed,valid,สำเร็จ,SS0800,SS 0800,Stainless Lunch Box 800 ml,1,450,450
+tiktok,TT2612070041,2026-12-07,2026-12-07 12:25,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,2,290,580
+tiktok,TT2612070041,2026-12-07,2026-12-07 12:25,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),1,1290,1290
+tiktok,TT2612070041,2026-12-07,2026-12-07 12:25,completed,valid,สำเร็จ,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612070003,2026-12-07,2026-12-07 12:39,to_ship,valid,ready_to_ship,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612070012,2026-12-07,2026-12-07 12:49,cancelled,cancelled,Cancelled,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612070032,2026-12-07,2026-12-07 12:50,shipping,valid,Shipping,BT0750,BT-0750,Insulated Bottle 750 ml,3,590,1770
+shopee,SP2612070067,2026-12-07,2026-12-07 13:02,shipping,valid,Shipping,WK0026,WK-0026,Non-stick Wok 26 cm,2,690,1380
+shopee,SP2612070009,2026-12-07,2026-12-07 13:21,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,1,490,490
+shopee,SP2612070009,2026-12-07,2026-12-07 13:21,completed,valid,Completed,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070045,2026-12-07,2026-12-07 13:37,completed,valid,Completed,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612070045,2026-12-07,2026-12-07 13:37,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070045,2026-12-07,2026-12-07 13:37,completed,valid,Completed,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070062,2026-12-07,2026-12-07 13:38,completed,valid,Completed,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612070063,2026-12-07,2026-12-07 14:08,to_ship,valid,รอจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),2,320,640
+tiktok,TT2612070063,2026-12-07,2026-12-07 14:08,to_ship,valid,รอจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612070043,2026-12-07,2026-12-07 14:09,completed,valid,สำเร็จ,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612070016,2026-12-07,2026-12-07 14:10,completed,valid,delivered,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612070016,2026-12-07,2026-12-07 14:10,completed,valid,delivered,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070075,2026-12-07,2026-12-07 14:12,returned,returned,Return/Refund,TM0600,TM-0600,Travel Mug 600 ml,1,390,390
+tiktok,TT2612070003,2026-12-07,2026-12-07 14:46,completed,valid,สำเร็จ,BT0500,BT 0500,Insulated Bottle 500 ml,2,490,980
+tiktok,TT2612070003,2026-12-07,2026-12-07 14:46,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,3,290,870
+tiktok,TT2612070003,2026-12-07,2026-12-07 14:46,completed,valid,สำเร็จ,TM0600,TM 0600,Travel Mug 600 ml,2,390,780
+shopee,SP2612070046,2026-12-07,2026-12-07 14:47,shipping,valid,Shipping,CB0003,CB-0003,Cutting Board Set (3 pcs),2,350,700
+shopee,SP2612070046,2026-12-07,2026-12-07 14:47,shipping,valid,Shipping,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070046,2026-12-07,2026-12-07 14:47,shipping,valid,Shipping,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612070026,2026-12-07,2026-12-07 14:47,cancelled,cancelled,ยกเลิก,SS0800,SS 0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612070008,2026-12-07,2026-12-07 15:00,completed,valid,delivered,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070015,2026-12-07,2026-12-07 15:00,completed,valid,Completed,BT0750,BT-0750,Insulated Bottle 750 ml,3,590,1770
+shopee,SP2612070078,2026-12-07,2026-12-07 15:04,shipping,valid,Shipping,BT0500,BT-0500,Insulated Bottle 500 ml,2,490,980
+shopee,SP2612070078,2026-12-07,2026-12-07 15:04,shipping,valid,Shipping,GC0640,GC-0640,Glass Food Container 640 ml,2,220,440
+lazada,LZ2612070020,2026-12-07,2026-12-07 15:11,to_ship,valid,ready_to_ship,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+lazada,LZ2612070020,2026-12-07,2026-12-07 15:11,to_ship,valid,ready_to_ship,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612070020,2026-12-07,2026-12-07 15:11,to_ship,valid,ready_to_ship,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612070020,2026-12-07,2026-12-07 15:11,to_ship,valid,ready_to_ship,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+shopee,SP2612070044,2026-12-07,2026-12-07 15:24,cancelled,cancelled,Cancelled,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070044,2026-12-07,2026-12-07 15:24,cancelled,cancelled,Cancelled,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612070022,2026-12-07,2026-12-07 15:32,completed,valid,delivered,GC0640,gc0640,Glass Food Container 640 ml,1,220,220
+tiktok,TT2612070046,2026-12-07,2026-12-07 15:34,completed,valid,สำเร็จ,VC0001,VC 0001,Vacuum Seal Container Set,2,990,1980
+shopee,SP2612070042,2026-12-07,2026-12-07 15:36,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),3,1290,3870
+shopee,SP2612070068,2026-12-07,2026-12-07 15:37,completed,valid,Completed,GC0640,GC-0640,Glass Food Container 640 ml,3,220,660
+lazada,LZ2612070007,2026-12-07,2026-12-07 16:05,returned,returned,returned,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070008,2026-12-07,2026-12-07 16:18,completed,valid,Completed,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612070008,2026-12-07,2026-12-07 16:18,completed,valid,Completed,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070060,2026-12-07,2026-12-07 16:19,returned,returned,Return/Refund,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070018,2026-12-07,2026-12-07 16:26,returned,returned,Return/Refund,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+lazada,LZ2612070029,2026-12-07,2026-12-07 16:29,shipping,valid,shipped,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612070008,2026-12-07,2026-12-07 16:36,to_ship,valid,รอจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612070009,2026-12-07,2026-12-07 16:42,shipping,valid,กำลังจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,3,490,1470
+tiktok,TT2612070009,2026-12-07,2026-12-07 16:42,shipping,valid,กำลังจัดส่ง,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+tiktok,TT2612070009,2026-12-07,2026-12-07 16:42,shipping,valid,กำลังจัดส่ง,SS0800,SS 0800,Stainless Lunch Box 800 ml,3,450,1350
+shopee,SP2612070081,2026-12-07,2026-12-07 16:44,shipping,valid,Shipping,BT0500,BT-0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612070001,2026-12-07,2026-12-07 16:58,shipping,valid,กำลังจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070041,2026-12-07,2026-12-07 17:02,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612070035,2026-12-07,2026-12-07 17:23,to_ship,valid,รอจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+tiktok,TT2612070035,2026-12-07,2026-12-07 17:23,to_ship,valid,รอจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070020,2026-12-07,2026-12-07 17:29,completed,valid,Completed,BT0750,BT-0750,Insulated Bottle 750 ml,2,590,1180
+shopee,SP2612070020,2026-12-07,2026-12-07 17:29,completed,valid,Completed,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612070006,2026-12-07,2026-12-07 17:34,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612070010,2026-12-07,2026-12-07 17:40,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,1,490,490
+shopee,SP2612070010,2026-12-07,2026-12-07 17:40,completed,valid,Completed,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070010,2026-12-07,2026-12-07 17:40,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612070021,2026-12-07,2026-12-07 17:51,completed,valid,Completed,TM0600,TM-0600,Travel Mug 600 ml,2,390,780
+lazada,LZ2612070026,2026-12-07,2026-12-07 18:01,returned,returned,returned,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612070026,2026-12-07,2026-12-07 18:01,returned,returned,returned,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612070047,2026-12-07,2026-12-07 18:11,cancelled,cancelled,Cancelled,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070024,2026-12-07,2026-12-07 18:13,completed,valid,Completed,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070024,2026-12-07,2026-12-07 18:13,completed,valid,Completed,KN0005,KN-0005,Kitchen Knife Set (5 pcs),2,1290,2580
+lazada,LZ2612070013,2026-12-07,2026-12-07 18:16,cancelled,cancelled,canceled,BT0750,bt0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612070054,2026-12-07,2026-12-07 18:21,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),3,1290,3870
+shopee,SP2612070039,2026-12-07,2026-12-07 18:25,cancelled,cancelled,Cancelled,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+lazada,LZ2612070017,2026-12-07,2026-12-07 18:33,shipping,valid,shipped,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612070012,2026-12-07,2026-12-07 18:35,to_ship,valid,ready_to_ship,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+lazada,LZ2612070012,2026-12-07,2026-12-07 18:35,to_ship,valid,ready_to_ship,WK0026,wk0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612070012,2026-12-07,2026-12-07 18:35,to_ship,valid,ready_to_ship,WK0026,wk0026,Non-stick Wok 26 cm,1,690,690
+lazada,LZ2612070012,2026-12-07,2026-12-07 18:35,to_ship,valid,ready_to_ship,WK0026,wk0026,Non-stick Wok 26 cm,1,690,690
+tiktok,TT2612070023,2026-12-07,2026-12-07 18:35,completed,valid,สำเร็จ,CB0003,CB 0003,Cutting Board Set (3 pcs),2,350,700
+tiktok,TT2612070023,2026-12-07,2026-12-07 18:35,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612070018,2026-12-07,2026-12-07 18:42,to_ship,valid,ready_to_ship,KN0005,kn0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612070018,2026-12-07,2026-12-07 18:42,to_ship,valid,ready_to_ship,WK0026,wk0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070066,2026-12-07,2026-12-07 18:49,completed,valid,Completed,CB0003,CB-0003,Cutting Board Set (3 pcs),2,350,700
+tiktok,TT2612070033,2026-12-07,2026-12-07 18:54,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,3,290,870
+tiktok,TT2612070055,2026-12-07,2026-12-07 18:55,shipping,valid,กำลังจัดส่ง,WK0026,WK 0026,Non-stick Wok 26 cm,2,690,1380
+tiktok,TT2612070021,2026-12-07,2026-12-07 19:11,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),2,1290,2580
+lazada,LZ2612070027,2026-12-07,2026-12-07 19:14,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612070027,2026-12-07,2026-12-07 19:14,to_ship,valid,ready_to_ship,BT0500,bt0500,Insulated Bottle 500 ml,1,490,490
+lazada,LZ2612070027,2026-12-07,2026-12-07 19:14,to_ship,valid,ready_to_ship,GC0640,gc0640,Glass Food Container 640 ml,1,220,220
+lazada,LZ2612070027,2026-12-07,2026-12-07 19:14,to_ship,valid,ready_to_ship,GC0640,gc0640,Glass Food Container 640 ml,1,220,220
+lazada,LZ2612070001,2026-12-07,2026-12-07 19:21,shipping,valid,shipped,GC0640,gc0640,Glass Food Container 640 ml,1,220,220
+lazada,LZ2612070001,2026-12-07,2026-12-07 19:21,shipping,valid,shipped,SP0010,sp0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070056,2026-12-07,2026-12-07 20:02,shipping,valid,Shipping,BT0500,BT-0500,Insulated Bottle 500 ml,3,490,1470
+shopee,SP2612070027,2026-12-07,2026-12-07 20:10,shipping,valid,Shipping,CB0003,CB-0003,Cutting Board Set (3 pcs),1,350,350
+shopee,SP2612070027,2026-12-07,2026-12-07 20:10,shipping,valid,Shipping,KN0005,KN-0005,Kitchen Knife Set (5 pcs),3,1290,3870
+shopee,SP2612070027,2026-12-07,2026-12-07 20:10,shipping,valid,Shipping,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612070053,2026-12-07,2026-12-07 20:28,shipping,valid,กำลังจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612070051,2026-12-07,2026-12-07 20:44,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),2,350,700
+tiktok,TT2612070004,2026-12-07,2026-12-07 21:08,completed,valid,สำเร็จ,GC1000,GC 1000,Glass Food Container 1000 ml,1,290,290
+tiktok,TT2612070004,2026-12-07,2026-12-07 21:08,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),2,1290,2580
+tiktok,TT2612070007,2026-12-07,2026-12-07 21:22,to_ship,valid,รอจัดส่ง,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612070076,2026-12-07,2026-12-07 21:24,shipping,valid,Shipping,BT0750,BT-0750,Insulated Bottle 750 ml,1,590,590
+shopee,SP2612070076,2026-12-07,2026-12-07 21:24,shipping,valid,Shipping,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612070013,2026-12-07,2026-12-07 21:28,cancelled,cancelled,Cancelled,SS0800,SS-0800,Stainless Lunch Box 800 ml,3,450,1350
+shopee,SP2612070013,2026-12-07,2026-12-07 21:28,cancelled,cancelled,Cancelled,WK0026,WK-0026,Non-stick Wok 26 cm,1,690,690
+shopee,SP2612070025,2026-12-07,2026-12-07 21:29,completed,valid,Completed,GC1000,GC-1000,Glass Food Container 1000 ml,1,290,290
+shopee,SP2612070025,2026-12-07,2026-12-07 21:29,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,3,250,750
+tiktok,TT2612070044,2026-12-07,2026-12-07 21:29,shipping,valid,กำลังจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612070032,2026-12-07,2026-12-07 21:36,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612070014,2026-12-07,2026-12-07 21:38,cancelled,cancelled,Cancelled,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+tiktok,TT2612070018,2026-12-07,2026-12-07 21:43,to_ship,valid,รอจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,2,220,440
+tiktok,TT2612070018,2026-12-07,2026-12-07 21:43,to_ship,valid,รอจัดส่ง,SS0800,SS 0800,Stainless Lunch Box 800 ml,2,450,900
+tiktok,TT2612070018,2026-12-07,2026-12-07 21:43,to_ship,valid,รอจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,3,990,2970
+shopee,SP2612070004,2026-12-07,2026-12-07 21:45,to_ship,valid,To ship,GC1000,GC-1000,Glass Food Container 1000 ml,2,290,580
+shopee,SP2612070022,2026-12-07,2026-12-07 22:11,completed,valid,Completed,LB0002,LB-0002,Lunch Bag Insulated,3,250,750
+tiktok,TT2612070000,2026-12-07,2026-12-07 22:12,completed,valid,สำเร็จ,GC0640,GC 0640,Glass Food Container 640 ml,2,220,440
+tiktok,TT2612070000,2026-12-07,2026-12-07 22:12,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612070082,2026-12-07,2026-12-07 22:16,to_ship,valid,To ship,GC0640,GC-0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070082,2026-12-07,2026-12-07 22:16,to_ship,valid,To ship,LB0002,LB-0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612070040,2026-12-07,2026-12-07 22:28,returned,returned,คืนเงิน/คืนสินค้า,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612070055,2026-12-07,2026-12-07 22:33,to_ship,valid,To ship,SP0010,SP-0010,Spice Jar Set (10 pcs),2,320,640
+shopee,SP2612070055,2026-12-07,2026-12-07 22:33,to_ship,valid,To ship,VC0001,VC-0001,Vacuum Seal Container Set,1,990,990
+tiktok,TT2612070010,2026-12-07,2026-12-07 22:38,shipping,valid,กำลังจัดส่ง,GC1000,GC 1000,Glass Food Container 1000 ml,2,290,580
+tiktok,TT2612070024,2026-12-07,2026-12-07 22:53,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612070024,2026-12-07,2026-12-07 22:53,shipping,valid,กำลังจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),3,320,960
+tiktok,TT2612070054,2026-12-07,2026-12-07 23:02,completed,valid,สำเร็จ,KN0005,KN 0005,Kitchen Knife Set (5 pcs),2,1290,2580
+tiktok,TT2612070029,2026-12-07,2026-12-07 23:09,completed,valid,สำเร็จ,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612070029,2026-12-07,2026-12-07 23:09,completed,valid,สำเร็จ,VC0001,VC 0001,Vacuum Seal Container Set,2,990,1980
+tiktok,TT2612070029,2026-12-07,2026-12-07 23:09,completed,valid,สำเร็จ,WK0026,WK 0026,Non-stick Wok 26 cm,3,690,2070
+shopee,SP2612070001,2026-12-07,2026-12-07 23:17,to_ship,valid,To ship,GC0640,GC-0640,Glass Food Container 640 ml,3,220,660
+shopee,SP2612070001,2026-12-07,2026-12-07 23:17,to_ship,valid,To ship,SP0010,SP-0010,Spice Jar Set (10 pcs),2,320,640
+shopee,SP2612070001,2026-12-07,2026-12-07 23:17,to_ship,valid,To ship,SS0800,SS-0800,Stainless Lunch Box 800 ml,2,450,900
+shopee,SP2612070080,2026-12-07,2026-12-07 23:21,completed,valid,Completed,BT0500,BT-0500,Insulated Bottle 500 ml,2,490,980
+shopee,SP2612070080,2026-12-07,2026-12-07 23:21,completed,valid,Completed,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+shopee,SP2612070080,2026-12-07,2026-12-07 23:21,completed,valid,Completed,SS0800,SS-0800,Stainless Lunch Box 800 ml,1,450,450
+tiktok,TT2612070059,2026-12-07,2026-12-07 23:22,returned,returned,คืนเงิน/คืนสินค้า,WK0026,WK 0026,Non-stick Wok 26 cm,2,690,1380
+shopee,SP2612070037,2026-12-07,2026-12-07 23:27,returned,returned,Return/Refund,BT0750,BT-0750,Insulated Bottle 750 ml,3,590,1770
+shopee,SP2612070037,2026-12-07,2026-12-07 23:27,returned,returned,Return/Refund,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+shopee,SP2612070037,2026-12-07,2026-12-07 23:27,returned,returned,Return/Refund,SP0010,SP-0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612070058,2026-12-07,2026-12-07 23:46,completed,valid,สำเร็จ,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612070058,2026-12-07,2026-12-07 23:46,completed,valid,สำเร็จ,SP0010,SP 0010,Spice Jar Set (10 pcs),3,320,960
+shopee,SP2612070017,2026-12-07,2026-12-07 23:47,shipping,valid,Shipping,VC0001,VC-0001,Vacuum Seal Container Set,3,990,2970
+tiktok,TT2612070019,2026-12-07,2026-12-07 23:48,completed,valid,สำเร็จ,SP0010,SP 0010,Spice Jar Set (10 pcs),2,320,640
+tiktok,TT2612070049,2026-12-07,2026-12-07 23:50,shipping,valid,กำลังจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,1,490,490
+tiktok,TT2612070013,2026-12-07,2026-12-07 23:57,shipping,valid,กำลังจัดส่ง,CB0003,CB 0003,Cutting Board Set (3 pcs),1,350,350
+tiktok,TT2612070013,2026-12-07,2026-12-07 23:57,shipping,valid,กำลังจัดส่ง,GC0640,GC 0640,Glass Food Container 640 ml,1,220,220
+shopee,SP2612080001,2026-12-08,2026-12-08 00:01,shipping,valid,Shipping,KN0005,KN-0005,Kitchen Knife Set (5 pcs),3,1290,3870
+tiktok,TT2612080001,2026-12-08,2026-12-08 00:02,shipping,valid,กำลังจัดส่ง,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612080000,2026-12-08,2026-12-08 00:12,to_ship,valid,รอจัดส่ง,KN0005,KN 0005,Kitchen Knife Set (5 pcs),2,1290,2580
+tiktok,TT2612080000,2026-12-08,2026-12-08 00:12,to_ship,valid,รอจัดส่ง,LB0002,LB 0002,Lunch Bag Insulated,1,250,250
+shopee,SP2612080000,2026-12-08,2026-12-08 00:14,to_ship,valid,To ship,KN0005,KN-0005,Kitchen Knife Set (5 pcs),2,1290,2580
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,CB0003,cb0003,Cutting Board Set (3 pcs),1,350,350
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,SS0800,ss0800,Stainless Lunch Box 800 ml,1,450,450
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612080000,2026-12-08,2026-12-08 00:20,to_ship,valid,ready_to_ship,TM0600,tm0600,Travel Mug 600 ml,1,390,390
+lazada,LZ2612080001,2026-12-08,2026-12-08 00:20,cancelled,cancelled,canceled,LB0002,lb0002,Lunch Bag Insulated,1,250,250
+tiktok,TT2612080002,2026-12-08,2026-12-08 00:21,shipping,valid,กำลังจัดส่ง,BT0500,BT 0500,Insulated Bottle 500 ml,2,490,980
+tiktok,TT2612080002,2026-12-08,2026-12-08 00:21,shipping,valid,กำลังจัดส่ง,SP0010,SP 0010,Spice Jar Set (10 pcs),1,320,320
+tiktok,TT2612080002,2026-12-08,2026-12-08 00:21,shipping,valid,กำลังจัดส่ง,VC0001,VC 0001,Vacuum Seal Container Set,1,990,990
+shopee,SP2612080002,2026-12-08,2026-12-08 00:24,completed,valid,Completed,KN0005,KN-0005,Kitchen Knife Set (5 pcs),1,1290,1290
+lazada,LZ2612080002,2026-12-08,2026-12-08 00:29,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612080002,2026-12-08,2026-12-08 00:29,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612080002,2026-12-08,2026-12-08 00:29,completed,valid,delivered,GC1000,gc1000,Glass Food Container 1000 ml,1,290,290
+lazada,LZ2612080002,2026-12-08,2026-12-08 00:29,completed,valid,delivered,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612080002,2026-12-08,2026-12-08 00:29,completed,valid,delivered,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
+lazada,LZ2612080002,2026-12-08,2026-12-08 00:29,completed,valid,delivered,VC0001,vc0001,Vacuum Seal Container Set,1,990,990
