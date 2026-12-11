@@ -11,14 +11,22 @@ import {
   buildUserPrompt,
 } from "./promptBuilder.js";
 
-const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_FALLBACK_MODELS: readonly string[] = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-flash-lite-latest",
+];
+const FAILOVER_HTTP_STATUSES = new Set([404, 429, 503]);
 const DEFAULT_TIMEOUT_MS = 30_000;
 const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export interface GenerateBriefOptions {
   apiKey?: string;
   model?: string;
-  /** Number of corrective retries if Gemini fails JSON or Number Guard (default: 1). */
+  /** Optional ordered fallback models tried automatically on HTTP 503/429/404. */
+  fallbackModels?: readonly string[];
+  /** Number of corrective retries per model if Gemini fails JSON or Number Guard (default: 1). */
   maxRetries?: number;
   /** When true (default), falls back to deterministic Thai template if API key is missing or Gemini fails. */
   allowFallback?: boolean;
@@ -51,6 +59,16 @@ interface GeminiGenerateContentResponse {
   };
 }
 
+class GeminiHttpError extends Error {
+  constructor(
+    public readonly status: number,
+    message: string
+  ) {
+    super(message);
+    this.name = "GeminiHttpError";
+  }
+}
+
 const BRIEF_RESPONSE_SCHEMA = {
   type: "OBJECT",
   properties: {
@@ -74,6 +92,31 @@ function isPlaceholderApiKey(key: string): boolean {
     trimmed === "your_api_key_here" ||
     trimmed.startsWith("your_")
   );
+}
+
+function buildModelCandidates(
+  primaryModel: string,
+  fallbackModels?: readonly string[]
+): string[] {
+  const envFallbacks = (process.env.GEMINI_FALLBACK_MODELS ?? "")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean);
+
+  const rawList = [
+    primaryModel,
+    ...(fallbackModels ??
+      (envFallbacks.length > 0 ? envFallbacks : DEFAULT_FALLBACK_MODELS)),
+  ];
+
+  const unique: string[] = [];
+  for (const name of rawList) {
+    const trimmed = name.trim();
+    if (trimmed && !unique.includes(trimmed)) {
+      unique.push(trimmed);
+    }
+  }
+  return unique;
 }
 
 function buildRetryFeedback(verification: NumberVerificationResult): string {
@@ -151,7 +194,10 @@ async function callGeminiApi(params: {
     const data = (await response.json()) as GeminiGenerateContentResponse;
     if (!response.ok) {
       const apiErr = data?.error?.message || `HTTP ${response.status}`;
-      throw new Error(`Gemini API request failed (${response.status}): ${apiErr}`);
+      throw new GeminiHttpError(
+        response.status,
+        `Gemini API request failed (${response.status}): ${apiErr}`
+      );
     }
 
     const rawText = data.candidates?.[0]?.content?.parts
@@ -175,8 +221,9 @@ async function callGeminiApi(params: {
  * 1. Builds strictly scoped brief metrics context (AiPromptContext)
  * 2. Calls Gemini Structured JSON API with temperature 0.2
  * 3. Runs Number Verification Guardrail (verifyBriefContent)
- * 4. Retries with explicit corrective feedback if any unauthorized number is detected
- * 5. Falls back to deterministic Thai template if API key is absent or guardrail/API fails (when allowFallback=true)
+ * 4. Retries with corrective feedback on number/structure mismatches, or fails over to the next
+ *    fallback model automatically on HTTP 503 (high demand), 429 (rate limit), or 404 (unavailable)
+ * 5. Falls back to deterministic Thai template if API key is absent or all models fail (when allowFallback=true)
  */
 export async function generateMorningBrief(
   payload: SalesBriefPayload,
@@ -184,15 +231,22 @@ export async function generateMorningBrief(
 ): Promise<GeneratedBriefResult> {
   const context = buildAiPromptContext(payload);
   const apiKey = options.apiKey ?? process.env.GEMINI_API_KEY ?? "";
-  const model =
+  const primaryModel =
     options.model ?? process.env.GEMINI_MODEL ?? DEFAULT_GEMINI_MODEL;
+  const modelCandidates = buildModelCandidates(
+    primaryModel,
+    options.fallbackModels
+  );
   const maxRetries = options.maxRetries ?? 1;
   const allowFallback = options.allowFallback ?? true;
   const disableAi = options.disableAi ?? false;
   const fetchImpl = options.fetchImpl ?? fetch;
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
 
-  const returnFallback = (reason: string, attempts: number): GeneratedBriefResult => {
+  const returnFallback = (
+    reason: string,
+    attempts: number
+  ): GeneratedBriefResult => {
     const content = buildFallbackThaiBrief(context);
     const verification = verifyBriefContent(content, context);
     return {
@@ -219,39 +273,52 @@ export async function generateMorningBrief(
   }
 
   let lastErrorReason = "";
-  let retryFeedback: string | undefined;
-  const maxAttempts = maxRetries + 1;
+  let totalAttempts = 0;
+  const maxAttemptsPerModel = maxRetries + 1;
 
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    try {
-      const userPrompt = buildUserPrompt(context, retryFeedback);
-      const content = await callGeminiApi({
-        apiKey,
-        model,
-        userPrompt,
-        fetchImpl,
-        timeoutMs,
-      });
+  for (const model of modelCandidates) {
+    let retryFeedback: string | undefined;
 
-      const verification = verifyBriefContent(content, context);
-      if (verification.valid) {
-        return {
-          content,
-          source: "gemini",
+    for (let attempt = 1; attempt <= maxAttemptsPerModel; attempt++) {
+      totalAttempts++;
+      try {
+        const userPrompt = buildUserPrompt(context, retryFeedback);
+        const content = await callGeminiApi({
+          apiKey,
           model,
-          attempts: attempt,
-          verification,
-        };
-      }
+          userPrompt,
+          fetchImpl,
+          timeoutMs,
+        });
 
-      retryFeedback = buildRetryFeedback(verification);
-      lastErrorReason = `AI output failed number/structure verification after ${attempt} attempt(s): ${retryFeedback}`;
-    } catch (err) {
-      const detail = err instanceof Error ? err.message : String(err);
-      lastErrorReason = detail;
-      // Do not retry on hard HTTP/network errors if we are already on the final attempt
-      if (attempt < maxAttempts) {
-        retryFeedback = `รอบก่อนหน้าเกิดข้อผิดพลาด (${detail}) กรุณาตอบเป็น JSON 5 bullets + 1 watchOut`;
+        const verification = verifyBriefContent(content, context);
+        if (verification.valid) {
+          return {
+            content,
+            source: "gemini",
+            model,
+            attempts: totalAttempts,
+            verification,
+          };
+        }
+
+        retryFeedback = buildRetryFeedback(verification);
+        lastErrorReason = `AI output failed number/structure verification after ${attempt} attempt(s): ${retryFeedback}`;
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : String(err);
+        lastErrorReason = detail;
+
+        // Immediately switch to the next fallback model on 503/429/404 instead of retrying an unavailable model
+        if (
+          err instanceof GeminiHttpError &&
+          FAILOVER_HTTP_STATUSES.has(err.status)
+        ) {
+          break;
+        }
+
+        if (attempt < maxAttemptsPerModel) {
+          retryFeedback = `รอบก่อนหน้าเกิดข้อผิดพลาด (${detail}) กรุณาตอบเป็น JSON 5 bullets + 1 watchOut`;
+        }
       }
     }
   }
@@ -260,5 +327,5 @@ export async function generateMorningBrief(
     throw new Error(lastErrorReason);
   }
 
-  return returnFallback(lastErrorReason, maxAttempts);
+  return returnFallback(lastErrorReason, totalAttempts);
 }

@@ -28,7 +28,7 @@ Copy-Item .env.example .env
 ตัวอย่างค่าใน `.env`:
 ```env
 GEMINI_API_KEY=your_real_gemini_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 
 # โบนัส (ใส่เมื่อต้องการใช้ --send-lark)
 LARK_WEBHOOK_URL=

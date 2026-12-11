@@ -329,4 +329,28 @@ describe("generateMorningBrief (Gemini API + Guardrail + Retry + Fallback)", () 
       })
     ).rejects.toThrow(/Rate limit exceeded/);
   });
+
+  it("automatically fails over to the next Gemini model when the primary model returns HTTP 503", async () => {
+    const mock = createMockGeminiFetch([
+      {
+        status: 503,
+        body: { error: { code: 503, message: "This model is currently experiencing high demand." } },
+      },
+      { body: geminiJsonEnvelope(validBrief) },
+    ]);
+
+    const result = await generateMorningBrief(payload, {
+      apiKey: "test-secret-key",
+      model: "gemini-flash-latest",
+      fallbackModels: ["gemini-3.5-flash-lite"],
+      fetchImpl: mock.fetchImpl,
+    });
+
+    expect(result.source).toBe("gemini");
+    expect(result.model).toBe("gemini-3.5-flash-lite");
+    expect(result.attempts).toBe(2);
+    expect(result.verification.valid).toBe(true);
+    expect(mock.calls[0]?.url).toContain("gemini-flash-latest");
+    expect(mock.calls[1]?.url).toContain("gemini-3.5-flash-lite");
+  });
 });

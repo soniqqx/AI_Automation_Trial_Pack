@@ -24,7 +24,7 @@
 
 ## 2. AI ที่ใช้ในตัวโปรแกรม (Runtime)
 
-- **โมเดล:** Google Gemini API (`gemini-2.5-flash` ผ่าน REST endpoint `generateContent`, ปรับเปลี่ยนรุ่นได้ผ่าน `GEMINI_MODEL` ใน `.env`)
+- **โมเดล:** Google Gemini API (`gemini-3.5-flash-lite` ผ่าน REST endpoint `generateContent`, ปรับเปลี่ยนรุ่นได้ผ่าน `GEMINI_MODEL` ใน `.env` พร้อมระบบ auto-failover ไปยังรุ่นสำรองหากเจอ HTTP 503/429/404)
 - **บทบาทของ AI ในระบบ:**
   - **รับเข้า (Input):** เฉพาะ JSON ตัวเลขที่โค้ดคำนวณเสร็จแล้ว (`AiPromptContext`) — ไม่เคยส่ง CSV ดิบให้ AI
   - **ส่งออก (Output):** Structured JSON (`responseMimeType: "application/json"` + `responseSchema`) บังคับโครงสร้าง 5 bullets ภาษาไทย + 1 `watchOut` ที่ `temperature: 0.2`
