@@ -139,7 +139,7 @@
       "valid": true,
       "structureErrors": [],
       "unauthorizedNumbers": [],
-      "checkedNumberCount": 41,
+      "checkedNumberCount": 68,
       "verifiedNumbers": [
         {
           "raw": "2026",
@@ -207,7 +207,38 @@
           "sources": [
             "meta.previousDate.day",
             "comparison.previousReturnedOrders",
-            "platformSupport.shopee.returnedOrders"
+            "platformSupport.shopee.returnedOrders",
+            "watchOutSignals[0].previousValue"
+          ]
+        },
+        {
+          "raw": "205,160",
+          "value": 205160,
+          "sources": [
+            "comparison.previousSalesThb"
+          ]
+        },
+        {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "07",
+          "value": 7,
+          "sources": [
+            "meta.targetDate.day"
           ]
         },
         {
@@ -232,6 +263,62 @@
           ]
         },
         {
+          "raw": "141",
+          "value": 141,
+          "sources": [
+            "comparison.previousValidOrders"
+          ]
+        },
+        {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "06",
+          "value": 6,
+          "sources": [
+            "meta.previousDate.day",
+            "comparison.previousReturnedOrders",
+            "platformSupport.shopee.returnedOrders",
+            "watchOutSignals[0].previousValue"
+          ]
+        },
+        {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "07",
+          "value": 7,
+          "sources": [
+            "meta.targetDate.day"
+          ]
+        },
+        {
           "raw": "1,463.38",
           "value": 1463.38,
           "sources": [
@@ -253,7 +340,8 @@
           "value": 1,
           "sources": [
             "comparison.cancelledOrdersChange",
-            "metrics.topProducts[KN0005].rank"
+            "metrics.topProducts[KN0005].rank",
+            "watchOutSignals[0].rank"
           ]
         },
         {
@@ -275,7 +363,8 @@
           "value": 2,
           "sources": [
             "metrics.topProducts[VC0001].rank",
-            "platformSupport.lazada.cancelledOrders"
+            "platformSupport.lazada.cancelledOrders",
+            "watchOutSignals[1].rank"
           ]
         },
         {
@@ -364,11 +453,35 @@
           ]
         },
         {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "07",
+          "value": 7,
+          "sources": [
+            "meta.targetDate.day"
+          ]
+        },
+        {
           "raw": "14",
           "value": 14,
           "sources": [
             "metrics.cancelledOrders",
-            "metrics.returnedOrders"
+            "metrics.returnedOrders",
+            "watchOutSignals[0].currentValue"
           ]
         },
         {
@@ -376,7 +489,15 @@
           "value": 1,
           "sources": [
             "comparison.cancelledOrdersChange",
-            "metrics.topProducts[KN0005].rank"
+            "metrics.topProducts[KN0005].rank",
+            "watchOutSignals[0].rank"
+          ]
+        },
+        {
+          "raw": "7.69",
+          "value": 7.69,
+          "sources": [
+            "comparison.cancelledOrdersChangePct"
           ]
         },
         {
@@ -387,11 +508,61 @@
           ]
         },
         {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "06",
+          "value": 6,
+          "sources": [
+            "meta.previousDate.day",
+            "comparison.previousReturnedOrders",
+            "platformSupport.shopee.returnedOrders",
+            "watchOutSignals[0].previousValue"
+          ]
+        },
+        {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "07",
+          "value": 7,
+          "sources": [
+            "meta.targetDate.day"
+          ]
+        },
+        {
           "raw": "14",
           "value": 14,
           "sources": [
             "metrics.cancelledOrders",
-            "metrics.returnedOrders"
+            "metrics.returnedOrders",
+            "watchOutSignals[0].currentValue"
           ]
         },
         {
@@ -399,14 +570,16 @@
           "value": 8,
           "sources": [
             "comparison.returnedOrdersChange",
-            "platformSupport.shopee.cancelledOrders"
+            "platformSupport.shopee.cancelledOrders",
+            "watchOutSignals[0].changeValue"
           ]
         },
         {
           "raw": "133.33",
           "value": 133.33,
           "sources": [
-            "comparison.returnedOrdersChangePct"
+            "comparison.returnedOrdersChangePct",
+            "watchOutSignals[0].changePct"
           ]
         },
         {
@@ -415,7 +588,44 @@
           "sources": [
             "meta.previousDate.day",
             "comparison.previousReturnedOrders",
-            "platformSupport.shopee.returnedOrders"
+            "platformSupport.shopee.returnedOrders",
+            "watchOutSignals[0].previousValue"
+          ]
+        },
+        {
+          "raw": "2026",
+          "value": 2026,
+          "sources": [
+            "meta.targetDate.yearCE",
+            "meta.previousDate.yearCE"
+          ]
+        },
+        {
+          "raw": "12",
+          "value": 12,
+          "sources": [
+            "meta.targetDate.month",
+            "meta.previousDate.month"
+          ]
+        },
+        {
+          "raw": "06",
+          "value": 6,
+          "sources": [
+            "meta.previousDate.day",
+            "comparison.previousReturnedOrders",
+            "platformSupport.shopee.returnedOrders",
+            "watchOutSignals[0].previousValue"
+          ]
+        },
+        {
+          "raw": "6",
+          "value": 6,
+          "sources": [
+            "meta.previousDate.day",
+            "comparison.previousReturnedOrders",
+            "platformSupport.shopee.returnedOrders",
+            "watchOutSignals[0].previousValue"
           ]
         },
         {
@@ -423,7 +633,8 @@
           "value": 14,
           "sources": [
             "metrics.cancelledOrders",
-            "metrics.returnedOrders"
+            "metrics.returnedOrders",
+            "watchOutSignals[0].currentValue"
           ]
         },
         {
@@ -431,28 +642,48 @@
           "value": 8,
           "sources": [
             "comparison.returnedOrdersChange",
-            "platformSupport.shopee.cancelledOrders"
+            "platformSupport.shopee.cancelledOrders",
+            "watchOutSignals[0].changeValue"
           ]
         },
         {
           "raw": "133.33",
           "value": 133.33,
           "sources": [
-            "comparison.returnedOrdersChangePct"
+            "comparison.returnedOrdersChangePct",
+            "watchOutSignals[0].changePct"
           ]
         },
         {
-          "raw": "40.66",
-          "value": 40.66,
+          "raw": "42,670",
+          "value": 42670,
           "sources": [
-            "platformSupport.lazada.salesChangePct"
+            "platformSupport.lazada.previousSalesThb",
+            "watchOutSignals[1].previousValue"
+          ]
+        },
+        {
+          "raw": "25,320",
+          "value": 25320,
+          "sources": [
+            "platformSupport.lazada.salesThb",
+            "watchOutSignals[1].currentValue"
           ]
         },
         {
           "raw": "17,350",
           "value": 17350,
           "sources": [
-            "platformSupport.lazada.salesChangeThb"
+            "platformSupport.lazada.salesChangeThb",
+            "watchOutSignals[1].changeValue"
+          ]
+        },
+        {
+          "raw": "40.66",
+          "value": 40.66,
+          "sources": [
+            "platformSupport.lazada.salesChangePct",
+            "watchOutSignals[1].changePct"
           ]
         }
       ]

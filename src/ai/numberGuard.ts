@@ -74,7 +74,7 @@ export function collectAllowedNumberSources(
   context: AiPromptContext
 ): Map<number, string[]> {
   const registry = new Map<number, string[]>();
-  const { metrics, comparison, platformSupport } = context;
+  const { metrics, comparison, platformSupport, watchOutSignals } = context;
 
   // Dates (CE year, BE year, month, day)
   registerIsoDateNumbers(registry, context.targetDate, "meta.targetDate");
@@ -136,6 +136,11 @@ export function collectAllowedNumberSources(
   );
   registerNumber(
     registry,
+    comparison.cancelledOrdersChangePct,
+    "comparison.cancelledOrdersChangePct"
+  );
+  registerNumber(
+    registry,
     comparison.returnedOrdersChange,
     "comparison.returnedOrdersChange"
   );
@@ -168,6 +173,16 @@ export function collectAllowedNumberSources(
     registerNumber(registry, plat.validOrders, `${prefix}.validOrders`);
     registerNumber(registry, plat.cancelledOrders, `${prefix}.cancelledOrders`);
     registerNumber(registry, plat.returnedOrders, `${prefix}.returnedOrders`);
+  }
+
+  // Ranked statistical watch-out signals (threshold-free top movers)
+  for (const signal of watchOutSignals) {
+    const prefix = `watchOutSignals[${signal.rank - 1}]`;
+    registerNumber(registry, signal.rank, `${prefix}.rank`);
+    registerNumber(registry, signal.previousValue, `${prefix}.previousValue`);
+    registerNumber(registry, signal.currentValue, `${prefix}.currentValue`);
+    registerNumber(registry, signal.changeValue, `${prefix}.changeValue`);
+    registerNumber(registry, signal.changePct, `${prefix}.changePct`);
   }
 
   return registry;

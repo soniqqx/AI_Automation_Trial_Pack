@@ -4,6 +4,7 @@ import {
   type MorningBriefContent,
   buildAiPromptContext,
   buildFallbackThaiBrief,
+  buildWatchOutSignals,
   generateMorningBrief,
   verifyBriefContent,
 } from "../src/ai/index.js";
@@ -67,7 +68,7 @@ function geminiJsonEnvelope(content: MorningBriefContent) {
 }
 
 describe("buildAiPromptContext", () => {
-  it("includes core brief definitions plus lean platformSupport and cancel/return DoD (no bloated derived ratios)", () => {
+  it("includes core brief definitions, lean platformSupport, and threshold-free ranked watchOutSignals", () => {
     const payload = loadRealDec7Payload();
     const ctx = buildAiPromptContext(payload);
 
@@ -77,6 +78,7 @@ describe("buildAiPromptContext", () => {
       "platformSupport",
       "previousDate",
       "targetDate",
+      "watchOutSignals",
     ]);
     expect(Object.keys(ctx.metrics).sort()).toEqual([
       "aovThb",
@@ -97,11 +99,93 @@ describe("buildAiPromptContext", () => {
     expect(ctx.metrics.topProducts).toHaveLength(5);
     expect(ctx.comparison.salesChangePct).toBe(7.71);
     expect(ctx.comparison.ordersChangePct).toBe(7.09);
+    expect(ctx.comparison.cancelledOrdersChangePct).toBe(7.69);
     expect(ctx.comparison.returnedOrdersChangePct).toBe(133.33);
     expect(ctx.platformSupport).toHaveLength(3);
     expect(
       ctx.platformSupport.find((p) => p.platform === "lazada")?.salesChangePct
     ).toBe(-40.66);
+
+    // Top 2 adverse statistical movements ranked purely by |changePct| descending
+    expect(ctx.watchOutSignals).toEqual([
+      {
+        rank: 1,
+        kind: "returned_orders_increase",
+        label: "ออเดอร์คืนสินค้ารวม",
+        unit: "orders",
+        previousValue: 6,
+        currentValue: 14,
+        changeValue: 8,
+        changePct: 133.33,
+      },
+      {
+        rank: 2,
+        kind: "platform_sales_drop",
+        label: "ยอดขาย Lazada",
+        platform: "lazada",
+        unit: "thb",
+        previousValue: 42670,
+        currentValue: 25320,
+        changeValue: -17350,
+        changePct: -40.66,
+      },
+    ]);
+  });
+
+  it("returns empty watchOutSignals when all metrics improve or stay flat vs yesterday", () => {
+    const emptyDq: DataQualityReport = {
+      shopeeRawRows: 0,
+      shopeeDuplicateRowsRemoved: 0,
+      lazadaRawRows: 0,
+      tiktokRawRows: 0,
+      totalNormalizedRows: 0,
+      rejectedRowCount: 0,
+      unknownSkuCount: 0,
+    };
+    const allPositivePayload = buildSalesBriefPayload(
+      [
+        {
+          platform: "shopee",
+          orderId: "S1",
+          orderDate: "2026-12-06",
+          orderTimestamp: "2026-12-06 10:00",
+          rawStatus: "Completed",
+          status: "completed",
+          rawSku: "KN0005",
+          sku: "KN0005",
+          productName: "Kitchen Knife Set (5 pcs)",
+          quantity: 1,
+          unitPriceThb: 1000,
+          lineTotalThb: 1000,
+        },
+        {
+          platform: "shopee",
+          orderId: "S2",
+          orderDate: "2026-12-07",
+          orderTimestamp: "2026-12-07 10:00",
+          rawStatus: "Completed",
+          status: "completed",
+          rawSku: "KN0005",
+          sku: "KN0005",
+          productName: "Kitchen Knife Set (5 pcs)",
+          quantity: 2,
+          unitPriceThb: 1000,
+          lineTotalThb: 2000,
+        },
+      ],
+      emptyDq,
+      "2026-12-07"
+    );
+
+    expect(buildWatchOutSignals(allPositivePayload)).toEqual([]);
+    const fallback = buildFallbackThaiBrief(
+      buildAiPromptContext(allPositivePayload)
+    );
+    expect(fallback.watchOut).toContain("ไม่มีตัวชี้วัดหลักที่ปรับตัวในทิศทางลบ");
+    expect(
+      verifyBriefContent(fallback, buildAiPromptContext(allPositivePayload))
+        .valid
+    ).toBe(true);
   });
 });
 
@@ -177,16 +261,25 @@ describe("verifyBriefContent (Number Verification Guardrail)", () => {
 });
 
 describe("buildFallbackThaiBrief", () => {
-  it("generates a 5-bullet + 1-watchOut Thai brief highlighting real anomalies that passes Number Guard on real data and empty days", () => {
+  it("generates a direct Type-A Bullet 1 and fact-only ranked watchOut that pass Number Guard on real data and empty days", () => {
     const realCtx = buildAiPromptContext(loadRealDec7Payload());
     const realFallback = buildFallbackThaiBrief(realCtx);
     const realVerification = verifyBriefContent(realFallback, realCtx);
     expect(realVerification.valid).toBe(true);
     expect(realFallback.bullets).toHaveLength(5);
+    // Bullet 1: direct total sales + delta + % vs yesterday (no platform fluff)
+    expect(realFallback.bullets[0]).toContain("220,970");
+    expect(realFallback.bullets[0]).toContain("+7.71%");
+    expect(realFallback.bullets[0]).not.toContain("Shopee");
+    expect(realFallback.bullets[0]).not.toContain("TikTok");
+    // WatchOut: strictly factual top-ranked movers, no speculative root causes
     expect(realFallback.watchOut.length).toBeGreaterThan(0);
     expect(realFallback.watchOut).toContain("Lazada");
     expect(realFallback.watchOut).toContain("-40.66%");
     expect(realFallback.watchOut).toContain("+133.33%");
+    expect(realFallback.watchOut).not.toContain("คุณภาพสินค้า");
+    expect(realFallback.watchOut).not.toContain("แคมเปญ");
+    expect(realFallback.watchOut).not.toContain("ด่วน");
 
     const emptyDq: DataQualityReport = {
       shopeeRawRows: 0,
