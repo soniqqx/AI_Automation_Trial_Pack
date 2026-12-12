@@ -7,34 +7,27 @@ import type { NormalizedOrderLine, SalesBriefPayload } from "../types/sales.js";
 const UTF8_BOM = "\uFEFF";
 
 /**
- * Renders a concise, 30-second manager Morning Sales Brief in Markdown:
- * - Header & brief metadata
+ * Renders a clean, 30-second manager Morning Sales Brief in Markdown:
+ * - Date heading & comparison date
  * - 5 Thai bullets
  * - 1 Watch-out callout
- * - Compact footer pointing to the code-calculated metrics JSON and normalized CSV table
+ * (Technical metadata and Number Guard audit trail are stored separately in metrics-<date>.json)
  */
 export function renderBriefMarkdown(
   payload: SalesBriefPayload,
   brief: GeneratedBriefResult
 ): string {
   const { comparison } = payload;
-  const sourceLabel =
-    brief.source === "gemini"
-      ? `Gemini (\`${brief.model}\`)`
-      : "Fallback Template (code)";
 
   const lines: string[] = [
     `# สรุปยอดขายประจำวัน — ${payload.targetDate}`,
     "",
-    `> เทียบกับวันที่ \`${comparison.previousDate}\` · สรุปโดย: ${sourceLabel} · ตรวจตัวเลขแล้ว ${brief.verification.checkedNumberCount} จุด (${brief.verification.valid ? "ผ่าน 100%" : "พบข้อผิดพลาด"})`,
+    `เทียบกับวันที่ ${comparison.previousDate}`,
+    "",
+    "## สรุปสำคัญ 5 ข้อ",
     "",
   ];
 
-  if (brief.fallbackReason) {
-    lines.push(`> หมายเหตุ: ${brief.fallbackReason}`, "");
-  }
-
-  lines.push("## สรุปสำคัญ 5 ข้อ", "");
   for (const bullet of brief.content.bullets) {
     lines.push(`- ${bullet}`);
   }
@@ -44,10 +37,6 @@ export function renderBriefMarkdown(
     "## ⚠️ ข้อควรระวัง",
     "",
     `> ${brief.content.watchOut}`,
-    "",
-    "---",
-    "",
-    `_ตัวเลขทุกตัวคำนวณจากโค้ดทั้งหมด — ดูรายละเอียดตัวเลขและหลักฐานการตรวจสอบได้ที่ \`metrics-${payload.targetDate}.json\` และตารางรวมข้อมูลที่ทำความสะอาดแล้วที่ \`normalized-orders.csv\`_`,
     ""
   );
 

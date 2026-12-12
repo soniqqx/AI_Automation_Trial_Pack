@@ -29,7 +29,7 @@ describe("Output report generators (Markdown brief, JSON metrics, Excel-ready CS
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("renders a concise 30-second Markdown brief with 5 Thai bullets, 1 watch-out, and references to JSON + CSV", async () => {
+  it("renders a clean 30-second manager Markdown brief with date, comparison date, 5 Thai bullets, and 1 watch-out", async () => {
     const loaded = loadSalesData(REAL_DATA_DIR);
     expect(loaded.ok).toBe(true);
     if (!loaded.ok) return;
@@ -45,11 +45,12 @@ describe("Output report generators (Markdown brief, JSON metrics, Excel-ready CS
     const lineCount = markdown.trim().split("\n").length;
 
     expect(markdown).toContain("# สรุปยอดขายประจำวัน — 2026-12-07");
+    expect(markdown).toContain("เทียบกับวันที่ 2026-12-06");
     expect(markdown).toContain("## สรุปสำคัญ 5 ข้อ");
     expect(markdown).toContain("## ⚠️ ข้อควรระวัง");
-    expect(markdown).toContain("metrics-2026-12-07.json");
-    expect(markdown).toContain("normalized-orders.csv");
-    expect(lineCount).toBeLessThanOrEqual(25);
+    expect(markdown).not.toContain("Number Guard");
+    expect(markdown).not.toContain("metrics-2026-12-07.json");
+    expect(lineCount).toBeLessThanOrEqual(20);
 
     for (const bullet of brief.content.bullets) {
       expect(markdown).toContain(`- ${bullet}`);

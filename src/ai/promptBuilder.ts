@@ -102,6 +102,7 @@ export const SYSTEM_PROMPT = [
   "3. เมื่ออ้างถึงสินค้าขายดี ให้ใช้ชื่อสินค้าและรหัส SKU มาตรฐานตรงตาม JSON เท่านั้น (เช่น Kitchen Knife Set (5 pcs) (KN0005))",
   "4. ตอบเป็น JSON ตาม schema ที่กำหนด โดยมี bullets จำนวน 5 ข้อพอดี และ watchOut (ข้อควรระวัง) จำนวน 1 ข้อพอดี",
   "5. ไม่ต้องใส่เครื่องหมาย bullet (- หรือ •) นำหน้าข้อความในแต่ละข้อของ array bullets",
+  "6. เมื่ออ้างถึงชื่อแพลตฟอร์ม ให้ใช้ชื่อมาตรฐานว่า Shopee, Lazada และ TikTok Shop",
 ].join("\n");
 
 /** Builds the user prompt containing verified JSON metrics and optional guardrail retry feedback. */

@@ -93,7 +93,9 @@ export function buildFallbackThaiBrief(
     comparison.returnedOrdersChangePct >= 50;
 
   let watchOut: string;
-  if (sharpestDrop && hasReturnSpike) {
+  if (metrics.validOrders === 0) {
+    watchOut = `ไม่พบออเดอร์ที่นับยอดขายในวันที่ ${context.targetDate} ควรตรวจสอบความครบถ้วนของไฟล์นำเข้าประจำวัน`;
+  } else if (sharpestDrop && hasReturnSpike) {
     watchOut = `ยอดขาย ${PLATFORM_LABELS[sharpestDrop.platform]} ลดลงแรง ${fmtSignedPct(sharpestDrop.salesChangePct)} (ลดลง ${fmtThb(Math.abs(sharpestDrop.salesChangeThb))} บาท จาก ${fmtThb(sharpestDrop.previousSalesThb)} เหลือ ${fmtThb(sharpestDrop.salesThb)} บาท) ขณะที่ออเดอร์คืนสินค้ารวมพุ่งจาก ${comparison.previousReturnedOrders} เป็น ${metrics.returnedOrders} ออเดอร์ (${fmtSignedPct(comparison.returnedOrdersChangePct)}) ควรเร่งตรวจสอบสาเหตุทั้งสองจุดทันที`;
   } else if (sharpestDrop) {
     watchOut = `ยอดขาย ${PLATFORM_LABELS[sharpestDrop.platform]} ลดลงแรง ${fmtSignedPct(sharpestDrop.salesChangePct)} (ลดลง ${fmtThb(Math.abs(sharpestDrop.salesChangeThb))} บาท จาก ${fmtThb(sharpestDrop.previousSalesThb)} เหลือ ${fmtThb(sharpestDrop.salesThb)} บาท) ควรตรวจสอบแคมเปญและสต็อกของช่องทางนี้ทันที`;
@@ -106,11 +108,9 @@ export function buildFallbackThaiBrief(
     comparison.salesChangePct < 0
   ) {
     watchOut = `ยอดขายรวมลดลง ${fmtSignedPct(comparison.salesChangePct)} เทียบกับวันที่ ${context.previousDate} ควรติดตามแนวโน้มคำสั่งซื้ออย่างใกล้ชิด`;
-  } else if (metrics.topProducts.length > 0) {
+  } else {
     const top1 = metrics.topProducts[0]!;
     watchOut = `ควรติดตามสต็อกสินค้าขายดีอันดับ 1 คือ ${top1.productName} (${top1.sku}) ซึ่งทำยอดขาย ${fmtThb(top1.salesThb)} บาท (${top1.unitsSold} ชิ้น) เพื่อป้องกันสินค้าขาดสต็อก`;
-  } else {
-    watchOut = `ไม่พบออเดอร์ที่นับยอดขายในวันที่ ${context.targetDate} ควรตรวจสอบความครบถ้วนของไฟล์นำเข้าประจำวัน`;
   }
 
   return {

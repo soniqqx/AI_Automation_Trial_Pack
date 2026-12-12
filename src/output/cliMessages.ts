@@ -210,6 +210,12 @@ function formatThb(amount: number): string {
   })}`;
 }
 
+function formatSignedThb(delta: number): string {
+  if (delta > 0) return `+${formatThb(delta)}`;
+  if (delta < 0) return `-${formatThb(Math.abs(delta))}`;
+  return formatThb(0);
+}
+
 function formatSignedPct(pct: number | null): string {
   if (pct === null) return "N/A";
   const sign = pct > 0 ? "+" : "";
@@ -223,11 +229,10 @@ function formatSignedInt(value: number): string {
 /** Formats the calculated daily metrics payload for concise terminal display. */
 export function formatMetricsSummaryLines(payload: SalesBriefPayload): string[] {
   const { metrics, comparison } = payload;
-  const salesSign = comparison.salesChangeThb > 0 ? "+" : "";
   const lines: string[] = [
     "",
     `Sales Metrics (${metrics.date} vs ${comparison.previousDate}):`,
-    `  - Total Sales     : ${formatThb(metrics.salesThb)} (${formatSignedPct(comparison.salesChangePct)} / ${salesSign}${formatThb(comparison.salesChangeThb)} vs ${formatThb(comparison.previousSalesThb)})`,
+    `  - Total Sales     : ${formatThb(metrics.salesThb)} (${formatSignedPct(comparison.salesChangePct)} / ${formatSignedThb(comparison.salesChangeThb)} vs ${formatThb(comparison.previousSalesThb)})`,
     `  - Valid Orders    : ${metrics.validOrders} (${formatSignedPct(comparison.ordersChangePct)} / ${formatSignedInt(comparison.ordersChange)} vs ${comparison.previousValidOrders})`,
     `  - AOV             : ${formatThb(metrics.aovThb)}`,
     `  - Cancelled / Ret : ${metrics.cancelledOrders} cancelled | ${metrics.returnedOrders} returned`,

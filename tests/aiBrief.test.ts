@@ -201,6 +201,20 @@ describe("buildFallbackThaiBrief", () => {
     const emptyCtx = buildAiPromptContext(emptyPayload);
     const emptyFallback = buildFallbackThaiBrief(emptyCtx);
     expect(verifyBriefContent(emptyFallback, emptyCtx).valid).toBe(true);
+    expect(emptyFallback.watchOut).toContain("ไม่พบออเดอร์ที่นับยอดขาย");
+
+    // Empty target day when previous day had sales (e.g. 2026-12-09 vs 2026-12-08)
+    const loaded = loadSalesData(REAL_DATA_DIR);
+    if (!loaded.ok) throw new Error("Expected real data/ to load");
+    const dec9Payload = buildSalesBriefPayload(
+      loaded.lines,
+      loaded.dataQuality,
+      "2026-12-09"
+    );
+    const dec9Ctx = buildAiPromptContext(dec9Payload);
+    const dec9Fallback = buildFallbackThaiBrief(dec9Ctx);
+    expect(verifyBriefContent(dec9Fallback, dec9Ctx).valid).toBe(true);
+    expect(dec9Fallback.watchOut).toContain("ไม่พบออเดอร์ที่นับยอดขายในวันที่ 2026-12-09");
   });
 });
 
