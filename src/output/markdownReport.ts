@@ -93,6 +93,7 @@ export function writeMetricsJsonReport(
     previousDate: payload.comparison.previousDate,
     metrics: payload.metrics,
     comparison: payload.comparison,
+    watchOutDecision: payload.watchOutDecision,
     dataQuality: payload.dataQuality,
     briefAudit: {
       source: brief.source,

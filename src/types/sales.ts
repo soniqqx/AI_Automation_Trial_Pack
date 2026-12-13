@@ -105,9 +105,52 @@ export interface DayOverDayComparison {
   byPlatform: PlatformComparison[];
 }
 
+export type WatchOutRuleId =
+  | "no_valid_orders"
+  | "overall_sales_drop"
+  | "platform_sales_drop"
+  | "platform_returns_spike"
+  | "overall_returns_spike"
+  | "platform_cancels_spike"
+  | "overall_cancels_spike"
+  | "no_alert";
+
+export interface WatchOutFocusSku {
+  sku: string;
+  productName: string;
+  metricUnit: "thb" | "orders";
+  previousValue: number;
+  currentValue: number;
+  changeValue: number;
+  changePct: number | null;
+}
+
+/**
+ * Single deterministic watch-out selected by code using dual-gate thresholds (% + actual volume).
+ * AI only phrases this decided alert into natural Thai without choosing or inventing numbers.
+ */
+export interface WatchOutDecision {
+  ruleId: WatchOutRuleId;
+  triggered: boolean;
+  subject: string;
+  platform?: Platform;
+  metricUnit: "thb" | "orders";
+  previousValue: number;
+  currentValue: number;
+  changeValue: number;
+  changePct: number | null;
+  previousOrders?: number;
+  currentOrders?: number;
+  ordersChange?: number;
+  focusSku?: WatchOutFocusSku;
+  suggestedAction: string;
+  thresholdApplied: string;
+}
+
 export interface SalesBriefPayload {
   targetDate: string;
   metrics: DayMetrics;
   comparison: DayOverDayComparison;
+  watchOutDecision: WatchOutDecision;
   dataQuality: DataQualityReport;
 }

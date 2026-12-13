@@ -15,6 +15,7 @@ import type {
   SalesBriefPayload,
   TopProductMetric,
 } from "../types/sales.js";
+import { selectWatchOutDecision } from "./watchOut.js";
 
 export const PLATFORMS: readonly Platform[] = [
   "shopee",
@@ -279,11 +280,18 @@ export function buildSalesBriefPayload(
   const metrics = calculateDayMetrics(allLines, targetDate);
   const previousMetrics = calculateDayMetrics(allLines, previousDate);
   const comparison = calculateDayOverDayComparison(metrics, previousMetrics);
+  const watchOutDecision = selectWatchOutDecision(
+    allLines,
+    metrics,
+    previousMetrics,
+    comparison
+  );
 
   return {
     targetDate: metrics.date,
     metrics,
     comparison,
+    watchOutDecision,
     dataQuality,
   };
 }
