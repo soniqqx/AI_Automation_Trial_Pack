@@ -74,7 +74,7 @@ export function collectAllowedNumberSources(
   context: AiPromptContext
 ): Map<number, string[]> {
   const registry = new Map<number, string[]>();
-  const { metrics, comparison, platformSupport, watchOutSignals } = context;
+  const { metrics, comparison, watchOutDecision } = context;
 
   // Dates (CE year, BE year, month, day)
   registerIsoDateNumbers(registry, context.targetDate, "meta.targetDate");
@@ -83,7 +83,7 @@ export function collectAllowedNumberSources(
   // Structural counts (e.g. "5 อันดับ", "3 แพลตฟอร์ม")
   registerNumber(registry, metrics.topProducts.length, "meta.topProductsCount");
   registerNumber(registry, 5, "meta.topProductsLimit");
-  registerNumber(registry, platformSupport.length, "meta.platformCount");
+  registerNumber(registry, 3, "meta.platformCount");
 
   // Core brief metrics (exact 7 definitions)
   registerNumber(registry, metrics.salesThb, "metrics.salesThb");
@@ -158,31 +158,70 @@ export function collectAllowedNumberSources(
     registerNumber(registry, item.unitsSold, `${prefix}.unitsSold`);
   }
 
-  // Lean per-platform supporting metrics (same definitions, segmented by platform)
-  for (const plat of platformSupport) {
-    const prefix = `platformSupport.${plat.platform}`;
-    registerNumber(registry, plat.salesThb, `${prefix}.salesThb`);
-    registerNumber(registry, plat.salesSharePct, `${prefix}.salesSharePct`);
+  // Single code-decided WatchOut decision (including optional order context and focus SKU drill-down)
+  registerNumber(
+    registry,
+    watchOutDecision.previousValue,
+    "watchOutDecision.previousValue"
+  );
+  registerNumber(
+    registry,
+    watchOutDecision.currentValue,
+    "watchOutDecision.currentValue"
+  );
+  registerNumber(
+    registry,
+    watchOutDecision.changeValue,
+    "watchOutDecision.changeValue"
+  );
+  registerNumber(
+    registry,
+    watchOutDecision.changePct,
+    "watchOutDecision.changePct"
+  );
+  if (watchOutDecision.previousOrders !== undefined) {
     registerNumber(
       registry,
-      plat.previousSalesThb,
-      `${prefix}.previousSalesThb`
+      watchOutDecision.previousOrders,
+      "watchOutDecision.previousOrders"
     );
-    registerNumber(registry, plat.salesChangeThb, `${prefix}.salesChangeThb`);
-    registerNumber(registry, plat.salesChangePct, `${prefix}.salesChangePct`);
-    registerNumber(registry, plat.validOrders, `${prefix}.validOrders`);
-    registerNumber(registry, plat.cancelledOrders, `${prefix}.cancelledOrders`);
-    registerNumber(registry, plat.returnedOrders, `${prefix}.returnedOrders`);
   }
-
-  // Ranked statistical watch-out signals (threshold-free top movers)
-  for (const signal of watchOutSignals) {
-    const prefix = `watchOutSignals[${signal.rank - 1}]`;
-    registerNumber(registry, signal.rank, `${prefix}.rank`);
-    registerNumber(registry, signal.previousValue, `${prefix}.previousValue`);
-    registerNumber(registry, signal.currentValue, `${prefix}.currentValue`);
-    registerNumber(registry, signal.changeValue, `${prefix}.changeValue`);
-    registerNumber(registry, signal.changePct, `${prefix}.changePct`);
+  if (watchOutDecision.currentOrders !== undefined) {
+    registerNumber(
+      registry,
+      watchOutDecision.currentOrders,
+      "watchOutDecision.currentOrders"
+    );
+  }
+  if (watchOutDecision.ordersChange !== undefined) {
+    registerNumber(
+      registry,
+      watchOutDecision.ordersChange,
+      "watchOutDecision.ordersChange"
+    );
+  }
+  if (watchOutDecision.focusSku) {
+    const skuPrefix = `watchOutDecision.focusSku[${watchOutDecision.focusSku.sku}]`;
+    registerNumber(
+      registry,
+      watchOutDecision.focusSku.previousValue,
+      `${skuPrefix}.previousValue`
+    );
+    registerNumber(
+      registry,
+      watchOutDecision.focusSku.currentValue,
+      `${skuPrefix}.currentValue`
+    );
+    registerNumber(
+      registry,
+      watchOutDecision.focusSku.changeValue,
+      `${skuPrefix}.changeValue`
+    );
+    registerNumber(
+      registry,
+      watchOutDecision.focusSku.changePct,
+      `${skuPrefix}.changePct`
+    );
   }
 
   return registry;
@@ -284,10 +323,15 @@ export function verifyBriefContent(
   }
 
   const allowedRegistry = collectAllowedNumberSources(context);
-  const knownMasks = context.metrics.topProducts.flatMap((p) => [
-    p.productName,
-    p.sku,
-  ]);
+  const knownMasks = [
+    ...context.metrics.topProducts.flatMap((p) => [p.productName, p.sku]),
+    ...(context.watchOutDecision.focusSku
+      ? [
+          context.watchOutDecision.focusSku.productName,
+          context.watchOutDecision.focusSku.sku,
+        ]
+      : []),
+  ];
 
   const allTexts = [
     ...(Array.isArray(content.bullets) ? content.bullets : []),

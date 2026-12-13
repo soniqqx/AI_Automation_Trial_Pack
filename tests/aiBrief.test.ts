@@ -4,13 +4,15 @@ import {
   type MorningBriefContent,
   buildAiPromptContext,
   buildFallbackThaiBrief,
-  buildWatchOutSignals,
   generateMorningBrief,
   verifyBriefContent,
 } from "../src/ai/index.js";
 import { buildSalesBriefPayload } from "../src/metrics/index.js";
 import { loadSalesData } from "../src/parsers/index.js";
-import type { DataQualityReport } from "../src/types/sales.js";
+import type {
+  DataQualityReport,
+  NormalizedOrderLine,
+} from "../src/types/sales.js";
 
 const REAL_DATA_DIR = path.resolve(process.cwd(), "data");
 
@@ -67,18 +69,47 @@ function geminiJsonEnvelope(content: MorningBriefContent) {
   };
 }
 
-describe("buildAiPromptContext", () => {
-  it("includes core brief definitions, lean platformSupport, and threshold-free ranked watchOutSignals", () => {
+const EMPTY_DQ: DataQualityReport = {
+  shopeeRawRows: 0,
+  shopeeDuplicateRowsRemoved: 0,
+  lazadaRawRows: 0,
+  tiktokRawRows: 0,
+  totalNormalizedRows: 0,
+  rejectedRowCount: 0,
+  unknownSkuCount: 0,
+};
+
+function makeOrderLine(
+  overrides: Partial<NormalizedOrderLine> = {}
+): NormalizedOrderLine {
+  return {
+    platform: "shopee",
+    orderId: "ORD1",
+    orderDate: "2026-12-07",
+    orderTimestamp: "2026-12-07 10:00",
+    rawStatus: "Completed",
+    status: "completed",
+    rawSku: "KN0005",
+    sku: "KN0005",
+    productName: "Kitchen Knife Set (5 pcs)",
+    quantity: 1,
+    unitPriceThb: 1290,
+    lineTotalThb: 1290,
+    ...overrides,
+  };
+}
+
+describe("buildAiPromptContext & Dual-Gate WatchOut Decision Engine", () => {
+  it("sends core metrics, overall comparison, and a single code-decided watchOutDecision (no raw platform menu for AI to pick from)", () => {
     const payload = loadRealDec7Payload();
     const ctx = buildAiPromptContext(payload);
 
     expect(Object.keys(ctx).sort()).toEqual([
       "comparison",
       "metrics",
-      "platformSupport",
       "previousDate",
       "targetDate",
-      "watchOutSignals",
+      "watchOutDecision",
     ]);
     expect(Object.keys(ctx.metrics).sort()).toEqual([
       "aovThb",
@@ -101,91 +132,107 @@ describe("buildAiPromptContext", () => {
     expect(ctx.comparison.ordersChangePct).toBe(7.09);
     expect(ctx.comparison.cancelledOrdersChangePct).toBe(7.69);
     expect(ctx.comparison.returnedOrdersChangePct).toBe(133.33);
-    expect(ctx.platformSupport).toHaveLength(3);
-    expect(
-      ctx.platformSupport.find((p) => p.platform === "lazada")?.salesChangePct
-    ).toBe(-40.66);
 
-    // Top 2 adverse statistical movements ranked purely by |changePct| descending
-    expect(ctx.watchOutSignals).toEqual([
-      {
-        rank: 1,
-        kind: "returned_orders_increase",
-        label: "ออเดอร์คืนสินค้ารวม",
-        unit: "orders",
-        previousValue: 6,
-        currentValue: 14,
-        changeValue: 8,
-        changePct: 133.33,
+    // Code decides Lazada platform sales drop (-40.66%, -17,350 THB) with VC0001 drill-down
+    expect(ctx.watchOutDecision).toMatchObject({
+      ruleId: "platform_sales_drop",
+      triggered: true,
+      platform: "lazada",
+      metricUnit: "thb",
+      previousValue: 42670,
+      currentValue: 25320,
+      changeValue: -17350,
+      changePct: -40.66,
+      previousOrders: 31,
+      currentOrders: 25,
+      ordersChange: -6,
+      focusSku: {
+        sku: "VC0001",
+        productName: "Vacuum Seal Container Set",
+        metricUnit: "thb",
+        previousValue: 8910,
+        currentValue: 990,
+        changeValue: -7920,
+        changePct: -88.89,
       },
-      {
-        rank: 2,
-        kind: "platform_sales_drop",
-        label: "ยอดขาย Lazada",
-        platform: "lazada",
-        unit: "thb",
-        previousValue: 42670,
-        currentValue: 25320,
-        changeValue: -17350,
-        changePct: -40.66,
-      },
-    ]);
+    });
   });
 
-  it("returns empty watchOutSignals when all metrics improve or stay flat vs yesterday", () => {
-    const emptyDq: DataQualityReport = {
-      shopeeRawRows: 0,
-      shopeeDuplicateRowsRemoved: 0,
-      lazadaRawRows: 0,
-      tiktokRawRows: 0,
-      totalNormalizedRows: 0,
-      rejectedRowCount: 0,
-      unknownSkuCount: 0,
-    };
-    const allPositivePayload = buildSalesBriefPayload(
-      [
-        {
-          platform: "shopee",
-          orderId: "S1",
-          orderDate: "2026-12-06",
-          orderTimestamp: "2026-12-06 10:00",
-          rawStatus: "Completed",
-          status: "completed",
-          rawSku: "KN0005",
-          sku: "KN0005",
-          productName: "Kitchen Knife Set (5 pcs)",
-          quantity: 1,
-          unitPriceThb: 1000,
-          lineTotalThb: 1000,
-        },
-        {
-          platform: "shopee",
-          orderId: "S2",
-          orderDate: "2026-12-07",
-          orderTimestamp: "2026-12-07 10:00",
-          rawStatus: "Completed",
-          status: "completed",
-          rawSku: "KN0005",
-          sku: "KN0005",
-          productName: "Kitchen Knife Set (5 pcs)",
-          quantity: 2,
-          unitPriceThb: 1000,
-          lineTotalThb: 2000,
-        },
-      ],
-      emptyDq,
-      "2026-12-07"
-    );
+  it("ignores small-sample noise (e.g. 1 -> 2 returned orders = +100%) and returns no_alert", () => {
+    const lines: NormalizedOrderLine[] = [
+      // Healthy valid orders on both days
+      makeOrderLine({ orderId: "V1", orderDate: "2026-12-06", lineTotalThb: 2000 }),
+      makeOrderLine({ orderId: "V2", orderDate: "2026-12-07", lineTotalThb: 2200 }),
+      // 1 -> 2 returned orders (+100%, delta +1) should NOT trigger alert
+      makeOrderLine({
+        platform: "tiktok",
+        orderId: "R1",
+        orderDate: "2026-12-06",
+        status: "returned",
+        rawStatus: "คืนเงิน/คืนสินค้า",
+      }),
+      makeOrderLine({
+        platform: "tiktok",
+        orderId: "R2",
+        orderDate: "2026-12-07",
+        status: "returned",
+        rawStatus: "คืนเงิน/คืนสินค้า",
+      }),
+      makeOrderLine({
+        platform: "tiktok",
+        orderId: "R3",
+        orderDate: "2026-12-07",
+        status: "returned",
+        rawStatus: "คืนเงิน/คืนสินค้า",
+      }),
+    ];
 
-    expect(buildWatchOutSignals(allPositivePayload)).toEqual([]);
-    const fallback = buildFallbackThaiBrief(
-      buildAiPromptContext(allPositivePayload)
-    );
-    expect(fallback.watchOut).toContain("ไม่มีตัวชี้วัดหลักที่ปรับตัวในทิศทางลบ");
-    expect(
-      verifyBriefContent(fallback, buildAiPromptContext(allPositivePayload))
-        .valid
-    ).toBe(true);
+    const payload = buildSalesBriefPayload(lines, EMPTY_DQ, "2026-12-07");
+    expect(payload.watchOutDecision.ruleId).toBe("no_alert");
+    expect(payload.watchOutDecision.triggered).toBe(false);
+
+    const ctx = buildAiPromptContext(payload);
+    const fallback = buildFallbackThaiBrief(ctx);
+    expect(fallback.watchOut).toContain("ไม่พบตัวชี้วัดที่เปลี่ยนแปลงผิดปกติเกินเกณฑ์");
+    expect(verifyBriefContent(fallback, ctx).valid).toBe(true);
+  });
+
+  it("triggers platform_returns_spike with focusSku when a platform meets both % (>=100%) and order volume (>=4 delta, >=5 current)", () => {
+    const lines: NormalizedOrderLine[] = [
+      makeOrderLine({ orderId: "V1", orderDate: "2026-12-06", lineTotalThb: 5000 }),
+      makeOrderLine({ orderId: "V2", orderDate: "2026-12-07", lineTotalThb: 5200 }),
+      // TikTok returns jump from 2 -> 6 (+200%, +4 orders), mostly WK0026
+      makeOrderLine({ platform: "tiktok", orderId: "TR1", orderDate: "2026-12-06", status: "returned", sku: "WK0026", productName: "Non-stick Wok 26 cm" }),
+      makeOrderLine({ platform: "tiktok", orderId: "TR2", orderDate: "2026-12-06", status: "returned", sku: "BT0500", productName: "Insulated Bottle 500 ml" }),
+      makeOrderLine({ platform: "tiktok", orderId: "TR3", orderDate: "2026-12-07", status: "returned", sku: "WK0026", productName: "Non-stick Wok 26 cm" }),
+      makeOrderLine({ platform: "tiktok", orderId: "TR4", orderDate: "2026-12-07", status: "returned", sku: "WK0026", productName: "Non-stick Wok 26 cm" }),
+      makeOrderLine({ platform: "tiktok", orderId: "TR5", orderDate: "2026-12-07", status: "returned", sku: "WK0026", productName: "Non-stick Wok 26 cm" }),
+      makeOrderLine({ platform: "tiktok", orderId: "TR6", orderDate: "2026-12-07", status: "returned", sku: "WK0026", productName: "Non-stick Wok 26 cm" }),
+      makeOrderLine({ platform: "tiktok", orderId: "TR7", orderDate: "2026-12-07", status: "returned", sku: "BT0500", productName: "Insulated Bottle 500 ml" }),
+      makeOrderLine({ platform: "tiktok", orderId: "TR8", orderDate: "2026-12-07", status: "returned", sku: "SS0800", productName: "Stainless Lunch Box 800 ml" }),
+    ];
+
+    const payload = buildSalesBriefPayload(lines, EMPTY_DQ, "2026-12-07");
+    expect(payload.watchOutDecision).toMatchObject({
+      ruleId: "platform_returns_spike",
+      triggered: true,
+      platform: "tiktok",
+      previousValue: 2,
+      currentValue: 6,
+      changeValue: 4,
+      changePct: 200,
+      focusSku: {
+        sku: "WK0026",
+        productName: "Non-stick Wok 26 cm",
+        currentValue: 4,
+      },
+    });
+
+    const ctx = buildAiPromptContext(payload);
+    const fallback = buildFallbackThaiBrief(ctx);
+    expect(fallback.watchOut).toContain("TikTok Shop");
+    expect(fallback.watchOut).toContain("WK0026");
+    expect(verifyBriefContent(fallback, ctx).valid).toBe(true);
   });
 });
 
@@ -195,17 +242,17 @@ describe("verifyBriefContent (Number Verification Guardrail)", () => {
 
   const validBrief: MorningBriefContent = {
     bullets: [
-      "ยอดขายวันที่ 7 ธ.ค. 2026 (2569) รวม 220,970 บาท เพิ่มขึ้น 15,810 บาท (+7.71%) จากวันที่ 6 ธ.ค. 2026 (205,160 บาท) โดย Shopee ทำยอดสูงสุด 108,030 บาท (48.89%)",
+      "ยอดขายวันที่ 7 ธ.ค. 2026 (2569) รวม 220,970 บาท เพิ่มขึ้น 15,810 บาท (+7.71%) จากวันที่ 6 ธ.ค. 2026 (205,160 บาท)",
       "มีออเดอร์ที่นับยอดขาย 151 ออเดอร์ เพิ่มขึ้น 10 ออเดอร์ (+7.09%) เทียบกับวันที่ 6 ธ.ค. 2026 (141 ออเดอร์)",
       "ค่าเฉลี่ยต่อออเดอร์ (AOV) อยู่ที่ 1,463.38 บาท",
       "สินค้าขายดีอันดับ 1 คือ Kitchen Knife Set (5 pcs) (KN0005) ทำยอด 46,440 บาท (36 ชิ้น) และ Insulated Bottle 750 ml (BT0750) 14,160 บาท (24 ชิ้น)",
       "พบออเดอร์ยกเลิก 14 ออเดอร์ และออเดอร์คืนสินค้า 14 ออเดอร์ (เพิ่มขึ้น 8 ออเดอร์ หรือ +133.33% จาก 6 ออเดอร์เมื่อวาน)",
     ],
     watchOut:
-      "ยอดขาย Lazada ลดลงแรง -40.66% (ลดลง 17,350 บาท จาก 42,670 เหลือ 25,320 บาท) ขณะที่ยอดคืนสินค้ารวมพุ่งจาก 6 เป็น 14 ออเดอร์ (+133.33%)",
+      "ยอดขาย Lazada ลดลง 17,350 บาท (-40.66%) จาก 42,670 เหลือ 25,320 บาท และออเดอร์ลดจาก 31 เหลือ 25 ออเดอร์ ควรตรวจสอบหน้าร้านและสต็อกบน Lazada โดยเฉพาะ Vacuum Seal Container Set (VC0001) ที่ยอดขายลดจาก 8,910 เหลือ 990 บาท",
   };
 
-  it("passes a valid Thai brief including exact KPIs, lean platform context, BE/CE dates, and traces every number to its code source", () => {
+  it("passes a valid Thai brief including exact KPIs, code-decided watchOut + focusSku, BE/CE dates, and traces every number to its code source", () => {
     const result = verifyBriefContent(validBrief, context);
     expect(result.valid).toBe(true);
     expect(result.structureErrors).toEqual([]);
@@ -219,8 +266,11 @@ describe("verifyBriefContent (Number Verification Guardrail)", () => {
     const lazadaDropTrace = result.verifiedNumbers.find(
       (v) => v.value === 40.66
     );
-    expect(lazadaDropTrace?.sources).toContain(
-      "platformSupport.lazada.salesChangePct"
+    expect(lazadaDropTrace?.sources).toContain("watchOutDecision.changePct");
+
+    const skuDropTrace = result.verifiedNumbers.find((v) => v.value === 8910);
+    expect(skuDropTrace?.sources).toContain(
+      "watchOutDecision.focusSku[VC0001].previousValue"
     );
   });
 
@@ -261,7 +311,7 @@ describe("verifyBriefContent (Number Verification Guardrail)", () => {
 });
 
 describe("buildFallbackThaiBrief", () => {
-  it("generates a direct Type-A Bullet 1 and fact-only ranked watchOut that pass Number Guard on real data and empty days", () => {
+  it("generates a direct Type-A Bullet 1 and actionable code-decided watchOut with SKU drill-down that pass Number Guard", () => {
     const realCtx = buildAiPromptContext(loadRealDec7Payload());
     const realFallback = buildFallbackThaiBrief(realCtx);
     const realVerification = verifyBriefContent(realFallback, realCtx);
@@ -272,14 +322,13 @@ describe("buildFallbackThaiBrief", () => {
     expect(realFallback.bullets[0]).toContain("+7.71%");
     expect(realFallback.bullets[0]).not.toContain("Shopee");
     expect(realFallback.bullets[0]).not.toContain("TikTok");
-    // WatchOut: strictly factual top-ranked movers, no speculative root causes
+    // WatchOut: strictly reflects the single code-decided Lazada drop + VC0001 drill-down
     expect(realFallback.watchOut.length).toBeGreaterThan(0);
     expect(realFallback.watchOut).toContain("Lazada");
     expect(realFallback.watchOut).toContain("-40.66%");
-    expect(realFallback.watchOut).toContain("+133.33%");
-    expect(realFallback.watchOut).not.toContain("คุณภาพสินค้า");
-    expect(realFallback.watchOut).not.toContain("แคมเปญ");
-    expect(realFallback.watchOut).not.toContain("ด่วน");
+    expect(realFallback.watchOut).toContain("VC0001");
+    expect(realFallback.watchOut).toContain("8,910");
+    expect(realFallback.watchOut).toContain("990");
 
     const emptyDq: DataQualityReport = {
       shopeeRawRows: 0,

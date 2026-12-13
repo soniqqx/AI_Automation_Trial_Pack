@@ -17,10 +17,7 @@ export {
   type AiBriefMetrics,
   type AiOverallComparison,
   type AiPromptContext,
-  type WatchOutSignal,
-  type WatchOutSignalKind,
   SYSTEM_PROMPT,
   buildAiPromptContext,
   buildUserPrompt,
-  buildWatchOutSignals,
 } from "./promptBuilder.js";
